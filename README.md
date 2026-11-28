@@ -10311,3 +10311,12 @@ right answer, the maker's first name and their Psyche Card; that anyone with the
 come from their own posts, stories, interests and report, never messages or other people; and that a friend's name
 and picks are locked for the maker's Muse, with only the score readable. "What we keep" adds the locked quiz, the
 locked answers and the scores, until a new quiz, the quiz is ended, the data is deleted, or a year passes.
+
+### How to get Muse, on the Muse page (29 Nov 2026)
+
+A friend who takes a quiz and has no Muse had nowhere to go from its "Your turn" line, so psycheai.io/skill now has a
+"How to get Muse" section (`#get-muse`), linked from the quiz page under its Copy button (psycheai-app README "No Muse
+yet?"). It says Muse is Meta's free personal AI agent and PsycheAI a skill added to it, then where to get it: the App
+Store or Google Play (publisher Meta Platforms, Inc.), Meta's own download page for a Mac
+(ai.meta.com/muse/download), or muse.ai in a browser with nothing to install; then sign in with a Meta account
+(Instagram's login works) and paste the line. Only Meta's own addresses are linked, never an unofficial guide.
