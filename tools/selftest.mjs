@@ -9743,6 +9743,11 @@ check('the schema requires evidence on where they align and differ',
   check('it prices Plus as agreed on the Pair page and says how cancelling works; the privacy page leaves out Pair and Plus, not launched, and says what a waitlist keeps',
     /US\$4\.99 a month or US\$29 a year/.test(musePair) && /5 picks a week, a drop of up to 8 and 5 custom must-haves/.test(musePair) &&
       !/Psyche Pair|\bPlus\b|Stripe/.test(musePrivacy) && /<b>A waitlist, if you join one\.<\/b> Only the city you give and when you joined/.test(musePrivacy) && /Cancelling keeps Plus until the end of the period you paid for/.test(museTerms) && /Sync, 2 picks a week/.test(musePair));
+  check('the Muse privacy page says what a quiz shares, with whom, locked, and what is kept',
+    /A quiz you make about yourself is shared only with the friends you send its link to\./.test(musePrivacy) && /A quiz you make goes only to the friends you send its link to\.<\/li>/.test(musePrivacy) &&
+      /its questions, their right answers, the line shown with each right answer, your first name and your Psyche Card pass through us, locked in your own Muse workspace/.test(musePrivacy) &&
+      /Anyone you give the link to can open and play it/.test(musePrivacy) && /never from your messages or about other people/.test(musePrivacy) &&
+      /<b>Your quiz, if you make one, locked\.<\/b>[^<]*or a year passes\.[^<]*we can't open it\./.test(musePrivacy));
   check('the plugin\'s privacy, terms and docs stand on their own pages, linked from /muse, out of search and the sitemap',
     [musePrivacy, museTerms, museDocs].every(h => /<meta name="robots" content="noindex">/.test(h) && /class="footer-note"/.test(h)) &&
       ['/muse-privacy', '/muse-terms', '/muse-docs'].every(p => muse.includes('href="' + p + '"') && !readFileSync(join(root, 'docs', 'sitemap.xml'), 'utf8').includes(p)) &&

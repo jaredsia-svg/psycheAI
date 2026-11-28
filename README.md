@@ -10300,3 +10300,14 @@ in the part nav, and each closed until the reader opens it:
 ### The same point, not the same frame; the regret is not the roast again (8 Nov 2026)
 
 A Muse read's helper ran check-answer 8 times in 97 seconds, 7 of them refusing the ideal partner's fourth need as "the same point" as another ("Someone who shows up, not just says it" against "Someone who is steady with money"). `samePoint` (lib/museimport.js, and the skill's `same_point`) counted "someone" and "who" as words of substance, so any two needs began half the same. Frame words (`TITLE_FRAME`: someone, somebody, who, partner, person, people, keep, keeps) no longer count, and a short title (two or three words that count) is the same point when all but one match, which catches "Close one open bet" beside "Pick one open bet" that three-in-four never could. The mock read's second development titles were renamed so the placeholders don't share "Mock …". The regret came straight after a roast on the same habit, with the same examples: `REGRET_RULES` now asks for a different pattern or part of their life where the evidence allows, or the same habit from another side with other moments, and the Muse guide's regret line says the same.
+
+### The quiz on the Muse privacy page (28 Nov 2026)
+
+The Muse skill's "How well do you know me?" quiz (psycheai-app README "The quiz") shares more than a Sync, with
+anyone who holds its link, so /muse-privacy now says so. The lede and the "In short" point add that a quiz goes only
+to the friends its link is sent to. "What we receive" lists what passes through, locked on the device under a key
+after the link's # that the server never receives: the questions, their right answers, the line shown with each
+right answer, the maker's first name and their Psyche Card; that anyone with the link can play it; that the questions
+come from their own posts, stories, interests and report, never messages or other people; and that a friend's name
+and picks are locked for the maker's Muse, with only the score readable. "What we keep" adds the locked quiz, the
+locked answers and the scores, until a new quiz, the quiz is ended, the data is deleted, or a year passes.
