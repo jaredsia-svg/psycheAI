@@ -10350,3 +10350,10 @@ looks at photos or videos, and that the header's activity labels from Instagram'
 "Photos on a sliding scale") are the only trace of a picture; the bio-and-counts share names the header lines, each
 backing a dated moment up. Limits: likes and comments are never on the card and never a popularity score. Room made by
 dropping three reading lines the skill's script now does itself.
+
+### Posts, highlights and stories, tagged (29 Nov 2026)
+
+The Muse skill now reads the story archive and tags each line of its digest `[post]`, `[highlight]` or `[story]`
+(psycheai-app README "The story archive, and what they kept"). The read spec's evidence list says a post or highlight is
+one they kept and outweighs a story that disappeared. Room made by dropping "keep going back until the oldest year is
+reached" (the script does it).
