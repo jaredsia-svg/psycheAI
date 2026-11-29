@@ -10378,3 +10378,8 @@ nothing from looks or who is in it.
 thin read. Since the skill now keeps Instagram's own short description of some photos (psycheai-app release 260), on a
 sliding scale up to about 20,000 characters of their own words, both pages say that, with names removed and the report
 never judging anyone's looks from it.
+
+### Stories Instagram already described (29 Nov 2026)
+
+/muse-privacy and /muse-docs now say a story's own description from Instagram is kept on every read (it costs no call),
+and only the descriptions asked for photos follow the 20,000-character scale (psycheai-app release 262).
