@@ -10342,3 +10342,11 @@ year), media type by year, the highlights on their profile by span and size, and
 Instagram's own image tool. The report guide's evidence list (lib/museimport.js, "Rhythm") says how to use them: each
 backs a dated moment up, never stands alone. /muse, /muse-docs and /muse-privacy say what
 is read.
+
+### The read spec and the new header lines (29 Nov 2026)
+
+The read spec's Sources name like and comment counts and the collections they named; "Text only" says the read never
+looks at photos or videos, and that the header's activity labels from Instagram's own image tool (psycheai-app README
+"Photos on a sliding scale") are the only trace of a picture; the bio-and-counts share names the header lines, each
+backing a dated moment up. Limits: likes and comments are never on the card and never a popularity score. Room made by
+dropping three reading lines the skill's script now does itself.
