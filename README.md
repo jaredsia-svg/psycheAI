@@ -10333,3 +10333,12 @@ or record. Everything else in a quiz stays locked under the key after the #.
 A new quiz no longer replaces the old one (psycheai-app README "Old quizzes stay open"): the server keeps a person's last
 three, with their locked answers and scores, so links already sent keep working. /muse-privacy's "What we keep" says
 so: each quiz until a fourth replaces it, they're ended, the data is deleted, or a year passes.
+
+### What lands, what they keep, what they set aside (29 Nov 2026)
+
+The Muse skill's digest header now carries likes and comments (median, the most liked and most commented by date, by
+year), media type by year, the highlights on their profile by span and size, and the collections they named
+(psycheai-app README "What lands, what they keep, what they set aside"); for a thin read only, a few photo labels from
+Instagram's own image tool. The report guide's evidence list (lib/museimport.js, "Rhythm") says how to use them: each
+backs a dated moment up, never stands alone. /muse, /muse-docs and /muse-privacy say what
+is read.
