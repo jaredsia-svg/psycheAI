@@ -10327,3 +10327,9 @@ A quiz link now carries the maker's first name before the # (psycheai-app README
 so WhatsApp and other chat apps preview it as "How well do you know Jared?". /muse-privacy's quiz paragraph says so:
 the first name is in the link itself, so the server sees it when a link is previewed or opened, and keeps it in no log
 or record. Everything else in a quiz stays locked under the key after the #.
+
+### The last three quizzes stay open (29 Nov 2026)
+
+A new quiz no longer replaces the old one (psycheai-app README "Old quizzes stay open"): the server keeps a person's last
+three, with their locked answers and scores, so links already sent keep working. /muse-privacy's "What we keep" says
+so: each quiz until a fourth replaces it, they're ended, the data is deleted, or a year passes.
