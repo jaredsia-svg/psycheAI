@@ -10365,3 +10365,9 @@ The read spec's reading plan now gives one budget for every read, first or later
 messages 44,000 and what those answer 11,000; room messages or comments leave goes to posts and stories. The 4 busiest
 conversations about 8,000 each (one up to 15,000 when others are short), the next 6 about 2,000. Past the budget,
 stories that disappeared are thinned first. The lines on later reads growing the digest are gone.
+
+### Instagram's descriptions of photos, in the digest (29 Nov 2026)
+
+A digest line may now carry Instagram's own description of its picture, "(photo: …)" (psycheai-app README "Instagram's
+descriptions, kept"). The read spec's "Text only" says what it is: what they did and where, never their words, and
+nothing from looks or who is in it.
