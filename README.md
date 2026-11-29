@@ -10357,3 +10357,11 @@ The Muse skill now reads the story archive and tags each line of its digest `[po
 (psycheai-app README "The story archive, and what they kept"). The read spec's evidence list says a post or highlight is
 one they kept and outweighs a story that disappeared. Room made by dropping "keep going back until the oldest year is
 reached" (the script does it).
+
+### One budget for every read (29 Nov 2026)
+
+The read spec's reading plan now gives one budget for every read, first or later (psycheai-app README "One budget,
+110,000 characters"): about 110,000 characters at most; posts and stories at least 40,000, comments 10,000, their own
+messages 44,000 and what those answer 11,000; room messages or comments leave goes to posts and stories. The 4 busiest
+conversations about 8,000 each (one up to 15,000 when others are short), the next 6 about 2,000. Past the budget,
+stories that disappeared are thinned first. The lines on later reads growing the digest are gone.
