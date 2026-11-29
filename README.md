@@ -10371,3 +10371,10 @@ stories that disappeared are thinned first. The lines on later reads growing the
 A digest line may now carry Instagram's own description of its picture, "(photo: …)" (psycheai-app README "Instagram's
 descriptions, kept"). The read spec's "Text only" says what it is: what they did and where, never their words, and
 nothing from looks or who is in it.
+
+### Photo descriptions on the Muse pages (29 Nov 2026)
+
+/muse-privacy and /muse-docs said photos gave "a few labels" and "never anything about the people in them", only for a
+thin read. Since the skill now keeps Instagram's own short description of some photos (psycheai-app release 260), on a
+sliding scale up to about 20,000 characters of their own words, both pages say that, with names removed and the report
+never judging anyone's looks from it.
