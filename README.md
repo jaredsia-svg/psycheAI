@@ -10320,3 +10320,10 @@ yet?"). It says Muse is Meta's free personal AI agent and PsycheAI a skill added
 Store or Google Play (publisher Meta Platforms, Inc.), Meta's own download page for a Mac
 (ai.meta.com/muse/download), or muse.ai in a browser with nothing to install; then sign in with a Meta account
 (Instagram's login works) and paste the line. Only Meta's own addresses are linked, never an unofficial guide.
+
+### The quiz's first name in its link (29 Nov 2026)
+
+A quiz link now carries the maker's first name before the # (psycheai-app README "The quiz link's preview, by name"),
+so WhatsApp and other chat apps preview it as "How well do you know Jared?". /muse-privacy's quiz paragraph says so:
+the first name is in the link itself, so the server sees it when a link is previewed or opened, and keeps it in no log
+or record. Everything else in a quiz stays locked under the key after the #.

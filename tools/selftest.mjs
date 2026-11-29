@@ -9747,7 +9747,8 @@ check('the schema requires evidence on where they align and differ',
     /A quiz you make about yourself is shared only with the friends you send its link to\./.test(musePrivacy) && /A quiz you make goes only to the friends you send its link to\.<\/li>/.test(musePrivacy) &&
       /its questions, their right answers, the line shown with each right answer, your first name and your Psyche Card pass through us, locked in your own Muse workspace/.test(musePrivacy) &&
       /Anyone you give the link to can open and play it/.test(musePrivacy) && /never from your messages or about other people/.test(musePrivacy) &&
-      /<b>Your quiz, if you make one, locked\.<\/b>[^<]*or a year passes\.[^<]*we can't open it\./.test(musePrivacy));
+      /<b>Your quiz, if you make one, locked\.<\/b>[^<]*or a year passes\.[^<]*we can't open it\./.test(musePrivacy) &&
+      /Your first name is also in the link itself, before the #, so chat apps can show whose quiz it is when the link is shared; we see it then, and keep it in no log or record\./.test(musePrivacy));
   check('the Muse page says how to get Muse (psycheai.io/skill#get-muse, linked from a quiz page): the App Store or Google Play, Meta\'s download page for a Mac, muse.ai in a browser, then sign in and paste the line',
     /<section class="card section-card" id="get-muse">\s*<h2>How to get Muse<\/h2>/.test(muse) && /App Store or Google Play/.test(muse) &&
       muse.includes('href="https://ai.meta.com/muse/download/"') && muse.includes('href="https://muse.ai"') && /Sign in with your Meta account/.test(muse));
