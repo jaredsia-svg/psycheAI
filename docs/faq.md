@@ -55,7 +55,7 @@ Send a connection your Sync link. They paste it into their own Muse, and you bot
 
 ### Can PsycheAI see my Psyche Party questions?
 
-No. Names, questions and options are locked on your phone before they’re sent, and the key is in your party link, which is never sent to PsycheAI. Only phones in your party can read them. PsycheAI never sees your Instagram posts or messages, and the party is deleted about 12 hours after it starts. Share the link only with your friends.
+No. Names, questions, options and characters are locked on your phone before they’re sent, and the key is in your party link, which is never sent to PsycheAI. Only phones in your party can read them. PsycheAI never sees your Instagram posts or messages, and the party is deleted about 12 hours after it starts. Share the link only with your friends.
 
 ## No Muse? Load your files
 
