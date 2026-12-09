@@ -2324,6 +2324,15 @@ function routeRequest(route, url, request, response) {
     return;
   }
 
+  // Psyche Party (9 Dec 2026, asked by Jared): psycheai.io/party, the address on the reel and the share card, leads to
+  // the game at app.psycheai.io/party. A party link's #party.<code> stays in the browser across the redirect (browsers
+  // keep the fragment when the Location has none), so the code still never reaches either server.
+  if (/^\/party\/?$/i.test(route) && (request.method === 'GET' || request.method === 'HEAD')) {
+    response.writeHead(302, { Location: 'https://app.psycheai.io/party', 'Cache-Control': 'public, max-age=3600' });
+    response.end();
+    return;
+  }
+
   // A sample of the report file the Muse skill makes (psycheai-app README "A sample report"):
   // it lives at app.psycheai.io/sample, where its inline style and script are allowed.
   if (/^\/muse-sample\/?$/i.test(route) && (request.method === 'GET' || request.method === 'HEAD')) {

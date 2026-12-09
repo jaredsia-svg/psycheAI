@@ -9759,6 +9759,8 @@ check('the schema requires evidence on where they align and differ',
   check('the docs page is the skill\'s: its three files, the install prompt, and that it never posts or reads Muse\'s side chat', /<code>SKILL\.md<\/code>/.test(museDocs) && /<code>bin\/psyche\.py<\/code>/.test(museDocs) &&
     /<code>guide\.json<\/code>/.test(museDocs) && /Install https:\/\/psycheai\.io\/skill and generate my Psyche/.test(museDocs) && /never reads Muse's own side chat/.test(museDocs));
   check('the site lets "Use for Psyche Pair" post to the plugin, and nowhere else', /"form-action 'self' https:\/\/app\.psycheai\.io"/.test(readFileSync(join(root, 'server.js'), 'utf8')));
+  check('psycheai.io/party leads to the game at app.psycheai.io/party (a 302 with no fragment in its Location, so a party link\'s #code stays in the browser)',
+    /if \(\/\^\\\/party\\\/\?\$\/i\.test\(route\)[^\n]*\n\s*response\.writeHead\(302, \{ Location: 'https:\/\/app\.psycheai\.io\/party', /.test(readFileSync(join(root, 'server.js'), 'utf8')));
   check('the Muse page shows the outcome first and a scope box: a sample report link (psycheai.io/muse-sample, forwarded to app.psycheai.io/sample), then what it reads, never does without a tap, shares and keeps, with the way out',
     /<a class="btn" href="\/muse-sample">See a sample report<\/a>/.test(muse) && /const MUSE_SAMPLE_URL = 'https:\/\/app\.psycheai\.io\/sample';/.test(readFileSync(join(root, 'server.js'), 'utf8')) &&
       /<dt>Reads<\/dt>/.test(muse) && /<dt>Never<\/dt><dd>Posts, comments, likes, follows, or messages anyone without your tap\.<\/dd>/.test(muse) &&
