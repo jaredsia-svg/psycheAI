@@ -1342,17 +1342,15 @@
         free: 'Free',
         lede: 'How well do your friends really know you?',
         // Its edge over other party games (9 Dec 2026, asked by Jared): no generic deck, questions about each player.
-        edge: 'No generic cards. Every question is about one of you, written from your own Instagram.',
-        blurb: 'A party game for friends & family. Everyone plays on their phone.',
+        edge: 'No generic cards: every question is about one of you, from your own Instagram.',
         // Real question types from the game (psycheai-app lib/partydeck.js and the quiz), with made-up names.
         samples: [
-          ['📸', 'What\u2019s the best trip Jake has ever taken?'],
+          ['📸', 'What would Jake most want to do after retiring?'],
           ['👽', 'What is Emily secretly obsessed with?'],
           ['😂', 'In a heist, who here gets everyone caught?'],
         ],
-        chips: ['Made from your Instagram', 'See who knows you best', 'No app to install'],
         // Questions from Instagram are written in Meta Muse; anyone can also type their own on the page.
-        note: 'Best with Meta Muse, or type your own questions.',
+        note: 'For friends & family. Best with Meta Muse.',
         cta: 'Start a Psyche Party',
         url: 'https://app.psycheai.io/party',
       },

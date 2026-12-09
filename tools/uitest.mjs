@@ -10636,6 +10636,7 @@ try {
       'How do I know it is safe?',
       'How accurate is it?',
       'How does Psyche Sync work?',
+      'Can PsycheAI see my Psyche Party questions?',
       'What file do I need?',
       'What leaves this device?',
       'What does PsycheAI keep?',

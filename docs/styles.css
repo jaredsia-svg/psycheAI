@@ -3811,8 +3811,6 @@ details.more[open] > summary::after { content: ' ▴'; }
 .ip-q-1 { margin-left: 1.2rem; transform: rotate(.6deg); }
 .ip-q-2 { margin-left: .5rem; transform: rotate(-.5deg); }
 .ip-edge { margin: .7rem 0 0; font-size: .9rem; font-weight: 650; line-height: 1.4; color: #fff; }
-.insight-party .ip-chips { list-style: none; margin: .8rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: .35rem; }
-.ip-chips li { padding: .2rem .65rem; border-radius: 999px; font-size: .76rem; font-weight: 700; color: #fff; background: rgba(255,255,255,.2); border: 1px solid rgba(255,255,255,.35); }
 .ip-blurb { margin: .65rem 0 0; font-size: .82rem; color: rgba(255,255,255,.92); }
 .ip-cta { display: inline-block; margin-top: .7rem; padding: .55rem 1.1rem; border-radius: 999px; font-size: .9rem; font-weight: 800; text-decoration: none;
   color: #b23ad8; background: #fff; box-shadow: 0 6px 16px -8px rgba(40, 10, 60, .5); }

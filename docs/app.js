@@ -3024,8 +3024,7 @@
         '<p class="ip-lede">' + esc(P.lede) + '</p></div></div>' +
       '<p class="ip-edge">' + esc(P.edge) + '</p>' +
       '<ul class="ip-qs">' + P.samples.map(([e, q], n) => '<li class="ip-q ip-q-' + n + '"><span aria-hidden="true">' + e + '</span>' + esc(q) + '</li>').join('') + '</ul>' +
-      '<ul class="ip-chips">' + P.chips.map(c => '<li>' + esc(c) + '</li>').join('') + '</ul>' +
-      '<p class="ip-blurb">' + esc(P.blurb) + ' ' + esc(P.note) + '</p>' +
+      '<p class="ip-blurb">' + esc(P.note) + '</p>' +
       '<a class="ip-cta" href="' + esc(P.url) + '" target="_blank" rel="noopener">' + esc(P.cta) + ' \u2192</a>' +
     '</div>')(I.party) +
     // Psyche Together, under it (README "Psyche Together on the front page"): what it reads, what it finds, what you get.

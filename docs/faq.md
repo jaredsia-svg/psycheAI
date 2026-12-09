@@ -4,7 +4,7 @@ description: "Answers about PsycheAI: what it is, what file you need, what happe
 canonical: https://psycheai.io/faq
 author: "Jared, founder of PsycheAI"
 published: 2026-10-12
-updated: 2026-11-13
+updated: 2026-12-09
 ---
 
 # Frequently asked questions
@@ -52,6 +52,10 @@ It is AI reading patterns in your own words over years, not a lab test. Adding y
 ### How does Psyche Sync work?
 
 Send a connection your Sync link. They paste it into their own Muse, and you both see what clicks between you, where you differ and how to get on better. For friends, family or anyone close, never romance.
+
+### Can PsycheAI see my Psyche Party questions?
+
+No. Names, questions and options are locked on your phone before they’re sent, and the key is in your party link, which is never sent to PsycheAI. Only phones in your party can read them. PsycheAI never sees your Instagram posts or messages, and the party is deleted about 12 hours after it starts. Share the link only with your friends.
 
 ## No Muse? Load your files
 
