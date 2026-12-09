@@ -3793,6 +3793,34 @@ details.more[open] > summary::after { content: ' ▴'; }
   vertical-align: .1em; font-size: .72rem; font-weight: 800; letter-spacing: .02em;
   color: var(--good); background: var(--good-soft); }
 .insight-ask { margin-top: .6rem; }
+/* Psyche Party above Psyche Together (9 Dec 2026): a bright card in the party page's own purple-to-pink, so it reads as play. */
+.insight-party { margin-top: .9rem; padding: 1.05rem 1.1rem 1.1rem; border-radius: 16px; position: relative; overflow: hidden; color: #fff;
+  background: radial-gradient(60% 80% at 100% 0%, rgba(255,255,255,.18), transparent 60%), linear-gradient(135deg, #7b3fe4 0%, #b23ad8 50%, #fc4a8a 100%);
+  box-shadow: 0 10px 28px -14px rgba(178, 58, 216, .55); }
+.insight-party::after { content: '\2728'; position: absolute; right: 1rem; bottom: .7rem; font-size: 1.6rem; opacity: .35; pointer-events: none; }
+.ip-head { display: flex; gap: .75rem; align-items: center; }
+.ip-mark { flex: 0 0 auto; width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; font-size: 1.3rem; background: rgba(255,255,255,.2); }
+.insight-party h3 { margin: 0; font-size: 1.08rem; color: #fff; display: flex; align-items: center; flex-wrap: wrap; gap: .35rem; }
+.ip-pill, .ip-new { display: inline-block; padding: .08rem .5rem; border-radius: 999px; font-size: .68rem; font-weight: 800; letter-spacing: .04em; }
+.ip-pill { color: #b23ad8; background: #fff; }
+.ip-new { text-transform: uppercase; color: #fff; background: rgba(255,255,255,.22); }
+.ip-lede { margin: .12rem 0 0; font-size: .95rem; font-weight: 700; color: #fff; }
+.insight-party .ip-qs { list-style: none; margin: .85rem 0 0; padding: 0; display: grid; gap: .4rem; }
+.ip-q { display: flex; gap: .5rem; align-items: center; width: fit-content; max-width: 100%; padding: .45rem .8rem; border-radius: 14px 14px 14px 4px;
+  font-size: .86rem; font-weight: 650; color: #2a1340; background: #fff; box-shadow: 0 4px 12px -6px rgba(40, 10, 60, .45); }
+.ip-q-1 { margin-left: 1.2rem; transform: rotate(.6deg); }
+.ip-q-2 { margin-left: .5rem; transform: rotate(-.5deg); }
+.ip-edge { margin: .7rem 0 0; font-size: .9rem; font-weight: 650; line-height: 1.4; color: #fff; }
+.insight-party .ip-chips { list-style: none; margin: .8rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: .35rem; }
+.ip-chips li { padding: .2rem .65rem; border-radius: 999px; font-size: .76rem; font-weight: 700; color: #fff; background: rgba(255,255,255,.2); border: 1px solid rgba(255,255,255,.35); }
+.ip-blurb { margin: .65rem 0 0; font-size: .82rem; color: rgba(255,255,255,.92); }
+.ip-cta { display: inline-block; margin-top: .7rem; padding: .55rem 1.1rem; border-radius: 999px; font-size: .9rem; font-weight: 800; text-decoration: none;
+  color: #b23ad8; background: #fff; box-shadow: 0 6px 16px -8px rgba(40, 10, 60, .5); }
+.ip-cta:hover { filter: brightness(.97); }
+@media (max-width: 420px) {
+  .ip-mark { display: none; }
+  .ip-q-1, .ip-q-2 { margin-left: 0; }
+}
 /* Psyche Together under Ask PsycheAI (16 Nov 2026): a card of its own, in the brand's gradient. */
 .insight-together { margin-top: .9rem; padding: 1.05rem 1.1rem 1rem; border-radius: 16px; position: relative; overflow: hidden;
   border: 1px solid color-mix(in srgb, var(--accent) 28%, var(--line));

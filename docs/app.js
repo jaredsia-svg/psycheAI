@@ -3017,6 +3017,17 @@
       '<div><h3>' + esc(I.askTitle) + ' <span class="insight-free-pill">' + esc(I.askFree) + '</span></h3>' +
         '<p>' + esc(I.askBlurb) + '</p></div>' +
     '</div>' +
+    // Psyche Party, above Psyche Together (README "Psyche Party on the front page"): a bright card, a few sample questions and its link.
+    ((P) => '<div class="insight-party">' +
+      '<div class="ip-head"><span class="ip-mark" aria-hidden="true">\u{1F389}</span>' +
+        '<div><h3>' + esc(P.title) + ' <span class="ip-pill">' + esc(P.free) + '</span><span class="ip-new">' + esc(P.badge) + '</span></h3>' +
+        '<p class="ip-lede">' + esc(P.lede) + '</p></div></div>' +
+      '<p class="ip-edge">' + esc(P.edge) + '</p>' +
+      '<ul class="ip-qs">' + P.samples.map(([e, q], n) => '<li class="ip-q ip-q-' + n + '"><span aria-hidden="true">' + e + '</span>' + esc(q) + '</li>').join('') + '</ul>' +
+      '<ul class="ip-chips">' + P.chips.map(c => '<li>' + esc(c) + '</li>').join('') + '</ul>' +
+      '<p class="ip-blurb">' + esc(P.blurb) + ' ' + esc(P.note) + '</p>' +
+      '<a class="ip-cta" href="' + esc(P.url) + '" target="_blank" rel="noopener">' + esc(P.cta) + ' \u2192</a>' +
+    '</div>')(I.party) +
     // Psyche Together, under it (README "Psyche Together on the front page"): what it reads, what it finds, what you get.
     ((T) => '<div class="insight-together">' +
       '<div class="it-head"><span class="it-mark" aria-hidden="true">' + Copy.iconHtml('💞') + '</span>' +
