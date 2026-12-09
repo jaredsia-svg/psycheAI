@@ -1340,7 +1340,9 @@
         title: 'Psyche Party',
         badge: 'New',
         free: 'Free',
-        lede: 'How well do your friends really know you?',
+        // 9 Dec 2026 (asked by Jared): the tagline under the title, and the question names family too.
+        tagline: 'The party game that\u2019s about you',
+        lede: 'How well do your friends & family really know you?',
         // Its edge over other party games (9 Dec 2026, asked by Jared): no generic deck, questions about each player.
         edge: 'No generic cards: every question is about one of you, from your own Instagram.',
         // Real question types from the game (psycheai-app lib/partydeck.js and the quiz), with made-up names.
@@ -1349,8 +1351,6 @@
           ['👽', 'What is Emily secretly obsessed with?'],
           ['😂', 'In a heist, who here gets everyone caught?'],
         ],
-        // Questions from Instagram are written in Meta Muse; anyone can also type their own on the page.
-        note: 'For friends & family. Best with Meta Muse.',
         cta: 'Start a Psyche Party',
         url: 'https://app.psycheai.io/party',
       },
