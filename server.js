@@ -2189,6 +2189,45 @@ async function museInstall(request, response) {
   }
 }
 
+// Psyche Party's game, served by app.psycheai.io and passed through here (10 Dec 2026). The app counts its limits by the
+// player's own address, which it trusts only with the shared PSYCHE_EDGE_SECRET (the same value on both services).
+const PARTY_APP = process.env.PSYCHE_APP_ORIGIN || 'https://app.psycheai.io';
+const PARTY_PROXIED = /^\/(?:party(?:\/.*)?|quiz\/character\/[^/]+|sync\/?)$/i;
+const PARTY_PASS = ['content-type', 'content-length', 'accept', 'accept-language', 'user-agent', 'range', 'if-none-match', 'if-modified-since'];
+const PARTY_BACK = ['content-type', 'content-length', 'cache-control', 'etag', 'last-modified', 'accept-ranges', 'content-range',
+  'content-security-policy', 'location', 'vary'];
+function partyProxy(request, response, url) {
+  if (!['GET', 'HEAD', 'POST'].includes(request.method)) {
+    sendJson(response, 405, { error: 'Not allowed.' });
+    return;
+  }
+  const target = new URL(url.pathname + url.search, PARTY_APP);
+  const headers = {};
+  for (const h of PARTY_PASS) if (request.headers[h]) headers[h] = request.headers[h];
+  const edge = process.env.PSYCHE_EDGE_SECRET;
+  if (edge && edge.length >= 32) {
+    headers['x-psyche-edge'] = edge;
+    headers['x-psyche-client-ip'] = rateLimit.clientKey(request);
+  }
+  const lib = target.protocol === 'http:' ? http : require('node:https');
+  const up = lib.request(target, { method: request.method, headers, timeout: 20000 }, upstream => {
+    const back = {};
+    for (const h of PARTY_BACK) if (upstream.headers[h]) back[h] = upstream.headers[h];
+    if (back.location) back.location = String(back.location).replace(PARTY_APP, '');      // its own redirects stay here
+    // The game's page carries its own policy (inline styles and script, its own fetches): this site's is taken off.
+    response.removeHeader('Content-Security-Policy');
+    response.writeHead(upstream.statusCode || 502, back);
+    upstream.pipe(response);
+  });
+  up.on('timeout', () => up.destroy(new Error('timeout')));
+  up.on('error', () => {
+    if (!response.headersSent) sendJson(response, 502, { error: 'The party server didn\'t answer. Try again in a moment.' });
+    else response.end();
+  });
+  if (request.method === 'POST') request.pipe(up);
+  else up.end();
+}
+
 function routeRequest(route, url, request, response) {
   if (route.startsWith('/api/')) {
     const handler =
@@ -2324,12 +2363,11 @@ function routeRequest(route, url, request, response) {
     return;
   }
 
-  // Psyche Party (9 Dec 2026, asked by Jared): psycheai.io/party, the address on the reel and the share card, leads to
-  // the game at app.psycheai.io/party. A party link's #party.<code> stays in the browser across the redirect (browsers
-  // keep the fragment when the Location has none), so the code still never reaches either server.
-  if (/^\/party\/?$/i.test(route) && (request.method === 'GET' || request.method === 'HEAD')) {
-    response.writeHead(302, { Location: 'https://app.psycheai.io/party', 'Cache-Control': 'public, max-age=3600' });
-    response.end();
+  // Psyche Party (10 Dec 2026, asked by Jared: "make psyche party stay on the psycheai.io/party website"): the game is
+  // passed through to app.psycheai.io, so players see psycheai.io/party the whole time. A party link's #party.<code>
+  // never leaves the browser, so neither server sees it.
+  if (PARTY_PROXIED.test(route)) {
+    partyProxy(request, response, url);
     return;
   }
 
