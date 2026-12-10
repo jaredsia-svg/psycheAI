@@ -237,7 +237,9 @@ REELS['character-sherlock'] = character_reel('en_US-ryan-high', 'eight', 'Sherlo
 # The Tin Man's and Rapunzel's reels in Muse (10 December 2026): the close names PsycheAI and says what it is; the
 # screen says where to paste the link (character-stage.html MUSE). The other three keep the address.
 MUSE_CHARACTER_CLOSE = (['Which character are you?', '{B}.', 'Your personal {AI} coach.'], 0.85, True, [0.3, 0.25])
-REELS['character'] = dict(REELS['character'], lines=REELS['character']['lines'][:5] + [MUSE_CHARACTER_CLOSE])
+# The Tin Man ends on where to find out, with no brand line (10 December 2026).
+REELS['character'] = dict(REELS['character'], lines=REELS['character']['lines'][:5] + [
+    (['Which character are you?', 'Find out by pasting this prompt in Muse.'], 0.85, True, 0.3)])
 REELS['character-rapunzel'] = dict(REELS['character-rapunzel'], lines=REELS['character-rapunzel']['lines'][:5] + [MUSE_CHARACTER_CLOSE])
 # The mirror reel (24 October 2026): who I say I am against what my data says, three times, then who it says I am.
 # Each claim is a trait a little less flattering than he would admit (a talker, not over her, particular), a set-up
