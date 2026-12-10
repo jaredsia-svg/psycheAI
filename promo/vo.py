@@ -93,6 +93,10 @@ BPM = 118; HALF = 60 / BPM / 2
 NAMES = {'{Mulan}': list('muːlˈɑːn'), '{Odysseus}': list('oʊ dˈɪsi əs'),
          # Psyche as in the brand, SIGH-kee (10 December 2026).
          '{Psyche}': list('sˈaɪki'),
+         # Chat, then each letter: as "Chat G P T" the women's voice said it wrongly (10 December 2026).
+         '{ChatGPT}': list('tʃˈæt dʒˈiː pˈiː tˈiː'),
+         # A-I as two stressed letters, as in the brand: "personal AI coach" ran them together (10 December 2026).
+         '{AI}': list('ˌeɪˈaɪ'),
          # The address said as seven even syllables, Psy-che-A-I-dot-I-O, for the male voices: given the brand's
          # sounds (BRAND), Ryan runs the A and I together, and "Psyche" said as "sigh key" keeps them apart.
          '{PsycheAIdotIO}': list('sˈaɪ kˈiːʲ ˌeɪˈaɪ dˈɑːt aɪ ˈoʊ'),
@@ -145,7 +149,7 @@ def heard(a):
     s = rec.create_stream(); s.accept_waveform(SR, np.concatenate([pad, a, pad])); rec.decode_stream(s); return s.result.text
 
 def words(text):
-    text = text.replace('{WhatsApp}', 'whatsapp').replace('{MBTIofENTP}', 'mbti of entp').replace('{PsycheAIdotIOquick}', 'psyche ai dot i o').replace('{PsycheAIdotIO}', 'psyche ai dot i o').replace('{B}', 'psyche ai').replace('analysed', 'analyzed').replace('analyses', 'analyzes').lower()
+    text = text.replace('{WhatsApp}', 'whatsapp').replace('{ChatGPT}', 'chat g p t').replace('{AI}', 'ai').replace('{MBTIofENTP}', 'mbti of entp').replace('{PsycheAIdotIOquick}', 'psyche ai dot i o').replace('{PsycheAIdotIO}', 'psyche ai dot i o').replace('{B}', 'psyche ai').replace('analysed', 'analyzed').replace('analyses', 'analyzes').lower()
     # The recogniser writes a spoken address as one: "psyche ai dot app" comes back "psycheai.app".
     text = re.sub(r'(?<=[a-z])\.(?=[a-z])', ' dot ', text).replace('psycheai', 'psyche ai')
     # A spelled-out ending, "dot I O", is heard as ".io", and a spelled-out type, "E N T P", as "ENTP".

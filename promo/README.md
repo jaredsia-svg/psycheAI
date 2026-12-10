@@ -417,6 +417,10 @@ the close is the Muse reel's: the closing thought (*Other AI coaches wait…*, h
 *PsycheAI*, *Get your Psyche in Muse.*, *Your personal AI coach*, *Paste this prompt in Muse:* and the prompt pill, *Install psycheai.io/skill and generate my Psyche* (the Muse reel's).
 The hook has no Muse pill (only the panel does); "in my Muse app" is its own phrase, said slower, so it is clear;
 and the voice closes on "PsycheAI. Your personal AI coach." and nothing more. About 35 s.
+Then (10 December 2026) the closing thought is said, not only shown, and shorter: "Other AI coaches guess. This
+one already knew me." (on screen *Other AI coaches guess.* and *PsycheAI already knew me.*), each line rising away
+into the end card, so the close no longer cuts from silence to the card. ChatGPT is given as sounds
+(`{ChatGPT}`, chat-G-P-T), since the women's voice said it wrongly. About 36 s.
 
 **Career, mirror, the Tin Man and Rapunzel in Muse** (10 December 2026): the same close. The voice ends on
 "PsycheAI. Your personal AI coach." (after the mirror's "You're not who you think you are." and the character
@@ -424,7 +428,8 @@ reels' "Which character are you?"), and the screen shows *PsycheAI*, *Your perso
 Muse:* and the Muse reel's prompt pill, *Install psycheai.io/skill and generate my Psyche*. Facebook takes Google's place among the sources (the career reel's apps flying into
 the phone and its pills; the icons under the character hook), and the career phone reads *ASK PSYCHEAI* with an
 *in Muse* pill and *Reading your Muse app*. Mulan, Odysseus and Sherlock keep the address (`MUSE` in
-`character-stage.html`, `MUSE_CHARACTER_CLOSE` in `shorts.py`).
+`character-stage.html`, `MUSE_CHARACTER_CLOSE` in `shorts.py`). In all five, "AI" in "Your personal AI coach" is given as two
+stressed letters (`{AI}` in `vo.py`, as in the brand): Ryan ran them together in the career reel.
 
 ## The privacy post
 
