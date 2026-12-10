@@ -430,9 +430,9 @@ the phone and its pills; the icons under the character hook), and the career pho
 *in Muse* pill and *Reading your Muse app*. Mulan, Odysseus and Sherlock keep the address (`MUSE` in
 `character-stage.html`, `MUSE_CHARACTER_CLOSE` in `shorts.py`). In all five, "AI" in "Your personal AI coach" is given as two
 stressed letters (`{AI}` in `vo.py`, as in the brand): Ryan ran them together in the career reel.
-The Tin Man then (10 December 2026) ends on "Which character are you? Find out by pasting this prompt in Muse.",
+The Tin Man and Rapunzel then (10 December 2026) end on "Which character are you? Find out by pasting this prompt in Muse.",
 with *Find out by pasting this prompt in Muse:* and the prompt pill under the question, and no *PsycheAI* or
-*Your personal AI coach* (the `TL.reel === 'character'` branch of `close()`).
+*Your personal AI coach* (`FIND_OUT` in `character-stage.html`, `FIND_OUT_CLOSE` in `shorts.py`).
 
 ## The privacy post
 

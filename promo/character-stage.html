@@ -148,10 +148,11 @@ const WHO = {
 }[TL.reel];
 WHO.stops = WHO.stops || ['headline', 'patterns', 'syncs'];
 const MUSE = TL.reel === 'character' || TL.reel === 'character-rapunzel';
+const FIND_OUT = TL.reel === 'character' || TL.reel === 'character-rapunzel';  // the Tin Man and Rapunzel end on where to find out
 const HOOK_APPS = MUSE ? ['ig', 'wa', 'fb'] : ['ig', 'wa', 'gg', 'fb'];
-if (TL.reel === 'character') { $('mNote').textContent = 'Find out by pasting this prompt in Muse:'; $('mNote').style.top = '1010px'; $('mNote').style.fontSize = '48px'; }
+if (FIND_OUT) { $('mNote').textContent = 'Find out by pasting this prompt in Muse:'; $('mNote').style.top = '1010px'; $('mNote').style.fontSize = '48px'; }
 if (MUSE) { $('site').textContent = 'Install psycheai.io/skill and generate my Psyche'; $('site').style.cssText = 'top:1200px;white-space:normal;width:860px;text-align:center;line-height:1.18;padding:26px 50px;border-radius:48px;font-size:46px;font-weight:900;color:#2a1238;background:linear-gradient(90deg, #f7a2cb, #cda7f5);box-shadow:0 20px 60px rgba(200,110,200,.35);'; }
-if (TL.reel === 'character') { $('site').style.top = '1100px'; $('c1').style.top = '720px'; }
+if (FIND_OUT) { $('site').style.top = '1100px'; $('c1').style.top = '720px'; }
 $('nameText').textContent = WHO.name; $('years').textContent = WHO.years;
 if (WHO.chats) {
   const h1 = $('h1');
@@ -287,8 +288,8 @@ function close(t, pulse) {
   if (!on) { ['c1', 'site', 'mName', 'mTag', 'mNote'].forEach(id => show(id, 0)); return; }
   const a = back(prog(t, s.vo - 0.15, s.vo + 0.25));
   show('c1', clamp(a * 2), 'scale(' + (0.75 + 0.25 * Math.min(1, a) + pulse * 0.015) + ')');
-  if (TL.reel === 'character') {
-    // The Tin Man (10 December 2026): "Which character are you? Find out by pasting this prompt in Muse.", then the prompt.
+  if (FIND_OUT) {
+    // The Tin Man and Rapunzel (10 December 2026): "Which character are you? Find out by pasting this prompt in Muse.", then the prompt.
     const pop = (id, at, tf) => { const p = back(prog(t, at, at + 0.35)); show(id, t >= at ? clamp(p * 2) : 0, tf(p)); };
     pop('mNote', s.marks[1] - 0.1, p => 'translateY(' + (1 - Math.min(1, p)) * 20 + 'px)');
     pop('site', s.marks[1] + 0.5, p => 'translateX(-50%) scale(' + (Math.min(1.05, p) + pulse * 0.04 * Math.min(1, p)) + ')');
