@@ -88,6 +88,15 @@ body { font-family: Inter, sans-serif; color: #2a1238; }
 #site { z-index: 20; left: 50%; top: 1150px; padding: 28px 64px; border-radius: 999px; font-size: 54px; font-weight: 900; color: #fff; white-space: nowrap;
   background: linear-gradient(90deg, #ff7a45, #e0457b 55%, #8a3fd0); box-shadow: 0 20px 60px rgba(224,69,123,.4); }
 #free { z-index: 20; left: 0; right: 0; top: 1330px; text-align: center; font-size: 44px; font-weight: 800; color: #6b3f8f; }
+/* PsycheAI in Muse (10 December 2026): the Muse pill, Facebook in Google's place, and the close names PsycheAI,
+   says what it is, and where to paste the link. */
+.musepill { display: inline-block; vertical-align: middle; padding: .12em .5em .16em; border-radius: 999px; font-size: .5em; font-weight: 850;
+  letter-spacing: 0; line-height: 1.15; color: #6b3f8f; background: #efe2f9; border: 3px solid #dcc6f0; -webkit-text-fill-color: #6b3f8f; margin-left: .3em; }
+#chat h6 .musepill { font-size: 24px; letter-spacing: 0; position: relative; top: -2px; }
+#fb .ic { background: #1877f2; }
+#fb .ic::before { content: 'f'; position: absolute; inset: 0; display: flex; align-items: flex-end; justify-content: center; padding-left: 20px;
+  font: 900 168px/1 Inter, sans-serif; color: #fff; transform: translateY(16px); }
+#note { z-index: 20; left: 0; right: 0; top: 1060px; text-align: center; font-size: 42px; font-weight: 750; color: #4a2366; }
 </style></head>
 <body>
   <div class="blob" id="b1"></div><div class="blob" id="b2"></div>
@@ -98,16 +107,17 @@ body { font-family: Inter, sans-serif; color: #2a1238; }
   <div class="el" id="search"><div id="bar"><span>🔍</span><span id="q"></span></div><div id="recent"><h6>Recent searches</h6></div></div>
   <div class="el cap" id="ask1">So I asked <span class="grad">PsycheAI</span><span class="dots" id="dots1"><i>.</i><i>.</i><i>.</i></span></div>
   <div class="el cap" id="ask2">…and it answered from my own data</div>
-  <div class="el" id="phone"><div id="screen"><div id="notch"></div><div id="chat"><h6>ASK PSYCHEAI</h6>
-    <div class="bq">Why do I dread work more since my promotion?</div><div id="loading"><div class="ln">Reading your data<span class="dots" id="dots2"><i>.</i><i>.</i><i>.</i></span></div><div class="files"><span>📷 Instagram</span><span>💬 WhatsApp</span><span>🔎 Google</span></div><div class="track"><div class="fill"></div></div></div><div id="answer"></div><div id="source"></div></div></div></div>
+  <div class="el" id="phone"><div id="screen"><div id="notch"></div><div id="chat"><h6>ASK PSYCHEAI<span class="musepill">in Muse</span></h6>
+    <div class="bq">Why do I dread work more since my promotion?</div><div id="loading"><div class="ln">Reading your Muse app<span class="dots" id="dots2"><i>.</i><i>.</i><i>.</i></span></div><div class="files"><span>📷 Instagram</span><span>💬 WhatsApp</span><span>📘 Facebook</span></div><div class="track"><div class="fill"></div></div></div><div id="answer"></div><div id="source"></div></div></div></div>
   <div class="el app" id="ig"><div class="ic"></div><div class="nm">Instagram</div></div>
-  <div class="el app" id="gg"><div class="ic"></div><div class="nm">Google</div></div>
+  <div class="el app" id="fb"><div class="ic"></div><div class="nm">Facebook</div></div>
   <div class="el app" id="wa"><div class="ic"></div><div class="nm">WhatsApp</div></div>
   <div class="el" id="more">Your <span class="grad">Psyche Report</span><br>goes further</div>
   <div id="cards"></div>
-  <div class="el" id="close">A coach that<br><span class="grad">already knows you</span></div>
-  <div class="el" id="site">psycheai.io ↗</div>
-  <div class="el" id="free">Your first Psyche Card is free</div>
+  <div class="el" id="close"><span class="grad">PsycheAI</span></div>
+  <div class="el" id="free" style="top:880px;font-size:58px">Your personal AI coach</div>
+  <div class="el" id="note">Paste this link in Muse:</div>
+  <div class="el" id="site" style="top:1130px">psycheai.io/skill ↗</div>
 <script>
 const TL = __TIMELINE__;
 const S = TL.scenes, BEAT = 60 / TL.bpm;
@@ -205,8 +215,8 @@ function render(t) {
   // The dots: one, two, three, flickering, while the data loads.
   const flick = Math.floor(t * 6) % 4;
   ['dots1', 'dots2'].forEach(id => [...$(id).children].forEach((d, i) => { d.style.opacity = i < flick ? (0.55 + 0.45 * Math.abs(Math.sin(t * 17 + i))) : 0; }));
-  // Instagram, Google and WhatsApp fly into the phone, from the left, the top and the right.
-  [['ig', -1, 0.15], ['gg', 0, 0.3], ['wa', 1, 0.45]].forEach(([id, side, delay]) => {
+  // Instagram, Facebook and WhatsApp fly into the phone, from the left, the top and the right.
+  [['ig', -1, 0.15], ['fb', 0, 0.3], ['wa', 1, 0.45]].forEach(([id, side, delay]) => {
     const a = ASK.start + delay, fly = easeIO(prog(t, a + 0.35, a + 1.1)), pop = back(prog(t, a, a + 0.35));
     const x0 = 540 + side * 330 - 95, y0 = side ? 380 : 420, x1 = 445, y1 = 880;
     Object.assign($(id).style, { left: (x0 + (x1 - x0) * fly) + 'px', top: (y0 + (y1 - y0) * fly) + 'px' });
@@ -231,10 +241,13 @@ function render(t) {
   // The close.
   const cl = back(prog(t, CLOSE.vo - 0.2, CLOSE.vo + 0.25));
   show('close', t >= CLOSE.start - 0.05 ? clamp(cl * 2) : 0, 'scale(' + (0.8 + 0.2 * Math.min(1, cl) + pulse * 0.015) + ')');
-  const st = back(prog(t, CLOSE.marks[1] - 0.1, CLOSE.marks[1] + 0.3));
+  // "PsycheAI." then "Your personal AI coach.", then where to paste the link.
+  const fr = back(prog(t, CLOSE.marks[1] - 0.1, CLOSE.marks[1] + 0.25));
+  show('free', t >= CLOSE.marks[1] - 0.1 ? clamp(fr * 2) : 0, 'scale(' + (0.85 + 0.15 * Math.min(1, fr)) + ')');
+  const nt = ease(prog(t, CLOSE.marks[1] + 0.5, CLOSE.marks[1] + 0.8));
+  show('note', nt, 'translateY(' + (1 - nt) * 20 + 'px)');
+  const st = back(prog(t, CLOSE.marks[1] + 0.65, CLOSE.marks[1] + 1.0));
   show('site', t >= CLOSE.start ? clamp(st * 2) : 0, 'translateX(-50%) scale(' + (Math.min(1.05, st) + pulse * 0.04 * Math.min(1, st)) + ')');
-  const fr = ease(prog(t, CLOSE.voEnd + 0.1, CLOSE.voEnd + 0.5));
-  show('free', fr, 'translateY(' + (1 - fr) * 20 + 'px)');
 }
 window.render = render;
 window.ready = Promise.all([document.fonts.ready, ...[...document.images].map(i => i.decode())]);

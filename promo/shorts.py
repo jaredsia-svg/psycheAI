@@ -112,7 +112,8 @@ REELS['career'] = {
         (['The promotion took you away from what you love.', "You don't need a bigger title.", 'You need a role where helping people grow is the job.'], 0.85, True, [3.6, 0.15]),
         (['Your Psyche Report goes further.', 'What drives you,', 'your edge at work,', 'what holds you back,', 'and careers that suit you.'], 0.85, True, [0.2, 0.06, 0.06, 0.06]),
         # The address as the character reels say it, seven even syllables (27 October 2026: the quick form ran together).
-        (['A coach that already knows you.', 'Try it at {PsycheAIdotIO}.'], 0.85, True, 0.2),
+        # In Muse (10 December 2026): the close names it and says what it is; the screen says where to paste the link.
+        (['{B}.', 'Your personal AI coach.'], 0.85, True, 0.25),
     ],
     'hold': {0: 0.5, 1: 0.8, 3: 1.8, 4: 1.5},  # 1: the second search typed as said; 3: time to read the whole answer
     # Its own piece, hopeful: B minor (Bm G D A) at 96 for the questions, a muffled piano and a slow pulse; a swell
@@ -233,6 +234,11 @@ REELS['character-odysseus'] = dict(REELS['character'], voice='en_US-ryan-high', 
 REELS['character-sherlock'] = character_reel('en_US-ryan-high', 'eight', 'Sherlock Holmes.',
     ['Quiet investigator, who notices what others miss.', 'Big Five. Openness, eighty five.', 'Values truth, and independence.'])
 
+# The Tin Man's and Rapunzel's reels in Muse (10 December 2026): the close names PsycheAI and says what it is; the
+# screen says where to paste the link (character-stage.html MUSE). The other three keep the address.
+MUSE_CHARACTER_CLOSE = (['Which character are you?', '{B}.', 'Your personal AI coach.'], 0.85, True, [0.3, 0.25])
+REELS['character'] = dict(REELS['character'], lines=REELS['character']['lines'][:5] + [MUSE_CHARACTER_CLOSE])
+REELS['character-rapunzel'] = dict(REELS['character-rapunzel'], lines=REELS['character-rapunzel']['lines'][:5] + [MUSE_CHARACTER_CLOSE])
 # The mirror reel (24 October 2026): who I say I am against what my data says, three times, then who it says I am.
 # Each claim is a trait a little less flattering than he would admit (a talker, not over her, particular), a set-up
 # and a punchline as the roast's burns are. Ryan's voice.
@@ -243,7 +249,8 @@ REELS['mirror'] = {
         (['I always thought I was a great listener.', 'Until {B} put me in my place.'], 0.85, True, 0.2),
         (['I always thought I was easygoing, and chill.', 'Until my data showed me otherwise.'], 0.85, True, 0.2),
         (['I thought I was over my ex.', 'Apparently not.'], 0.85, True, 0.3),
-        (["You're not who you think you are.", 'Understand yourself better at {PsycheAIdotIOquick}.'], 0.85, True, 0.35),
+        # In Muse (10 December 2026): it names PsycheAI and says what it is; the screen says where to paste the link.
+        (["You're not who you think you are.", '{B}.', 'Your personal AI coach.'], 0.85, True, [0.35, 0.25]),
     ],
     'hold': {0: 0.9, 1: 0.9, 2: 1.1},  # the number read after each
     'punch': (0, 1, 2),
@@ -273,10 +280,12 @@ REELS['compare-insecure'] = dict(REELS['compare'], lines=[
     # PsycheAI in Muse (10 December 2026): it reads what is already in the asker's Muse app (Instagram, WhatsApp,
     # Facebook; no Google), and the close is the Muse reel's: "Get your Psyche in Muse", "Muse" kept mid-phrase,
     # since ending a phrase its quiet "z" is trimmed and it sounds like "mew" (README "The Muse reel").
-    (['{B} red what was already in my Muse app.'], 0.85, None),
+    # "in my Muse app" its own phrase, said slower, so it is clear (10 December 2026).
+    (['{B} red what was already', ('in my Muse app.', 1.0)], 0.85, True, 0.08),
     (['And it found the fear I never say out loud.'], 0.85, None),
     REELS['compare']['lines'][4],
-    (['Get your {Psyche} in Muse, your personal AI coach.'], 0.85, None),
+    # The close names it and says what it is, nothing more (10 December 2026); the screen says where to paste the link.
+    (['{B}.', 'Your personal AI coach.'], 0.85, True, 0.25),
 ], hold={0: 0.6, 1: 2.4, 2: 0.9, 3: 6.0, 4: 0.8}, lead={5: 2.8},  # 5: the closing thought, read before the end card
     voice='en_US-hfc_female-medium')  # a woman's answer, so a woman's voice (the relationship reel's)
 # ChatGPT against PsycheAI (25 October 2026): where your data goes with each, and what is kept. The comparison reel's

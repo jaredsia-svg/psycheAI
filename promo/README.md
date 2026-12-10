@@ -414,9 +414,17 @@ is in a woman's voice (the relationship reel's, `en_US-hfc_female-medium`), and 
 panel; its panel reads *Reading your Muse app*, and Facebook flies in where Google did (Instagram, Facebook,
 WhatsApp, the sources the Muse reel shows). The voice says *PsycheAI read what was already in my Muse app*, and
 the close is the Muse reel's: the closing thought (*Other AI coaches wait…*, held 2.8 s), then the mark,
-*PsycheAI*, *Get your Psyche in Muse.*, *Your personal AI coach* and *psycheai.io/skill*, said as one line,
-"Get your Psyche in Muse, your personal AI coach", with Muse mid-phrase. `{Psyche}` in `vo.py` gives the voice
-the brand's SIGH-kee. About 35 s.
+*PsycheAI*, *Get your Psyche in Muse.*, *Your personal AI coach*, *Paste this link in Muse:* and *psycheai.io/skill*.
+The hook has no Muse pill (only the panel does); "in my Muse app" is its own phrase, said slower, so it is clear;
+and the voice closes on "PsycheAI. Your personal AI coach." and nothing more. About 35 s.
+
+**Career, mirror, the Tin Man and Rapunzel in Muse** (10 December 2026): the same close. The voice ends on
+"PsycheAI. Your personal AI coach." (after the mirror's "You're not who you think you are." and the character
+reels' "Which character are you?"), and the screen shows *PsycheAI*, *Your personal AI coach*, *Paste this link in
+Muse:* and *psycheai.io/skill*. Facebook takes Google's place among the sources (the career reel's apps flying into
+the phone and its pills; the icons under the character hook), and the career phone reads *ASK PSYCHEAI* with an
+*in Muse* pill and *Reading your Muse app*. Mulan, Odysseus and Sherlock keep the address (`MUSE` in
+`character-stage.html`, `MUSE_CHARACTER_CLOSE` in `shorts.py`).
 
 ## The privacy post
 
