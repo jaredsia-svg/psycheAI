@@ -417,10 +417,10 @@ the close is the Muse reel's: the closing thought (*Other AI coaches wait…*, h
 *PsycheAI*, *Get your Psyche in Muse.*, *Your personal AI coach*, *Paste this prompt in Muse:* and the prompt pill, *Install psycheai.io/skill and generate my Psyche* (the Muse reel's).
 The hook has no Muse pill (only the panel does); "in my Muse app" is its own phrase, said slower, so it is clear;
 and the voice closes on "PsycheAI. Your personal AI coach." and nothing more. About 35 s.
-Then (10 December 2026) the closing thought is said, not only shown, and shorter: "Other AI coaches guess. This
-one already knew me." (on screen *Other AI coaches guess.* and *PsycheAI already knew me.*), each line rising away
-into the end card, so the close no longer cuts from silence to the card. ChatGPT is given as sounds
-(`{ChatGPT}`, chat-G-P-T), since the women's voice said it wrongly. About 36 s.
+Then (10 December 2026) the closing thought is gone: after the answers part, the reel goes straight to the end card
+while the voice says "PsycheAI. Your personal AI coach." ChatGPT is given as sounds (`{ChatGPT}`, chat-G-P-T with
+only the T stressed), since the women's voice said it wrongly, and with every letter stressed the G came out as a D.
+Lines are cached by their text, so after a change in `vo.py` rebuild them with `shorts.py <reel> --vo`. About 33 s.
 
 **Career, mirror, the Tin Man and Rapunzel in Muse** (10 December 2026): the same close. The voice ends on
 "PsycheAI. Your personal AI coach." (after the mirror's "You're not who you think you are." and the character

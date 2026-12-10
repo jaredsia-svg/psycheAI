@@ -286,10 +286,9 @@ REELS['compare-insecure'] = dict(REELS['compare'], lines=[
     (['{B} red what was already', ('in my Muse app.', 1.0)], 0.85, True, 0.08),
     (['And it found the fear I never say out loud.'], 0.85, None),
     REELS['compare']['lines'][4],
-    # The close (10 December 2026): the closing thought said rather than read in silence, then it names PsycheAI and says
-    # what it is; the screen says where to paste the prompt.
-    (['Other {AI} coaches guess.', 'This one already knew me.', '{B}.', 'Your personal {AI} coach.'],
-     0.85, True, [0.25, 0.35, 0.2]),
+    # The close (10 December 2026): straight to the end card; it names PsycheAI and says what it is, and the screen
+    # says where to paste the prompt.
+    (['{B}.', 'Your personal {AI} coach.'], 0.85, True, 0.25),
 ], hold={0: 0.6, 1: 2.4, 2: 0.9, 3: 6.0, 4: 0.8}, lead={5: 0.3},
     voice='en_US-hfc_female-medium')  # a woman's answer, so a woman's voice (the relationship reel's)
 # ChatGPT against PsycheAI (25 October 2026): where your data goes with each, and what is kept. The comparison reel's

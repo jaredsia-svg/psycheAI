@@ -222,7 +222,8 @@ function render(t) {
   // In Muse, the closing thought gives way to the Muse reel's end card as the voice comes in.
   // In Muse the closing thought is said: each half as it is spoken, then it rises away over half a second as the mark
   // comes in on "PsycheAI".
-  const M = CLOSE.marks, endT = MUSE ? M[2] - 0.55 : 0, gone = MUSE ? easeIO(prog(t, endT, endT + 0.5)) : 0;
+  // In Muse (10 December 2026) the close goes straight to the end card: no closing thought.
+  const M = CLOSE.marks, endT = MUSE ? CLOSE.start : 0, gone = MUSE ? 1 : 0;
   const wAt = MUSE ? CLOSE.vo - 0.15 : CLOSE.start, bAt = MUSE ? M[1] - 0.15 : CLOSE.start + 0.5;
   const w = back(prog(t, wAt, wAt + 0.4));
   show('wait', closing && t >= wAt ? clamp(w * 2) * (1 - gone) : 0, 'translateY(' + ((1 - Math.min(1, w)) * 30 - gone * 80) + 'px)');
@@ -231,12 +232,12 @@ function render(t) {
   if (MUSE) {
     const pop = (id, a, tf) => { const p = back(prog(t, a, a + 0.4)); show(id, t >= a ? clamp(p * 2) : 0, tf(p)); };
     pop('endMark', endT + 0.3, p => 'scale(' + Math.min(1.05, p) * (1 + pulse * 0.06) + ') rotate(' + (t - endT) * 40 + 'deg)');
-    pop('endName', M[2] - 0.1, p => 'translateY(' + (1 - Math.min(1, p)) * 24 + 'px)');
-    pop('endGet', M[2] + 0.15, p => 'scale(' + (0.8 + 0.2 * Math.min(1, p)) + ')');
+    pop('endName', M[0] - 0.1, p => 'translateY(' + (1 - Math.min(1, p)) * 24 + 'px)');
+    pop('endGet', M[0] + 0.15, p => 'scale(' + (0.8 + 0.2 * Math.min(1, p)) + ')');
     // "PsycheAI." then "Your personal AI coach.", then where to paste the link.
-    pop('endTag', M[3] - 0.1, p => 'scale(' + (0.85 + 0.15 * Math.min(1, p)) + ')');
-    pop('endNote', M[3] + 0.5, p => 'translateY(' + (1 - Math.min(1, p)) * 20 + 'px)');
-    pop('endLink', M[3] + 0.65, p => 'translateX(-50%) scale(' + (Math.min(1.05, p) + pulse * 0.04 * Math.min(1, p)) + ')');
+    pop('endTag', M[1] - 0.1, p => 'scale(' + (0.85 + 0.15 * Math.min(1, p)) + ')');
+    pop('endNote', M[1] + 0.5, p => 'translateY(' + (1 - Math.min(1, p)) * 20 + 'px)');
+    pop('endLink', M[1] + 0.65, p => 'translateX(-50%) scale(' + (Math.min(1.05, p) + pulse * 0.04 * Math.min(1, p)) + ')');
     return;
   }
   const tg = back(prog(t, CLOSE.vo - 0.1, CLOSE.vo + 0.25));

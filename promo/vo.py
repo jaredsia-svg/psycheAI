@@ -93,8 +93,9 @@ BPM = 118; HALF = 60 / BPM / 2
 NAMES = {'{Mulan}': list('muːlˈɑːn'), '{Odysseus}': list('oʊ dˈɪsi əs'),
          # Psyche as in the brand, SIGH-kee (10 December 2026).
          '{Psyche}': list('sˈaɪki'),
-         # Chat, then each letter: as "Chat G P T" the women's voice said it wrongly (10 December 2026).
-         '{ChatGPT}': list('tʃˈæt dʒˈiː pˈiː tˈiː'),
+         # Chat, then each letter, only the T stressed: as "Chat G P T" the women's voice said it wrongly, and with every
+         # letter stressed the G came out as a D (10 December 2026).
+         '{ChatGPT}': list('tʃˈæt dʒˌiː pˌiː tˈiː'),
          # A-I as two stressed letters, as in the brand: "personal AI coach" ran them together (10 December 2026).
          '{AI}': list('ˌeɪˈaɪ'),
          # The address said as seven even syllables, Psy-che-A-I-dot-I-O, for the male voices: given the brand's
