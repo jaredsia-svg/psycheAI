@@ -270,9 +270,14 @@ REELS['compare'] = dict(REELS['compare'], mood='relationship',
 REELS['compare-insecure'] = dict(REELS['compare'], lines=[
     (['I asked Chat G P T and {B} the same question.', ('What am I most insecure about?', 1.05)], 0.85, True, 0.5),
     (['Chat G P T admitted it was guessing.'], 0.85, None),
-    REELS['compare']['lines'][2],
+    # PsycheAI in Muse (10 December 2026): it reads what is already in the asker's Muse app (Instagram, WhatsApp,
+    # Facebook; no Google), and the close is the Muse reel's: "Get your Psyche in Muse", "Muse" kept mid-phrase,
+    # since ending a phrase its quiet "z" is trimmed and it sounds like "mew" (README "The Muse reel").
+    (['{B} red what was already in my Muse app.'], 0.85, None),
     (['And it found the fear I never say out loud.'], 0.85, None),
-] + REELS['compare']['lines'][4:], hold={0: 0.6, 1: 2.4, 2: 0.9, 3: 6.0, 4: 0.8},
+    REELS['compare']['lines'][4],
+    (['Get your {Psyche} in Muse, your personal AI coach.'], 0.85, None),
+], hold={0: 0.6, 1: 2.4, 2: 0.9, 3: 6.0, 4: 0.8}, lead={5: 2.8},  # 5: the closing thought, read before the end card
     voice='en_US-hfc_female-medium')  # a woman's answer, so a woman's voice (the relationship reel's)
 # ChatGPT against PsycheAI (25 October 2026): where your data goes with each, and what is kept. The comparison reel's
 # music and voice; its own stage, chatgpt-stage.html. Every claim about ChatGPT is the FAQ's (personal plans).

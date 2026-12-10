@@ -409,6 +409,15 @@ the logistics*, so this one's caption says the answers are trimmed and lightly r
 is in a woman's voice (the relationship reel's, `en_US-hfc_female-medium`), and *offering rides* became
 *doing all the chores, always accommodating others* (*handling all the logistics* before it); nothing else in it is gendered.
 
+**`compare-insecure` in Muse** (10 December 2026): PsycheAI is shown running in Muse (`CONTENT.muse` in
+`compare-stage.html`; `compare` itself is unchanged). An *in Muse* pill sits beside PsycheAI in the hook and on its
+panel; its panel reads *Reading your Muse app*, and Facebook flies in where Google did (Instagram, Facebook,
+WhatsApp, the sources the Muse reel shows). The voice says *PsycheAI read what was already in my Muse app*, and
+the close is the Muse reel's: the closing thought (*Other AI coaches wait…*, held 2.8 s), then the mark,
+*PsycheAI*, *Get your Psyche in Muse.*, *Your personal AI coach* and *psycheai.io/skill*, said as one line,
+"Get your Psyche in Muse, your personal AI coach", with Muse mid-phrase. `{Psyche}` in `vo.py` gives the voice
+the brand's SIGH-kee. About 35 s.
+
 ## The privacy post
 
 `node promo/post.mjs` writes `out/PsycheAI-privacy-post.png`, an Instagram post (1080 x 1350, the

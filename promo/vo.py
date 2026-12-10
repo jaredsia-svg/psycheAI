@@ -91,6 +91,8 @@ BPM = 118; HALF = 60 / BPM / 2
 # them as the plain word.
 # Odysseus is given in three parts, oh-DISS-ee-us, since the run-together form read oddly (24 October 2026).
 NAMES = {'{Mulan}': list('muːlˈɑːn'), '{Odysseus}': list('oʊ dˈɪsi əs'),
+         # Psyche as in the brand, SIGH-kee (10 December 2026).
+         '{Psyche}': list('sˈaɪki'),
          # The address said as seven even syllables, Psy-che-A-I-dot-I-O, for the male voices: given the brand's
          # sounds (BRAND), Ryan runs the A and I together, and "Psyche" said as "sigh key" keeps them apart.
          '{PsycheAIdotIO}': list('sˈaɪ kˈiːʲ ˌeɪˈaɪ dˈɑːt aɪ ˈoʊ'),
