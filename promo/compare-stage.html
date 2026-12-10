@@ -79,9 +79,10 @@ body.big #ansB p { font-size: 44px; line-height: 1.26; margin-bottom: 20px; }
 #endName { z-index: 30; left: 0; right: 0; top: 660px; text-align: center; font-size: 56px; font-weight: 850; letter-spacing: .02em; color: #2a1238; }
 #endGet { z-index: 30; left: 40px; right: 40px; top: 760px; text-align: center; font-size: 100px; font-weight: 900; letter-spacing: -0.035em; line-height: 1.05; }
 #endTag { z-index: 30; left: 0; right: 0; top: 1010px; text-align: center; font-size: 56px; font-weight: 800; color: #6b3f8f; letter-spacing: -0.02em; }
-#endNote { z-index: 30; left: 0; right: 0; top: 1110px; text-align: center; font-size: 40px; font-weight: 750; color: #4a2366; }
+#endNote { z-index: 30; left: 0; right: 0; top: 1150px; text-align: center; font-size: 40px; font-weight: 750; color: #4a2366; }
 #endLink { z-index: 30; left: 50%; top: 1180px; padding: 28px 64px; border-radius: 999px; font-size: 52px; font-weight: 900; color: #fff; white-space: nowrap;
   background: linear-gradient(90deg, #ff7a45, #e0457b 55%, #8a3fd0); box-shadow: 0 20px 60px rgba(224,69,123,.4); }
+#endLink { top: 1220px; white-space: normal; width: 860px; text-align: center; line-height: 1.18; padding: 26px 50px; border-radius: 48px; font-size: 46px; font-weight: 900; color: #2a1238; background: linear-gradient(90deg, #f7a2cb, #cda7f5); box-shadow: 0 20px 60px rgba(200,110,200,.35); }
 </style></head>
 <body>
   <div class="blob" id="b1"></div><div class="blob" id="b2"></div>
@@ -107,8 +108,8 @@ body.big #ansB p { font-size: 44px; line-height: 1.26; margin-bottom: 20px; }
   <div class="el" id="endName">PsycheAI</div>
   <div class="el" id="endGet">Get your <span class="grad">Psyche</span><br>in Muse.</div>
   <div class="el" id="endTag">Your personal AI coach</div>
-  <div class="el" id="endNote">Paste this link in Muse:</div>
-  <div class="el" id="endLink">psycheai.io/skill ↗</div>
+  <div class="el" id="endNote">Paste this prompt in Muse:</div>
+  <div class="el" id="endLink">Install psycheai.io/skill and generate my Psyche</div>
 <script>
 const TL = __TIMELINE__;
 const S = TL.scenes, BEAT = 60 / TL.bpm;

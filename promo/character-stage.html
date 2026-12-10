@@ -106,7 +106,7 @@ body { font-family: Inter, sans-serif; color: #fff; }
     <div class="el" id="site">psycheai.io ↗</div>
     <div class="el" id="mName"><span class="grad">PsycheAI</span></div>
     <div class="el" id="mTag">Your personal AI coach</div>
-    <div class="el" id="mNote">Paste this link in Muse:</div>
+    <div class="el" id="mNote">Paste this prompt in Muse:</div>
   </div>
   <div id="sparks"></div>
   <div id="flash"></div>
@@ -149,7 +149,7 @@ const WHO = {
 WHO.stops = WHO.stops || ['headline', 'patterns', 'syncs'];
 const MUSE = TL.reel === 'character' || TL.reel === 'character-rapunzel';
 const HOOK_APPS = MUSE ? ['ig', 'wa', 'fb'] : ['ig', 'wa', 'gg', 'fb'];
-if (MUSE) { $('site').textContent = 'psycheai.io/skill ↗'; $('site').style.top = '1200px'; }
+if (MUSE) { $('site').textContent = 'Install psycheai.io/skill and generate my Psyche'; $('site').style.cssText = 'top:1200px;white-space:normal;width:860px;text-align:center;line-height:1.18;padding:26px 50px;border-radius:48px;font-size:46px;font-weight:900;color:#2a1238;background:linear-gradient(90deg, #f7a2cb, #cda7f5);box-shadow:0 20px 60px rgba(200,110,200,.35);'; }
 $('nameText').textContent = WHO.name; $('years').textContent = WHO.years;
 if (WHO.chats) {
   const h1 = $('h1');
