@@ -1352,7 +1352,7 @@
           ['😂', 'In a heist, who here gets everyone caught?'],
         ],
         cta: 'Start a Psyche Party',
-        url: 'https://app.psycheai.io/party',
+        url: 'https://psycheai.io/party',
       },
       // Psyche Together, under Ask PsycheAI (16 Nov 2026, README "Psyche Together on the front page"): the reel's points, short.
       together: {
