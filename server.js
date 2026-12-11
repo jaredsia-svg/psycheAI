@@ -2193,9 +2193,12 @@ async function museInstall(request, response) {
 // player's own address, which it trusts only with the shared PSYCHE_EDGE_SECRET (the same value on both services).
 const PARTY_APP = process.env.PSYCHE_APP_ORIGIN || 'https://app.psycheai.io';
 const PARTY_PROXIED = /^\/(?:party(?:\/.*)?|quiz\/character\/[^/]+|sync\/?)$/i;
-const PARTY_PASS = ['content-type', 'content-length', 'accept', 'accept-language', 'user-agent', 'range', 'if-none-match', 'if-modified-since'];
-const PARTY_BACK = ['content-type', 'content-length', 'cache-control', 'etag', 'last-modified', 'accept-ranges', 'content-range',
+const PARTY_PASS = ['content-type', 'content-length', 'accept', 'accept-encoding', 'accept-language', 'user-agent', 'range', 'if-none-match', 'if-modified-since'];
+const PARTY_BACK = ['content-type', 'content-length', 'content-encoding', 'cache-control', 'etag', 'last-modified', 'accept-ranges', 'content-range',
   'content-security-policy', 'location', 'vary'];
+// 10 Dec 2026 (asked by Jared: taps reached the other phones slowly): one kept-open connection to the app, instead of a
+// new secure handshake for each of the phones' once-a-second checks.
+let partyAgent = null;
 function partyProxy(request, response, url) {
   if (!['GET', 'HEAD', 'POST'].includes(request.method)) {
     sendJson(response, 405, { error: 'Not allowed.' });
@@ -2210,7 +2213,8 @@ function partyProxy(request, response, url) {
     headers['x-psyche-client-ip'] = rateLimit.clientKey(request);
   }
   const lib = target.protocol === 'http:' ? http : require('node:https');
-  const up = lib.request(target, { method: request.method, headers, timeout: 20000 }, upstream => {
+  if (!partyAgent) partyAgent = new lib.Agent({ keepAlive: true, keepAliveMsecs: 15000, maxSockets: 64, maxFreeSockets: 16 });
+  const up = lib.request(target, { method: request.method, headers, timeout: 20000, agent: partyAgent }, upstream => {
     const back = {};
     for (const h of PARTY_BACK) if (upstream.headers[h]) back[h] = upstream.headers[h];
     if (back.location) back.location = String(back.location).replace(PARTY_APP, '');      // its own redirects stay here
