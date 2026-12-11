@@ -2192,7 +2192,8 @@ async function museInstall(request, response) {
 // Psyche Party's game, served by app.psycheai.io and passed through here (10 Dec 2026). The app counts its limits by the
 // player's own address, which it trusts only with the shared PSYCHE_EDGE_SECRET (the same value on both services).
 const PARTY_APP = process.env.PSYCHE_APP_ORIGIN || 'https://app.psycheai.io';
-const PARTY_PROXIED = /^\/(?:party(?:\/.*)?|quiz\/character\/[^/]+|sync\/?)$/i;
+// 11 Dec 2026: /party-skill too, so the invite line can name psycheai.io.
+const PARTY_PROXIED = /^\/(?:party(?:\/.*)?|party-skill(?:\/.*)?|quiz\/character\/[^/]+|sync\/?)$/i;
 const PARTY_PASS = ['content-type', 'content-length', 'accept', 'accept-encoding', 'accept-language', 'user-agent', 'range', 'if-none-match', 'if-modified-since'];
 const PARTY_BACK = ['content-type', 'content-length', 'content-encoding', 'cache-control', 'etag', 'last-modified', 'accept-ranges', 'content-range',
   'content-security-policy', 'location', 'vary'];
