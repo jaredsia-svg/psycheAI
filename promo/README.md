@@ -409,6 +409,31 @@ the logistics*, so this one's caption says the answers are trimmed and lightly r
 is in a woman's voice (the relationship reel's, `en_US-hfc_female-medium`), and *offering rides* became
 *doing all the chores, always accommodating others* (*handling all the logistics* before it); nothing else in it is gendered.
 
+**`compare-insecure` in Muse** (10 December 2026): PsycheAI is shown running in Muse (`CONTENT.muse` in
+`compare-stage.html`; `compare` itself is unchanged). An *in Muse* pill sits beside PsycheAI in the hook and on its
+panel; its panel reads *Reading your Muse app*, and Facebook flies in where Google did (Instagram, Facebook,
+WhatsApp, the sources the Muse reel shows). The voice says *PsycheAI read what was already in my Muse app*, and
+the close is the Muse reel's: the closing thought (*Other AI coaches wait…*, held 2.8 s), then the mark,
+*PsycheAI*, *Get your Psyche in Muse.*, *Your personal AI coach*, *Paste this prompt in Muse:* and the prompt pill, *Install psycheai.io/skill and generate my Psyche* (the Muse reel's).
+The hook has no Muse pill (only the panel does); "in my Muse app" is its own phrase, said slower, so it is clear;
+and the voice closes on "PsycheAI. Your personal AI coach." and nothing more. About 35 s.
+Then (10 December 2026) the closing thought is gone: after the answers part, the reel goes straight to the end card
+while the voice says "PsycheAI. Your personal AI coach." ChatGPT is given as sounds (`{ChatGPT}`, chat-G-P-T with
+only the T stressed), since the women's voice said it wrongly, and with every letter stressed the G came out as a D.
+Lines are cached by their text, so after a change in `vo.py` rebuild them with `shorts.py <reel> --vo`. About 33 s.
+
+**Career, mirror, the Tin Man and Rapunzel in Muse** (10 December 2026): the same close. The voice ends on
+"PsycheAI. Your personal AI coach." (after the mirror's "You're not who you think you are." and the character
+reels' "Which character are you?"), and the screen shows *PsycheAI*, *Your personal AI coach*, *Paste this prompt in
+Muse:* and the Muse reel's prompt pill, *Install psycheai.io/skill and generate my Psyche*. Facebook takes Google's place among the sources (the career reel's apps flying into
+the phone and its pills; the icons under the character hook), and the career phone reads *ASK PSYCHEAI* with an
+*in Muse* pill and *Reading your Muse app*. Mulan, Odysseus and Sherlock keep the address (`MUSE` in
+`character-stage.html`, `MUSE_CHARACTER_CLOSE` in `shorts.py`). In all five, "AI" in "Your personal AI coach" is given as two
+stressed letters (`{AI}` in `vo.py`, as in the brand): Ryan ran them together in the career reel.
+The Tin Man and Rapunzel then (10 December 2026) end on "Which character are you? Find out by pasting this prompt in Muse.",
+with *Find out by pasting this prompt in Muse:* and the prompt pill under the question, and no *PsycheAI* or
+*Your personal AI coach* (`FIND_OUT` in `character-stage.html`, `FIND_OUT_CLOSE` in `shorts.py`).
+
 ## The privacy post
 
 `node promo/post.mjs` writes `out/PsycheAI-privacy-post.png`, an Instagram post (1080 x 1350, the
