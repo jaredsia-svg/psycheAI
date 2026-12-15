@@ -5882,18 +5882,39 @@ details.more[open] > summary::after { content: ' ▴'; }
   .prod-logo-pair { --logo: #7fd1a8; --logo-2: #f08cb0; }
 }
 
-/* The header: the three promises, numbered (15 Dec 2026). Each number, in the headline's gradient, sits centred
-   beside its promise and the products under it, named in their own colours (the same as their boxes below). */
-.hero-top .lede { margin-bottom: .45rem; }
-.pillars { list-style: none; margin: 0 0 1.2rem; padding: 0; display: grid; gap: .7rem; max-width: 32rem; }
-.pillar { display: grid; grid-template-columns: 2.1rem minmax(0, 1fr); align-items: center; }
-.pillar-num { font-size: 2.1rem; font-weight: 800; line-height: 1; text-align: center; padding-right: .5rem;
-  background: linear-gradient(160deg, var(--accent), var(--accent-2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
-.pillar-body { display: flex; flex-direction: column; gap: .12rem; min-width: 0; }
-/* Sized so each promise stays on one line down to a 360px phone. */
-.pillar b { font-size: clamp(.86rem, 3.75vw, 1.08rem); line-height: 1.3; color: var(--ink); }
-.pillar-products { display: flex; flex-wrap: wrap; align-items: baseline; gap: .1rem 1rem; }
-.pn { font-size: .78rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; text-decoration: none; }
+/* The header, centred (16 Dec 2026, asked by Jared, option C): a panel as wide as the boxes below, a small pill,
+   the headline, the prompt under it, then the three promises in one soft strip with no box outlines. The mark sits
+   faint in the top right. */
+#view-welcome .hero { margin: 0 0 1.6rem; border-radius: 28px; text-align: center;
+  padding: clamp(1.8rem, 5vw, 3.2rem) clamp(1rem, 4vw, 2.4rem) clamp(1.2rem, 3vw, 1.8rem);
+  background:
+    radial-gradient(60% 90% at 50% 0%, color-mix(in srgb, var(--accent) 16%, transparent), transparent 70%),
+    radial-gradient(50% 80% at 100% 100%, color-mix(in srgb, var(--accent-2) 16%, transparent), transparent 70%),
+    radial-gradient(45% 70% at 0% 100%, color-mix(in srgb, var(--accent) 12%, transparent), transparent 70%); }
+#view-welcome .hero-mark { top: -3.2rem; right: -3.4rem; left: auto; transform: none; width: clamp(180px, 26vw, 300px); opacity: .1; }
+#view-welcome .hero-top { display: flex; flex-direction: column; align-items: center; }
+.hero-eyebrow { display: inline-flex; gap: .45rem; align-items: center; margin: 0 0 1rem; padding: .3rem .8rem .3rem .35rem; border-radius: 999px;
+  font-size: .8rem; font-weight: 650; color: var(--ink-soft); text-align: left;
+  background: color-mix(in srgb, var(--bg-alt) 70%, transparent); border: 1px solid color-mix(in srgb, var(--accent) 14%, transparent); }
+.hero-eyebrow b { flex: none; padding: .1rem .5rem; border-radius: 999px; color: #fff; font-weight: 750; font-size: .72rem;
+  background: linear-gradient(135deg, var(--accent), var(--accent-2)); }
+#view-welcome .hero-top h1 { font-weight: 750; letter-spacing: -.03em; font-size: clamp(1.9rem, 5vw, 3.1rem); margin-bottom: 1.3rem; }
+#view-welcome #muse-start { width: min(100%, 30rem); text-align: left; margin: 0 auto 1.9rem; }
+/* The three promises: one frosted strip, thin fading lines between them; stacked on a phone. */
+.pillars { list-style: none; width: 100%; max-width: 52rem; margin: 0 auto; padding: .35rem; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-radius: 20px; background: color-mix(in srgb, var(--bg-alt) 45%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--bg-alt) 60%, transparent); }
+.pillar { position: relative; display: flex; flex-direction: column; align-items: center; gap: .3rem; padding: .85rem .6rem .9rem; text-align: center; }
+.pillar + .pillar::before { content: ""; position: absolute; left: 0; top: 22%; bottom: 22%; width: 1px;
+  background: linear-gradient(transparent, color-mix(in srgb, var(--accent) 25%, transparent), transparent); }
+.pillar-num { font: 800 .72rem/1 var(--font-head); letter-spacing: .12em;
+  background: linear-gradient(135deg, var(--accent), var(--accent-2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.pillar-body { display: flex; flex-direction: column; align-items: center; gap: .12rem; min-width: 0; }
+.pillar b { font-family: var(--font-head); font-weight: 700; font-size: 1.02rem; line-height: 1.3; color: var(--ink); }
+/* Psyche Party and Psyche Together on one row at every width. */
+.pillar-products { display: flex; flex-wrap: nowrap; justify-content: center; align-items: center; gap: .3rem; margin-top: .3rem; }
+.pn { white-space: nowrap; padding: .12rem .55rem; border-radius: 999px; font-size: .72rem; font-weight: 750; letter-spacing: .01em; text-decoration: none;
+  background: color-mix(in srgb, currentColor 10%, var(--bg-alt)); }
 .pn:hover { text-decoration: underline; text-underline-offset: 3px; }
 .pn-coach { color: #7b3fa0; }
 .pn-party { color: #c2410c; }
@@ -5902,19 +5923,26 @@ details.more[open] > summary::after { content: ' ▴'; }
 @media (prefers-color-scheme: dark) {
   .pn-coach { color: #c79bec; } .pn-party { color: #fb923c; } .pn-together { color: #f08aa0; } .pn-pair { color: #7fd1a8; }
 }
-.pn-soon { font-size: .72rem; font-weight: 600; color: var(--ink-soft); }
-
-/* On a laptop the prompt sits on the right, beside the promises (15 Dec 2026); on a phone it follows them. */
+.pn-soon { white-space: nowrap; font-size: .72rem; font-weight: 600; color: var(--ink-soft); }
+@media (min-width: 701px) and (max-width: 900px) { .pn { padding: .1rem .42rem; font-size: .68rem; } .pillar { padding-inline: .35rem; } }
+@media (max-width: 700px) {
+  .pillars { grid-template-columns: 1fr; padding: .2rem .6rem; }
+  .pillar { flex-direction: row; text-align: left; gap: .8rem; padding: .8rem .3rem; }
+  .pillar + .pillar::before { left: 8%; right: 8%; top: 0; bottom: auto; width: auto; height: 1px;
+    background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--accent) 25%, transparent), transparent); }
+  .pillar-body { align-items: flex-start; }
+  .pillar-products { justify-content: flex-start; }
+  .pillar-num { font-size: 1rem; min-width: 1.6rem; }
+  #view-welcome .hero-mark { top: -2.4rem; right: -2.6rem; width: 150px; }
+}
+@media (max-width: 380px) {
+  .hero-eyebrow { font-size: .72rem; padding-right: .6rem; }
+  #view-welcome .hero-top h1 { font-size: 1.72rem; }
+}
+/* The prompt's line wraps rather than ending in "…", with a small Copy beside it. */
 @media (min-width: 900px) {
-  #view-welcome .hero-top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(320px, 410px); column-gap: 2rem; align-items: center; }
-  #view-welcome .hero-top > * { grid-column: 1; }
-  #view-welcome .hero-top > h1 { grid-column: 1 / -1; }
-  #view-welcome .hero-top > #muse-start { grid-column: 2; grid-row: 2 / span 2; margin: 0; }
-  #view-welcome .hero-top > .pillars { margin-bottom: 0; }
-  /* The whole line shows in the narrower column: it wraps rather than ending in "…". */
   #view-welcome #muse-start { padding: 1.1rem 1.15rem; }
-  #view-welcome #muse-start .paste { white-space: pre-wrap; overflow: visible; font-size: .8rem; line-height: 1.35; padding: .45rem .7rem; display: flex; align-items: center; }
-  /* The line on two rows, and a small Copy beside it. */
+  #view-welcome #muse-start .paste { white-space: pre-wrap; overflow: visible; font-size: .85rem; line-height: 1.35; padding: .45rem .7rem; display: flex; align-items: center; }
   #view-welcome #muse-start .muse-prompt-row { flex-wrap: nowrap; align-items: stretch; }
   #view-welcome #muse-start .muse-prompt-row .btn { flex: none; min-width: 4.8rem; min-height: 0; height: auto; padding: .4rem .95rem; font-size: .9rem; }
 }

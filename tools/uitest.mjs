@@ -80,6 +80,20 @@ async function leavePayment(page) {
   }
 }
 
+// The front page's "See sample" opens the report Muse makes, in a new tab (16 Dec 2026). The website's own sample
+// popup is still opened from a report's tier box (.tier-sample); these checks open it through a test button of that
+// class, put where "See sample" sits.
+async function sampleOpener(page) {
+  await page.evaluate(() => {
+    if (document.querySelector('#test-sample-open')) return;
+    const b = document.createElement('button');
+    b.type = 'button'; b.id = 'test-sample-open'; b.className = 'tier-sample btn'; b.textContent = 'Sample';
+    const link = document.querySelector('#insight-sample');
+    link.parentNode.insertBefore(b, link);
+  });
+  return '#test-sample-open';
+}
+
 async function clickClear(page, selector) {
   await page.locator(selector).scrollIntoViewIfNeeded();
   await page.evaluate(sel => {
@@ -970,10 +984,11 @@ try {
   for (const [opener, dialogId, bodySel, firstSel, wanted] of [
     ['#guide-open', '#guide-dialog', '.guide-body', '.guide-step h3', /Open your Instagram app/i],
     // The sample opens on its first section — no Psyche Card above it.
-    ['#insight-sample', '#sample-dialog', '#sample-body', '#sample-sections > :not([hidden])', /\S/],
+    ['#test-sample-open', '#sample-dialog', '#sample-body', '#sample-sections > :not([hidden])', /\S/],
   ]) {
     const reopen = async () => {
       await page.evaluate(() => { const more = document.querySelector('#files-more'); if (more) more.open = true; });
+      if (opener === '#test-sample-open') await sampleOpener(page);
       await page.locator(opener).scrollIntoViewIfNeeded();
       await page.click(opener);
       await page.waitForSelector(dialogId + '[open]', { timeout: 20000 });
@@ -2903,17 +2918,19 @@ try {
           (await guidePage.locator('.hero-have #hero-wa').innerText()).trim() === 'Load your WhatsApp or Instagram files' &&
           /^No Muse\?/.test((await guidePage.locator('.hero-have').innerText()).trim()) &&
           (await guidePage.locator('#hero-start, #hero-load, .hero-actions').count()) === 0 &&
-          (await guidePage.locator('.hero .lede').innerText()).trim() === 'Made from your own Instagram in Meta Muse, it helps you:');
+          (await guidePage.locator('.hero .lede').count()) === 0);
       // One brand, four products (15 Dec 2026, README "One brand, four products"): three numbered promises, each
       // naming its products, each on one line, before the prompt.
-      check('above the prompt, three numbered promises, each naming its products and each on one line',
+      // Centred since 16 Dec 2026 (README "The header, centred"): the pill, the headline, the prompt, then the three
+      // promises, each naming its products, Psyche Party and Psyche Together on one row.
+      check('under the prompt, three numbered promises, each naming its products, its product chips on one row',
         await guidePage.evaluate(() => { const lis = [...document.querySelectorAll('.pillars .pillar')];
           return lis.map(l => l.querySelector('.pillar-num').textContent + ' ' + l.querySelector('b').textContent + ': ' +
               [...l.querySelectorAll('.pn')].map(a => a.textContent).join(', ')).join(' | ') ===
-              '1 Understand yourself better: Psyche Coach | 2 Build stronger bonds with loved ones: Psyche Party, Psyche Together | 3 Find the love of your life: Psyche Pair' &&
-            lis.every(l => { const b = l.querySelector('b'); return b.getBoundingClientRect().height < parseFloat(getComputedStyle(b).lineHeight || '20') * 1.6 || b.getClientRects().length === 1; }) &&
+              '01 Understand yourself better: Psyche Coach | 02 Build stronger bonds with loved ones: Psyche Party, Psyche Together | 03 Find the love of your life: Psyche Pair' &&
+            lis.every(l => new Set([...l.querySelectorAll('.pn')].map(a => Math.round(a.getBoundingClientRect().top))).size === 1) &&
             [...document.querySelectorAll('.pillars .pn')].map(a => a.getAttribute('href')).join(' ') === '#p-coach #p-party #p-together #p-pair' &&
-            (document.querySelector('.pillars').compareDocumentPosition(document.querySelector('#hero-prompt')) & Node.DOCUMENT_POSITION_FOLLOWING) > 0; }));
+            (document.querySelector('#hero-prompt').compareDocumentPosition(document.querySelector('.pillars')) & Node.DOCUMENT_POSITION_FOLLOWING) > 0; }));
       check('further down, the Muse way again: where the data goes in Muse (the welcome\'s four points) and the prompt with its Copy button before the files',
         await guidePage.evaluate(() => {
           const data = document.querySelector('#muse-data'), cta = document.querySelector('#muse-cta'), files = document.querySelector('#request-data');
@@ -2940,8 +2957,8 @@ try {
   // The front page already shows sample cards; the sample report goes
   // straight to 00 and the part nav.
   {
-    await page.locator('#insight-sample').scrollIntoViewIfNeeded();
-    await page.click('#insight-sample');
+    await page.locator(await sampleOpener(page)).scrollIntoViewIfNeeded();
+    await page.click('#test-sample-open');
     await page.waitForSelector('#sample-dialog[open]', { timeout: 20000 });
     await settle(page, '#sample-dialog');
     check('the sample report shows no Psyche Card, only the report',
@@ -3071,15 +3088,13 @@ try {
   // asserts the four that are named rather than every framework that exists.
   // Since 15 Dec 2026 (README "One brand, four products") the lede leads into the three promises: what PsycheAI
   // helps you do, from your own Instagram in Muse. The headline above stays the coach.
-  check('the hero lede says it is made from your own Instagram in Meta Muse and leads into the promises',
+  // Since 16 Dec 2026 the grey lede is a small pill above the headline: free, in Meta Muse, from your own Instagram.
+  check('a pill above the headline says it is free, in Meta Muse, from your own Instagram, and there is no grey lede',
     await page.evaluate(() => {
-      const lede = document.querySelector('#view-welcome .hero .lede');
-      return Boolean(lede) && lede.textContent.replace(/\s+/g, ' ').trim() === 'Made from your own Instagram in Meta Muse, it helps you:' &&
-        lede.nextElementSibling && lede.nextElementSibling.matches('ol.pillars');
-    }),
-    (await page.locator('#view-welcome .hero .lede').count())
-      ? (await page.locator('#view-welcome .hero .lede').innerText()).replace(/\s+/g, ' ').trim()
-      : 'no lede');
+      const pill = document.querySelector('#view-welcome .hero .hero-eyebrow');
+      return Boolean(pill) && pill.textContent.replace(/\s+/g, ' ').trim() === 'Free In Meta Muse · from your own Instagram' &&
+        pill.nextElementSibling && pill.nextElementSibling.matches('h1') && !document.querySelector('#view-welcome .hero .lede');
+    }));
   // The privacy badge moved out of the hero and down to the upload card, then
   // further down to sit under the thing that asks for the file — once the two
   // switches that used to sit between them moved into the review dialog, that
@@ -3423,7 +3438,7 @@ try {
   // One rule for all eleven dialogs rather than a class each remembers to
   // toggle — which is what makes the twelfth free. Checked against the sample
   // dialog too, since it is opened by entirely different code.
-  await page.click('#insight-sample');
+  await page.click(await sampleOpener(page));
   await page.waitForSelector('#sample-dialog[open]', { timeout: 20000 });
   await settle(page, '#sample-dialog');
   check('the lock covers every dialog, not just the one it was written for',
@@ -3929,16 +3944,16 @@ try {
     return [...document.querySelectorAll('#view-welcome .insight-card .prod')].map(box => ({
       id: box.id, title: box.querySelector('.prod-head h3').firstChild.textContent.trim(),
       badges: [...box.querySelectorAll('.prod-head h3 > span')].map(n => n.textContent.trim()),
-      tag: box.querySelector('.prod-tag').textContent, lede: box.querySelector('.prod-lede').textContent,
+      tag: box.querySelector('.prod-tag').textContent, lede: box.querySelectorAll('.prod-lede').length,
       logo: Boolean(box.querySelector('.prod-logo svg')), logoFill: box.querySelector('.prod-logo svg rect') ? 'rect' : 'none',
       facts: box.querySelectorAll('.prod-facts').length,
       want: { coach: I.coach.tagline, pair: I.pair.tagline },
     }));
   });
-  check('four product boxes in order, Coach, Party, Together, Pair, each with its logo (no background), title, tagline and one big line, and no chips',
+  check('four product boxes in order, Coach, Party, Together, Pair, each with its logo (no background), title and tagline, no big line (16 Dec 2026) and no chips',
     products.map(p => p.id).join() === 'p-coach,p-party,p-together,p-pair' &&
       products.map(p => p.title).join('|') === 'Psyche Coach|Psyche Party|Psyche Together|Psyche Pair' &&
-      products.every(p => p.logo && p.logoFill === 'none' && p.tag && p.lede && p.facts === 0), JSON.stringify(products));
+      products.every(p => p.logo && p.logoFill === 'none' && p.tag && p.lede === 0 && p.facts === 0), JSON.stringify(products));
   check('Coach is "Your personal coach that already knows you.", Free in Muse; Pair is the matchmaker, coming soon',
     products[0].tag === 'Your personal coach that already knows you.' && products[0].badges.join() === 'Free in Muse' &&
       products[1].badges.join() === 'Free,New' && products[2].tag === 'A relationship coach for the two of you.' &&
@@ -4016,7 +4031,6 @@ try {
       return box.querySelector('.prod-points > li').matches('.prod-stats') &&
         stats.join('|') === '2–20+ players|~30 minutes|Free best with Muse & IG' &&
         points.join('|') === 'Made for who you really are.|Grow closer to your people.' &&
-        box.querySelector('.prod-lede').textContent === 'How well do your friends & family really know you?' &&
         Boolean(cta) && cta.getAttribute('href') === 'https://psycheai.io/party' && cta.textContent === 'Start a Psyche Party →';
     }));
   check('Together: the triangle and the five chapters, its sample, and the research, plan and check-in in grey under it',
@@ -4042,15 +4056,16 @@ try {
       const h2 = head && head.querySelector('h2');
       return Boolean(h2) && h2.textContent === 'What PsycheAI does for you' && !head.querySelector('button') &&
         head === document.querySelector('.insight-card').firstElementChild &&
-        head.nextElementSibling.textContent === 'One read of your own Instagram, made in Meta Muse, powers every one of them.';
+        head.nextElementSibling.matches('[data-insights]');   // its line under the heading is gone (16 Dec 2026)
     }));
-  check('"See sample" closes Coach\'s report column, in the product\'s filled button',
+  check('"See sample" closes Coach\'s report column, in the product\'s filled button, and opens the report Muse makes in a new tab',
     await page.evaluate(() => {
       const btn = document.querySelector('#insight-sample');
       const col = document.querySelector('#p-coach .coach-report');
       const s = getComputedStyle(btn);
       return Boolean(btn && col) && col.lastElementChild === btn && btn.classList.contains('prod-cta') &&
-        btn.textContent.trim() === window.PsycheCopy.STRUCTURED.insights.sampleButton && /gradient/.test(s.backgroundImage);
+        btn.textContent.trim() === window.PsycheCopy.STRUCTURED.insights.sampleButton + ' \u2192' && /gradient/.test(s.backgroundImage) &&
+        btn.getAttribute('href') === '/muse-sample' && btn.target === '_blank';
     }));
   const boxLayout = {};
   for (const width of [1100, 390]) {
@@ -4333,7 +4348,7 @@ try {
     (await page.locator('#insight-sample').isVisible()));
 
   const beforeSample = analyseBodies.length;
-  await clickClear(page, '#insight-sample');
+  await clickClear(page, await sampleOpener(page));
   await page.waitForSelector('#sample-dialog[open]', { timeout: 20000 });
   // The sample is the same section HTML the real report is, disclosures and
   // all — so reading its prose means opening it first, exactly as on the
@@ -4443,15 +4458,15 @@ try {
   // and total. Asked as "what is actually under the pointer".
   check('the closed sample is not still covering the page',
     await page.evaluate(() => {
-      const button = document.querySelector('#insight-sample').getBoundingClientRect();
+      const button = document.querySelector('#test-sample-open').getBoundingClientRect();
       const hit = document.elementFromPoint(button.left + button.width / 2,
         button.top + button.height / 2);
-      return Boolean(hit && hit.closest('#insight-sample'));
+      return Boolean(hit && hit.closest('#test-sample-open'));
     }),
     await page.evaluate(() =>
       getComputedStyle(document.querySelector('#sample-dialog')).display));
 
-  await clickClear(page, '#insight-sample');
+  await clickClear(page, await sampleOpener(page));
   await page.waitForSelector('#sample-dialog[open]', { timeout: 20000 });
   await page.click('#sample-close');
   // Waited on the property, not the selector: a closed dialog is display:none,
@@ -4463,7 +4478,7 @@ try {
     (await page.evaluate(() => history.length)) === historyBefore,
     'was ' + historyBefore + ', now ' + (await page.evaluate(() => history.length)));
 
-  await clickClear(page, '#insight-sample');
+  await clickClear(page, await sampleOpener(page));
   await page.waitForSelector('#sample-dialog[open]', { timeout: 20000 });
   await page.keyboard.press('Escape');
   // Waited on the property, not the selector: a closed dialog is display:none,
@@ -4473,7 +4488,7 @@ try {
   check('escape closes it as a dialog should',
     await page.locator('#view-welcome').isVisible());
 
-  await clickClear(page, '#insight-sample');
+  await clickClear(page, await sampleOpener(page));
   await page.waitForSelector('#sample-dialog[open]', { timeout: 20000 });
   await openAllSections(page, '#sample-body');
   const fromSecond = await page.evaluate(() =>
@@ -8172,7 +8187,7 @@ try {
       !(await page.locator('#view-welcome .help-card').isVisible()) &&
       !(await page.locator('#view-welcome .upload-card').isVisible()));
   check('and the hero still gives them the prompt for Muse', await page.locator('#hero-prompt').isVisible());
-  await clickClear(page, '#insight-sample');
+  await clickClear(page, await sampleOpener(page));
   await page.waitForSelector('#sample-dialog[open]', { timeout: 20000 });
   await afterOwnBack(page, () => page.click('#sample-close'));
   await page.waitForFunction(() => !document.querySelector('#sample-dialog').open, { timeout: 15000 });
