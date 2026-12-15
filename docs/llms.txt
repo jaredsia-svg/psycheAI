@@ -39,6 +39,20 @@ Every page below is also plain Markdown at the same address with .md on the end.
 - [personality read from your exports](https://psycheai.io/personality-read-from-your-exports.md)
 - [chatgpt tell me about myself](https://psycheai.io/chatgpt-tell-me-about-myself.md)
 
+## Psyche Party
+Psyche Party (https://psycheai.io/party) is a free party game about the people playing: everyone joins on their phone with a room code, no app, 2 to 20+ players, and questions about each player can come from their own Instagram through Meta Muse.
+- [party games for adults](https://psycheai.io/party-games-for-adults.md)
+- [games like jackbox](https://psycheai.io/games-like-jackbox.md)
+- [how well do you know me game](https://psycheai.io/how-well-do-you-know-me-game.md)
+- [date night games for couples](https://psycheai.io/date-night-games-for-couples.md)
+- [icebreaker games for work](https://psycheai.io/icebreaker-games-for-work.md)
+- [family game night ideas](https://psycheai.io/family-game-night-ideas.md)
+- [most likely to questions](https://psycheai.io/most-likely-to-questions.md)
+- [would you rather questions](https://psycheai.io/would-you-rather-questions.md)
+- [game night ideas](https://psycheai.io/game-night-ideas.md)
+- [christmas party games](https://psycheai.io/christmas-party-games.md)
+- [new years eve party games](https://psycheai.io/new-years-eve-party-games.md)
+
 ## Characters and types
 - [Which character are you?](https://psycheai.io/characters.md)
 - [The 16 MBTI types](https://psycheai.io/mbti-types.md)

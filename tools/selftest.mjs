@@ -8154,7 +8154,8 @@ check('the schema requires evidence on where they align and differ',
   try { ldOk = Boolean(ld) && JSON.parse(ld[1])['@graph'].some(n => n['@type'] === 'WebApplication'); } catch (e) { ldOk = false; }
   check('the structured data is valid JSON describing the app', ldOk);
   const sitemap = readFileSync(join(root, 'docs', 'sitemap.xml'), 'utf8');
-  const paths = [...sitemap.matchAll(/<loc>https:\/\/psycheai\.io(\/[^<]*)<\/loc>/g)].map(m => m[1]);
+  // /party is Psyche Party's own page, served by app.psycheai.io through the Cloudflare Worker, not from docs/.
+  const paths = [...sitemap.matchAll(/<loc>https:\/\/psycheai\.io(\/[^<]*)<\/loc>/g)].map(m => m[1]).filter(p => p !== '/party');
   check('robots.txt points at the sitemap',
     /Sitemap: https:\/\/psycheai\.io\/sitemap\.xml/.test(readFileSync(join(root, 'docs', 'robots.txt'), 'utf8')));
   const port = 8933;
@@ -8182,7 +8183,8 @@ check('the schema requires evidence on where they align and differ',
     `],
     { env: { PATH: process.env.PATH }, timeout: 20000 });
   const got = JSON.parse(child.toString());
-  check('the sitemap lists the front page, the guides, the policies and the generated pages', paths.length === 52 &&
+  check('the sitemap lists the front page, the guides, the policies and the generated pages', paths.length === 63 &&      // 52, and Psyche Party's 11 (tools/seo/party.mjs, 15 Dec 2026)
+
     ['/', '/privacy', '/terms', '/refunds', '/faq', '/sample-report', '/characters', '/mbti-types', '/intj-personality']
       .every(path => paths.includes(path)), JSON.stringify(paths));
   check('every address in the sitemap is served, each naming itself as canonical',
@@ -8243,7 +8245,7 @@ check('the schema requires evidence on where they align and differ',
         !md.startsWith('---\n') || !md.includes('canonical: https://psycheai.io' + p + '\n') || !md.includes('updated: ' + d.modified + '\n') || /<[a-z\/]/.test(md);
     }).map(([p]) => p);
     check('every guide and generated page carries its dates, its author and a clean Markdown copy, and the sitemap its last change',
-      dated.length === 48 && undated.length === 0, undated.join());
+      dated.length === 59 && undated.length === 0, undated.join());
     const drafts = TOPICS.filter(t => t.draft).map(t => '/' + t.slug);
     const llmsText = readFileSync(join(root, 'docs', 'llms.txt'), 'utf8');
     check('a draft page is written but kept out of search: noindex, undated, no Markdown copy, not in the sitemap or llms.txt',
@@ -8288,7 +8290,8 @@ check('the schema requires evidence on where they align and differ',
       const first = await indexNow.sendChanges({ root: join(root, 'docs'), store, fetchImpl: fakeFetch, log: quiet });
       const again = await indexNow.sendChanges({ root: join(root, 'docs'), store, fetchImpl: fakeFetch, log: quiet });
       check('after a deploy it sends the sitemap\'s pages with the key, then nothing again until the sitemap changes',
-        first.sent === paths.length && again.sent === 0 && sent.length === 1 && sent[0][0] === 'https://api.indexnow.org/indexnow' &&
+        first.sent === paths.length + 1 && again.sent === 0      // and /party, which paths leaves out
+ && sent.length === 1 && sent[0][0] === 'https://api.indexnow.org/indexnow' &&
           sent[0][1].key === indexNow.KEY && sent[0][1].keyLocation === 'https://psycheai.io/' + indexNow.KEY + '.txt' && sent[0][1].host === 'psycheai.io',
         JSON.stringify([first, again]));
       const refused = await indexNow.sendChanges({ root: join(root, 'docs'), store: { run: async () => [null] }, fetchImpl: async () => ({ status: 403 }), log: quiet });

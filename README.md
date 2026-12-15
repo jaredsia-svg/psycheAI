@@ -2632,6 +2632,27 @@ example from the sample's *Bursts, then recovery* pattern, and its price). "AI c
 funded apps; the page goes for the longer "AI personality coach" and "AI coach that knows you". Both
 are linked from the guides' footer on the front page and every generated page. 63 pages in the sitemap. The description became *The Psyche AI personality test reads your Instagram, no quiz: MBTI, attachment style, career strengths, blind spots, and an AI coach that already knows you* (23 October), dropping "a free Psyche Card", which read as a sales line in the search result.
 
+**Psyche Party pages** (15 December 2026, asked by Jared: SEO for party games and board games). Eleven pages for
+party and game night searches, from `tools/seo/party.mjs`, each leading to the game at psycheai.io/party:
+`/party-games-for-adults`, `/games-like-jackbox`, `/how-well-do-you-know-me-game`, `/date-night-games-for-couples`,
+`/icebreaker-games-for-work`, `/family-game-night-ideas`, `/most-likely-to-questions`, `/would-you-rather-questions`,
+`/christmas-party-games`, `/new-years-eve-party-games` (added the same day)
+and the hub `/game-night-ideas` (every other one sits under it in the breadcrumb).
+- **Their own way in.** `page({ party: true })` swaps the Psyche Card buttons for "Start a free Psyche Party", the
+  closing box for the party's (`PARTY_CTA`), the picture for the party's (`/party/open.jpg`) and the Markdown copy's
+  last lines for the party's. Each carries the game as schema.org `VideoGame` data (free, 2 to 20 players, web browser).
+- **The question lists are the game's own cards** (psycheai-app `lib/partydeck.js`), none of the spicy ones, so the
+  pages and the game say the same thing. Claims about other games are kept general (Jackbox's packs "about US$30").
+- **`/party` is in the sitemap and llms.txt**, though it is served by app.psycheai.io through the Cloudflare Worker,
+  not from `docs/`; the selftest's sitemap checks leave it out (it is not in `docs/`), and IndexNow sends it too.
+  The game page itself became indexable the same day (psycheai-app README, "Found by search").
+- **The guides' footer** gained a row of the party pages. 63 pages in the sitemap from `docs/`, plus `/party`.
+
+**Psyche Party date nights in the Muse privacy pages** (15 December 2026). `/muse-privacy` and `/muse-docs` said tagged
+posts are read "never who posted them". For a Psyche Party date night (Couples) the skill now notes who posted the posts
+you're tagged in, who was tagged with you and the @handles in your own captions, as one-way codes with counts and months
+only, scrambled again with the party's code before they're sent, and deletes its file once sent. Both pages now say so.
+
 **Dates, an author and Markdown copies** (23 October 2026). Search engines and AI answer engines
 weigh freshness and a named author, and AI crawlers read Markdown more cheaply than HTML.
 - **Dates.** `tools/seo/dates.json` records when each page was published and last changed, with a
