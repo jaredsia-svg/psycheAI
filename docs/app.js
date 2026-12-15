@@ -92,6 +92,10 @@
   })();
 
   const $ = sel => document.querySelector(sel);
+  // Muse only (15 Dec 2026, README "Muse only"): with class="uploads-off" on <html>, the page offers no file
+  // loading. Whatever used to open it (a friend's invite, a gift, Add data) goes to the Muse prompt instead.
+  // Taking the class off index.html brings all of it back.
+  const UPLOADS = !document.documentElement.classList.contains('uploads-off');
   const KEYS = {
     profile: 'psycheai_profile',
     digest: 'psycheai_digest',
@@ -2948,94 +2952,94 @@
       CHEVRON(step < 0 ? 'M15 5l-7 7 7 7' : 'M9 5l7 7-7 7') + '</button>';
   }
 
+  /**
+   * The four products' logos (15 Dec 2026, README "One brand, four products"): PsycheAI's orbits, drawn on nothing,
+   * in the product's own colour, with one mark of its own (styles.css colours them, so dark mode can lighten them):
+   * Coach PsycheAI's own mark alone, Party the burst its own logo has, Together two linked rings, and Pair
+   * a heart. Decorative: the product's name is always beside it.
+   */
+  const ORBITS = '<path d="M12 70C12 56.745 37.967 46 70 46C102.033 46 128 56.745 128 70C128 83.255 102.033 94 70 94C37.967 94 12 83.255 12 70Z"/>' +
+    '<path d="M46 70C46 37.967 56.745 12 70 12C83.255 12 94 37.967 94 70C94 102.033 83.255 128 70 128C56.745 128 46 102.033 46 70Z"/>' +
+    '<path d="M41 19.771C52.479 13.143 74.768 30.259 90.785 58C106.801 85.741 110.479 113.602 99 120.229C87.521 126.857 65.232 109.741 49.215 82C33.199 54.259 29.521 26.398 41 19.771Z"/>';
+  const ONE_CORE = '<circle class="pl-core" cx="70" cy="70" r="12"/>';
+  const PRODUCT_MARKS = {
+    coach: { core: ONE_CORE, mark: '' },
+    party: { core: ONE_CORE,
+      mark: '<g class="pl-rays" stroke-width="9" stroke-linecap="round"><path d="M108 36L119 22"/><path d="M116 48L133 43"/><path d="M97 27L98 10"/></g>' },
+    // Two linked rings: a couple, committed (Pair has the heart).
+    together: { core: ONE_CORE,
+      mark: '<g class="pl-rays" stroke-width="7"><circle cx="106" cy="24" r="12"/><circle cx="123" cy="24" r="12"/></g>' },
+    pair: { core: ONE_CORE,
+      mark: '<path class="pl-mark" d="M117 44C100 34 97 20 106 14C111 11 116 13 117 18C118 13 123 11 128 14C137 20 134 34 117 44Z"/>' },
+  };
+  function productLogo(kind) {
+    const { core, mark } = PRODUCT_MARKS[kind];
+    const fit = mark ? 'translate(4 22) scale(.8)' : 'translate(7 7) scale(.9)';
+    return '<svg class="prod-logo-svg prod-logo-' + kind + '" viewBox="0 0 140 140" aria-hidden="true" focusable="false">' +
+      '<g transform="' + fit + '"><g class="pl-orbits" fill="none" stroke-width="7" stroke-linecap="round">' + ORBITS + '</g>' + core + '</g>' +
+      mark + '</svg>';
+  }
+  /** A product box's head: its logo, its name with a badge, and its line. */
+  function prodHead(kind, title, badgeHtml, tagline) {
+    return '<div class="prod-head"><span class="prod-logo">' + productLogo(kind) + '</span>' +
+      '<div><h3>' + esc(title) + ' ' + badgeHtml + '</h3><p class="prod-tag">' + esc(tagline) + '</p></div></div>';
+  }
+
+  /** Every box's opening, the same in all four (15 Dec 2026): the head and one big line. */
+  function prodIntro(kind, P, badgeHtml) {
+    return prodHead(kind, P.title, badgeHtml, P.tagline) + '<p class="prod-lede">' + esc(P.lede) + '</p>';
+  }
+
+  /** Three boxes side by side, each with a line icon: Party's and Pair's. `first` is a box of its own to lead with. */
+  function prodPoints(points, first) {
+    return '<ul class="prod-points">' + (first || '') + points.map(([icon, lead, rest]) => '<li><span class="prod-icon" aria-hidden="true">' + Copy.iconHtml(icon) + '</span>' +
+      '<span><b>' + esc(lead) + '</b> ' + esc(rest) + '</span></li>').join('') + '</ul>';
+  }
+
   function insightsHtml() {
     const S = Copy.STRUCTURED;
     const I = S.insights;
+    const C = I.coach;
+    // Psyche Coach (15 Dec 2026, README "One brand, four products"): the card to share beside the report's five
+    // parts, as the Instagram post shows them; Ask PsycheAI and Psyche Sync in a footnote.
     const parts = ['who', 'drives', 'connect', 'career', 'together'];
-    const sectionsOf = {
-      who: [I.characterChip, S.titles.patterns, 'MBTI', TEXT.bigFive, S.titles.wellness],
-      drives: [S.titles.motivators, TEXT.interests, TEXT.valuesBeliefs],
-      connect: [TEXT.loveHead, S.howYouAttach, S.conflictStyle, S.whoSuitsYou],
-      career: [TEXT.careerEdge, S.whatHoldsYouBack, S.careerFitTitle],
-      // No pill: "Development plan" only said the part's own line again.
-      together: [],
-    };
-    return '<div class="insight-tier insight-free">' +
-      '<div class="insight-free-copy">' +
-        // The green "Free" on the title's own line, to its right (26 October 2026; it had a line of its own).
-        '<div class="tier-head"><h3 class="tier-title">' + esc(I.freeTitle) + '</h3>' +
-          '<span class="tier-badge tier-badge-free">' + esc(I.freeBadge) + '</span></div>' +
-        '<p class="tier-blurb">' + esc(I.freeBlurb) + '</p>' +
-        // The name of each part of the card, and nothing under it.
-        '<ul class="card-features">' + I.cardItems.map(([icon, title]) =>
-          '<li><span class="card-feature-icon" aria-hidden="true">' + esc(icon) + '</span>' +
-          '<span><strong>' + esc(title) + '</strong></span></li>').join('') + '</ul>' +
-      '</div>' +
-      // A deck of sample cards: one at the front, a tap away from full
-      // screen, the next two stacked and fading behind it, and arrows and
-      // dots under it to bring the others forward. The first is the full
-      // sample's; the rest are added once sample-cards.json has loaded.
-      '<div class="insight-deck-wrap">' +
-        '<div class="insight-deck" id="insight-deck" role="group" aria-roledescription="carousel" aria-label="' + esc(I.galleryLabel) + '">' +
-          insightSlot(0, 'insight-card-open', 'insight-card-preview', I.previewOpen) +
+    return '<div class="prod prod-coach" id="p-coach">' +
+      prodIntro('coach', C, '<span class="prod-badge prod-badge-free">' + esc(I.freeBadge) + '</span>') +
+      '<div class="insight-free coach-body">' +
+        // The card to share: a deck of sample cards, one at the front, a tap away from full screen, the next two
+        // stacked and fading behind it, and arrows and dots under it. The first is the full sample's; the rest are
+        // added once sample-cards.json has loaded.
+        '<div class="insight-deck-wrap">' +
+          '<p class="coach-label">' + esc(C.cardLabel) + '</p>' +
+          '<div class="insight-deck" id="insight-deck" role="group" aria-roledescription="carousel" aria-label="' + esc(I.galleryLabel) + '">' +
+            insightSlot(0, 'insight-card-open', 'insight-card-preview', I.previewOpen) +
+          '</div>' +
+          '<div class="insight-deck-nav">' + galleryArrow(-1, I.galleryPrev) +
+            '<span class="insight-deck-dots" id="insight-deck-dots" aria-hidden="true"></span>' +
+            galleryArrow(1, I.galleryNext) + '</div>' +
         '</div>' +
-        '<div class="insight-deck-nav">' + galleryArrow(-1, I.galleryPrev) +
-          '<span class="insight-deck-dots" id="insight-deck-dots" aria-hidden="true"></span>' +
-          galleryArrow(1, I.galleryNext) + '</div>' +
-      '</div>' +
-    '</div>' +
-    '<div class="insight-tier insight-premium premium-tier">' +
-      // Free, as the card is: the same green badge, to the right of the title on its line.
-      '<div class="premium-tier-head tier-head">' +
-        '<h3 class="tier-title">' + esc(I.premiumTitle) + '</h3>' +
-        '<span class="tier-badge tier-badge-free">' + esc(I.freeBadge) + '</span>' +
-      '</div>' +
-      '<p class="tier-blurb">' + esc(I.premiumBlurb) + '</p>' +
-      '<ol class="insight-parts">' + parts.map((key, i) =>
-        '<li class="insight-part">' +
-          '<span class="insight-part-num" aria-hidden="true">' + String(i + 1).padStart(2, '0') + '</span>' +
-          '<div><h4>' + esc(S.parts[key].title) + '</h4>' +
-          (I.partBlurbs[key] ? '<p class="insight-part-q">' + esc(I.partBlurbs[key]) + '</p>' : '') +
-          ((chips => chips.length ? '<p class="insight-part-chips">' + chips.map(name => '<span>' + esc(name) + '</span>').join('') + '</p>' : '')(
-            sectionsOf[key].length ? sectionsOf[key] : (I.partChips && I.partChips[key]) || [])) +
-        '</div></li>').join('') + '</ol>' +
-      '<div class="insight-premium-foot">' +
-        // What comes with it, then the price of a re-run as a footnote under it.
-        '<div class="insight-premium-what"><ul class="insight-extras">' + I.extras.map(([icon, text]) =>
-          '<li><span aria-hidden="true">' + Copy.iconHtml(icon) + '</span>' + esc(text) + '</li>').join('') + '</ul>' +
+        // The report, by its five parts.
+        '<div class="coach-report">' +
+          '<p class="coach-label">' + esc(C.reportLabel) + '</p>' +
+          '<ol class="coach-parts">' + parts.map((key, n) => '<li><span class="coach-num" aria-hidden="true">' + (n + 1) + '</span>' +
+            '<span><b>' + esc(S.parts[key].title) + '</b><span>' + esc(C.partLines[key]) + '</span></span></li>').join('') + '</ol>' +
+          '<ul class="coach-purpose">' + C.purpose.map(([name, what]) => '<li><b>' + esc(name) + '</b> is ' + esc(what) + '</li>').join('') + '</ul>' +
+          '<p class="coach-also">' + esc(C.also) + '</p>' +
+          '<button class="prod-cta" id="insight-sample" type="button">' + esc(I.sampleButton) + '</button>' +
         '</div>' +
-        '<button class="btn btn-outline" id="insight-sample" type="button">' + esc(I.sampleButton) + '</button>' +
       '</div>' +
-    '</div>' +
-    '<div class="insight-compat">' +
-      '<span class="insight-compat-icon" aria-hidden="true">' + Copy.lineIcon('🤝') + '</span>' +
-      '<div><h3>' + esc(I.compatTitle) + ' <span class="insight-free-pill">' + esc(I.compatFree) + '</span></h3><p>' + esc(I.compatBlurb) + '</p></div>' +
-    '</div>' +
-    // Ask PsycheAI, the coach, under it, with its price for five questions.
-    '<div class="insight-compat insight-ask">' +
-      '<span class="insight-compat-icon" aria-hidden="true"><span class="ask-mark"></span></span>' +
-      '<div><h3>' + esc(I.askTitle) + ' <span class="insight-free-pill">' + esc(I.askFree) + '</span></h3>' +
-        '<p>' + esc(I.askBlurb) + '</p></div>' +
     '</div>' +
     // Psyche Party, above Psyche Together (README "Psyche Party on the front page"): a bright card, a few sample questions and its link.
     // 9 Dec 2026 (asked by Jared): warm and light, unlike Together's pink; on a laptop, the words left and the questions right.
-    ((P) => '<div class="insight-party">' +
-      '<div class="ip-main">' +
-        '<div class="ip-head"><span class="ip-mark" aria-hidden="true">\u{1F389}</span>' +
-          '<div><h3>' + esc(P.title) + ' <span class="ip-pill">' + esc(P.free) + '</span><span class="ip-new">' + esc(P.badge) + '</span></h3>' +
-          '<p class="ip-tag">' + esc(P.tagline) + '</p></div></div>' +
-        '<p class="ip-lede">' + esc(P.lede) + '</p>' +
-        '<p class="ip-edge">' + esc(P.edge) + '</p>' +
-      '</div>' +
-      '<ul class="ip-qs">' + P.samples.map(([e, q], n) => '<li class="ip-q ip-q-' + n + '"><span aria-hidden="true">' + e + '</span>' + esc(q) + '</li>').join('') + '</ul>' +
-      '<a class="ip-cta" href="' + esc(P.url) + '" target="_blank" rel="noopener">' + esc(P.cta) + ' \u2192</a>' +
+    ((P) => '<div class="prod prod-party" id="p-party">' +
+      prodIntro('party', P, '<span class="prod-badge prod-badge-free">' + esc(P.free) + '</span><span class="prod-badge prod-badge-new">' + esc(P.badge) + '</span>') +
+      prodPoints(P.points, '<li class="prod-stats">' + P.stats.map(([icon, big, small]) => '<span class="prod-stat"><span class="prod-icon" aria-hidden="true">' +
+        Copy.iconHtml(icon) + '</span><span><b>' + esc(big) + '</b> ' + esc(small) + '</span></span>').join('') + '</li>') +
+      '<a class="prod-cta" href="' + esc(P.url) + '" target="_blank" rel="noopener">' + esc(P.cta) + ' \u2192</a>' +
     '</div>')(I.party) +
-    // Psyche Together, under it (README "Psyche Together on the front page"): what it reads, what it finds, what you get.
-    ((T) => '<div class="insight-together">' +
-      '<div class="it-head"><span class="it-mark" aria-hidden="true">' + Copy.iconHtml('💞') + '</span>' +
-        '<div><h3>' + esc(T.title) + ' <span class="insight-price it-price">' + esc(T.price(Prices.label(CURRENCY, 'unlock'))) + '</span><span class="it-new">' + esc(T.badge) + '</span></h3>' +
-        '<p class="it-lede">' + esc(T.lede) + '</p></div></div>' +
-      '<p class="it-hook">' + esc(T.hook) + '</p>' +
+    // Psyche Together (README "Psyche Together on the front page"): what it reads, and the five chapters it writes.
+    ((T) => '<div class="prod prod-together insight-together" id="p-together">' +
+      prodIntro('together', T, '<span class="prod-badge prod-badge-price">' + esc(T.price(Prices.label(CURRENCY, 'unlock'))) + '</span><span class="prod-badge prod-badge-new">' + esc(T.badge) + '</span>') +
       '<div class="it-body">' +
         // The three things it reads, at a triangle's corners; what their agreeing means in its middle.
         '<div class="it-tri" role="group" aria-label="' + esc(T.sources.map(x => x[1]).join(', ')) + '">' +
@@ -3044,15 +3048,19 @@
             '<b>' + esc(what) + '</b><span>' + esc(why) + '</span></div>').join('') +
           '<p class="it-mid"><span>' + esc(T.agree) + '</span><span>' + esc(T.differ) + '</span></p>' +
         '</div>' +
-        // The five chapters: the core of it.
+        // The five chapters, one list.
         '<div class="it-chapters"><p class="it-chapters-title">' + esc(T.chaptersTitle) + '</p><ol>' +
           T.chapters.map(([name, what], n) => '<li><span class="it-num" aria-hidden="true">' + String(n + 1).padStart(2, '0') + '</span>' +
             '<div><b>' + esc(name) + '</b><span>' + esc(what) + '</span></div></li>').join('') + '</ol></div>' +
       '</div>' +
-      '<ul class="it-chips">' + T.chips.map(c => '<li>' + esc(c) + '</li>').join('') + '</ul>' +
-      '<p class="it-note">' + esc(T.note) + '</p>' +
-      '<a class="it-sample" href="' + esc(T.sampleUrl) + '" target="_blank" rel="noopener">' + esc(T.sample) + ' \u2192</a>' +
-    '</div>')(I.together);
+      '<div class="prod-foot"><a class="prod-cta" href="' + esc(T.sampleUrl) + '" target="_blank" rel="noopener">' + esc(T.sample) + ' \u2192</a>' +
+        '<p class="prod-note">' + esc(T.note) + '</p></div>' +
+    '</div>')(I.together) +
+    // Psyche Pair, last and not yet open (15 Dec 2026): what it will be, in pine.
+    ((R) => '<div class="prod prod-pair" id="p-pair">' +
+      prodIntro('pair', R, '<span class="prod-badge prod-badge-soon">' + esc(R.badge) + '</span>') +
+      prodPoints(R.points) +
+    '</div>')(I.pair);
   }
 
   /**
@@ -3473,6 +3481,7 @@
   function show(view) {
     // A sync's result is a popout over My Syncs, not a page of its own.
     if (view === 'report') { openSyncDialog(); return; }
+    if (view === 'welcome') $('#welcome-restore-row').hidden = UPLOADS || Boolean(state.profile);
     if (syncDialog().open) syncDialog().close();
     // Arriving at a home view gives back the entry pushed for whichever
     // secondary view preceded it — a nav link, a fresh scan's result, anything
@@ -3923,9 +3932,20 @@
     go(nav.dataset.nav);
   });
 
+  // Muse only: whatever used to open loading files goes to the Muse prompt instead (UPLOADS, at the top).
+  function toMuse() {
+    if ($('#view-welcome').hidden) show('welcome');
+    const prompt = $('#muse-start');
+    if (!prompt) return;
+    prompt.scrollIntoView({ behavior: scrollBehaviour(), block: 'center' });
+    prompt.classList.remove('is-pointed');
+    void prompt.offsetWidth;
+    prompt.classList.add('is-pointed');
+  }
   // Loading files is folded away on the front page (README "Muse first on the front page"): opened before
   // anything scrolls into it or says something inside it.
   function openFiles() {
+    if (!UPLOADS) { toMuse(); return; }
     const more = $('#files-more');
     if (more) more.open = true;
   }
@@ -6641,6 +6661,7 @@
   // data" with a card already. Opens the data-sources popout first, then goes to the
   // review of whatever comes out of it, then payment, then analysis.
   function startRerun() {
+    if (!UPLOADS) { toMuse(); return; }
     flash('#profile-alert', '');
     addDataAndRerun();
   }
@@ -11355,19 +11376,23 @@
   }
 
   function sayRestore(message) {
-    const alert = $('#restore-alert');
-    alert.textContent = message || '';
-    alert.hidden = !message;
+    for (const alert of [$('#restore-alert'), $('#welcome-restore-alert')]) {
+      alert.textContent = message || '';
+      alert.hidden = !message;
+    }
   }
 
   // Set when a restore closes the Add your data popout, so the upload that
   // opened it ends quietly rather than going back to the main page.
   let restoredBackup = false;
-  $('#restore-open').addEventListener('click', () => {
+  function pickBackup() {
     sayRestore('');
     $('#restore-input').value = '';
     $('#restore-input').click();
-  });
+  }
+  $('#restore-open').addEventListener('click', pickBackup);
+  // With loading files off, the front page's own way to a backup (README "Muse only").
+  $('#welcome-restore').addEventListener('click', pickBackup);
   $('#restore-input').addEventListener('change', async () => {
     const file = $('#restore-input').files && $('#restore-input').files[0];
     // Never over a card this browser already has: that one would be lost.
@@ -13148,6 +13173,7 @@
     return Number.isFinite(score) ? score : null;
   }
   function signalBarOffered() {
+    if (!UPLOADS) return false;
     const score = signalScore();
     return Boolean(state.profile) && score !== null && score < SIGNAL_BAR_BELOW &&
       (hasExplanations(state.profile) || Object.keys(paidAnalysis()).length > 0);

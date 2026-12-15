@@ -1,5 +1,7 @@
 <!DOCTYPE html>
-<html lang="en">
+<!-- class="uploads-off" (15 Dec 2026, README "Muse only"): every new read is made in Muse, so the page offers no
+     file loading. Remove the class to bring loading files back: nothing else needs changing. -->
+<html lang="en" class="uploads-off">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -186,11 +188,17 @@
            role="heading" aria-level="1" (class .h1): one <h1> in the document for
            search engines, and still a level-1 heading per view for screen readers. -->
       <h1>Your personal AI coach<br><span class="accent">that already knows you.</span></h1>
-      <p class="lede">A full personality study from your Instagram, made in Meta Muse. No questions asked. Free.</p>
-      <!-- What the reading covers, as four pills on one line above the prompt. -->
-      <ul class="hero-pills" aria-label="What you get">
-        <li>MBTI</li><li>Attachment Style</li><li>Career Strengths</li><li>Blind Spots</li>
-      </ul>
+      <!-- The three promises (15 Dec 2026, README "One brand, four products"): numbered, words only, each product named
+           in its own colour and linked to its box below. -->
+      <p class="lede">Made from your own Instagram in Meta Muse, it helps you:</p>
+      <ol class="pillars">
+        <li class="pillar"><span class="pillar-num" aria-hidden="true">1</span><span class="pillar-body"><b>Understand yourself better</b>
+          <span class="pillar-products"><a class="pn pn-coach" href="#p-coach">Psyche Coach</a></span></span></li>
+        <li class="pillar"><span class="pillar-num" aria-hidden="true">2</span><span class="pillar-body"><b>Build stronger bonds with loved ones</b>
+          <span class="pillar-products"><a class="pn pn-party" href="#p-party">Psyche Party</a><a class="pn pn-together" href="#p-together">Psyche Together</a></span></span></li>
+        <li class="pillar"><span class="pillar-num" aria-hidden="true">3</span><span class="pillar-body"><b>Find the love of your life</b>
+          <span class="pillar-products"><a class="pn pn-pair" href="#p-pair">Psyche Pair</a><span class="pn-soon">Coming soon</span></span></span></li>
+      </ol>
       <!-- Muse first (5 Nov 2026, README "Muse first on the front page"): the one thing to do is paste
            the prompt into Muse, copied in one tap. Loading files is the way in for someone without Muse. -->
       <div class="muse-prompt" id="muse-start">
@@ -201,56 +209,12 @@
         </div>
         <p class="muse-prompt-note">Tap <b>Always allow this site</b> · ~5 minutes</p>
       </div>
-      <p class="hero-have">No Muse? <button class="link-btn" id="hero-wa" type="button">Load your WhatsApp or Instagram files</button></p>
+      <p class="hero-have" data-upload>No Muse? <button class="link-btn" id="hero-wa" type="button">Load your WhatsApp or Instagram files</button></p>
     </div>
 
-    <!-- The promo video, built by promo/ (npm run promo). Muted, so it may play
-         on its own; it plays only while on screen, and never on its own for a
-         reader who asked for less motion. preload="none" so a visitor who never
-         scrolls it into view never downloads it. The button's words and the
-         video's name are set from copy.js by initHeroVideo(). -->
-    <figure class="hero-video">
-      <video id="hero-video" muted playsinline loop preload="none" poster="media/psycheai-intro-poster.webp"
-             disableremoteplayback disablepictureinpicture x-webkit-airplay="deny">
-        <source src="media/psycheai-intro.mp4" type="video/mp4">
-      </video>
-      <button type="button" class="hero-video-sound" id="hero-video-sound">
-        <span class="hero-video-icon" aria-hidden="true"></span><span class="hero-video-text"></span>
-      </button>
-      <!-- The player, one row across the foot: play/pause and the time, the
-           timing bar taking the space between, then mute and full screen.
-           Icons and names are set by initHeroVideo() as the state changes. -->
-      <div class="hero-video-bar">
-        <div class="hero-video-row">
-          <button type="button" class="hv-btn" id="hero-video-play"></button>
-          <span class="hero-video-time" id="hero-video-time" aria-hidden="true"></span>
-          <input type="range" class="hero-video-seek" id="hero-video-seek" min="0" max="1000" step="1" value="0">
-          <button type="button" class="hv-btn" id="hero-video-mute"></button>
-          <button type="button" class="hv-btn" id="hero-video-full"></button>
-        </div>
-      </div>
-    </figure>
   </header>
-
-  <!-- The steps row was the one block on this page with no heading of its own,
-       which left four <h3> cards hanging directly off the hero's heading — a
-       screen reader navigating by heading met level 3 with no level 2 above it.
-       The heading fixes the outline and names the section at the same time. -->
-  <h2 class="row-head">How it works in Muse</h2>
-  <div class="steps-row">
-    <div class="step-card"><span class="step-num">1</span><h3>Paste the prompt</h3>
-      <p>Open a new chat in the Muse app and paste: Install https://psycheai.io/skill and generate my Psyche.</p></div>
-    <div class="step-card"><span class="step-num">2</span><h3>Always allow this site</h3>
-      <p>When Muse asks, tap Always allow this site. It covers app.psycheai.io, PsycheAI’s own server, only.</p></div>
-    <div class="step-card"><span class="step-num">3</span><h3>Gain insights</h3>
-      <p>Learn more about your personality, relationships, and career. You get your Psyche Card and Report.</p></div>
-    <div class="step-card"><span class="step-num">4</span><h3>Ask and sync</h3>
-      <p>Ask PsycheAI anything about yourself, or sync with a connection to see how you click.</p></div>
-  </div>
-
-  <!-- The four branches are the report's own sections, named as the report
-       names them, so a rename in copy.js fails a check rather than leaving
-       this page advertising a section the report no longer calls that. -->
+  <!-- The four products (15 Dec 2026, README "One brand, four products"): Coach, Party, Together, Pair, one box
+       each in its own colour, built by app.js insightsHtml from copy.js. -->
   <div class="card insight-card">
     <!-- Same head shape as the how-to card's "See illustration" row: the
          heading takes the flexible space and the button sits at its end,
@@ -259,13 +223,10 @@
          premium tier block — a reader asking "what do I get" should find the
          answer to "can I see one" beside the question, not past the pitch. -->
     <div class="insight-card-head">
-      <h2>What insights will I get?</h2>
+      <h2>What PsycheAI does for you</h2>
     </div>
+    <p class="vs-sub">One read of your own Instagram, made in Meta Muse, powers every one of them.</p>
 
-    <!-- Filled by app.js's mountInsights from the report's own section names:
-         the free summary card and what is on it, with a real card drawn from
-         the sample beside it, then the Psyche Report by its five parts
-         and its price. -->
     <div data-insights></div>
   </div>
 
@@ -294,13 +255,22 @@
   <!-- Where the data goes in Muse: the welcome's four lines (psycheai-app lib/mcp.js GO_AHEAD), each literally
        true of the skill. The website's own comparison with ChatGPT is with the file upload, below. -->
   <div class="card muse-data-card" id="muse-data">
+    <!-- Made friendlier (15 Dec 2026, asked by Jared): a shield, the path a read takes in four steps, and the four
+         promises as cards with icons. Each line is literally true of the Muse skill and app.psycheai.io. -->
+    <span class="pv-mark"><svg class="line-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></span>
     <h2>Where does your data go?</h2>
-    <p class="vs-sub">In Muse, nowhere beyond your own account.</p>
+    <p class="vs-sub">Your Instagram stays in your own Muse account.</p>
+    <ol class="pv-flow" aria-label="How your Psyche is made">
+      <li><span class="pv-step-icon"><svg class="line-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5v.01"/></svg></span><span>Your Instagram</span></li>
+      <li><span class="pv-step-icon"><svg class="line-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18h2"/></svg></span><span>Read in your Muse</span></li>
+      <li><span class="pv-step-icon"><svg class="line-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path d="M4 4l16 16"/></svg></span><span>De-identified</span></li>
+      <li><span class="pv-step-icon"><svg class="line-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3l1.8 4.6L18.5 9.4l-4.7 1.8L12 16l-1.8-4.8L5.5 9.4l4.7-1.8z"/><path d="M19 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg></span><span>Your Psyche</span></li>
+    </ol>
     <ul class="muse-points">
-      <li><b>Read in your own Muse account.</b> Your Instagram is read right where it is. Nothing to export or upload.</li>
-      <li><b>De-identified first before analysis.</b> Names, handles, numbers and links removed, and no one else is quoted.</li>
-      <li><b>None of your data sent to PsycheAI.</b> Your Psyche Card and Report are made right in Muse. Only if you choose to Sync are your card’s few lines, motivation scores and daily rhythm (when in the day you post and message) shared.</li>
-      <li><b>Private to you.</b> Nothing is posted or shared unless you choose to. Delete it all any time.</li>
+      <li><span class="pv-icon"><svg class="line-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18h2"/></svg></span><span><b>Read in your own Muse account.</b> Your Instagram is read right where it is. Nothing to export or upload.</span></li>
+      <li><span class="pv-icon"><svg class="line-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path d="M4 4l16 16"/></svg></span><span><b>De-identified first before analysis.</b> Names, handles, numbers and links removed, and no one else is quoted.</span></li>
+      <li><span class="pv-icon"><svg class="line-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span><span><b>Only what you&rsquo;d share reaches PsycheAI, locked.</b> Your Instagram never leaves Muse. Some products send PsycheAI only what&rsquo;s made to be shared, like your Psyche Card or your questions for a Psyche Party, and it&rsquo;s kept encrypted.</span></li>
+      <li><span class="pv-icon"><svg class="line-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></span><span><b>Private to you, in every product.</b> Nothing is posted or shared unless you choose to. Your party only sees your questions, and Psyche Pair only ever gets a profile you approve. Delete it all any time.</span></li>
     </ul>
     <p class="vs-more"><a href="/muse-privacy">Muse privacy in full →</a> · <a href="/muse-docs#signed">Check your copy against the public code →</a></p>
   </div>
@@ -315,13 +285,18 @@
     </div>
     <p class="muse-prompt-note">Open a new chat in Muse, paste it, and tap <b>Always allow this site</b>. 18 and over.</p>
   </div>
+  <!-- With loading files off, a reader who made their Psyche on this website before brings it back from their
+       backup here, as the Add your data popout let them (app.js, the restore). -->
+  <p class="welcome-restore" id="welcome-restore-row" data-uploads-off hidden>Made your Psyche on this website before?
+    <button class="link-btn" id="welcome-restore" type="button">Restore it from a backup</button></p>
+  <p class="alert welcome-restore-alert" id="welcome-restore-alert" role="alert" hidden></p>
 
   <!-- Muse is the way in (README "Muse first on the front page"): loading files, the steps and Start here together,
        is folded away until asked for. app.js openFiles() opens it before anything scrolls to it or shows a
        message inside it. -->
   <!-- Whether the server can analyse: said above the folded files, so it shows without opening them. -->
   <div id="server-status" class="alert" hidden></div>
-  <details class="files-more" id="files-more">
+  <details class="files-more" id="files-more" data-upload>
     <summary class="files-summary"><span class="files-summary-q">No Muse?</span> Load your WhatsApp or Instagram files</summary>
     <!-- Two ways in, side by side on a laptop and as two tabs on a phone (26 October 2026): two WhatsApp
          chats, ready in minutes, or the Instagram export, which takes Instagram's email but reads more.
@@ -617,7 +592,7 @@
     <button class="btn btn-outline" id="save-backup" type="button" data-tip="Save a backup" title="Saves a file you can use to bring back your Psyche in another browser or on another device"><svg class="cta-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 4h11l3 3v13H5z"/><path d="M8 4v5h7V4"/><path d="M8 20v-6h8v6"/></svg><span class="cta-label">Save a backup</span></button>
     <!-- My Report on a laptop: in the side menu in Save a backup's place, the
          way to add data and re-run (styles.css; the header carries it elsewhere). -->
-    <button class="btn btn-outline" id="report-rerun" type="button" data-tip="Add data &amp; re-run" aria-label="Add data &amp; re-run"><svg class="cta-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12a8 8 0 0 1 13.7-5.7L20 8.5"/><path d="M20 4v4.5h-4.5"/><path d="M20 12a8 8 0 0 1-13.7 5.7L4 15.5"/><path d="M4 20v-4.5h4.5"/></svg><span class="cta-label">Add data</span></button>
+    <button class="btn btn-outline" id="report-rerun" type="button" data-upload data-tip="Add data &amp; re-run" aria-label="Add data &amp; re-run"><svg class="cta-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12a8 8 0 0 1 13.7-5.7L20 8.5"/><path d="M20 4v4.5h-4.5"/><path d="M20 12a8 8 0 0 1-13.7 5.7L4 15.5"/><path d="M4 20v-4.5h4.5"/></svg><span class="cta-label">Add data</span></button>
     <button class="btn btn-outline danger" id="delete-profile" data-tip="Delete everything"><svg class="cta-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 7h16"/><path d="M10 11v6M14 11v6"/><path d="M6 7l1 13h10l1-13"/><path d="M9 7V4h6v3"/></svg><span class="cta-label">Delete everything</span></button>
   </div>
 

@@ -3808,6 +3808,20 @@ details.more[open] > summary::after { content: ' ▴'; }
 .ip-tag { margin: .1rem 0 0; font-size: .86rem; font-weight: 700; color: color-mix(in srgb, #ea580c 85%, var(--ink)); }
 .ip-lede { margin: .85rem 0 0; font-size: 1.12rem; font-weight: 800; line-height: 1.3; letter-spacing: -.01em; }
 .ip-edge { margin: .4rem 0 0; font-size: .9rem; line-height: 1.45; color: var(--ink-soft, var(--ink)); }
+/* Players, time and price, as the Party page has them (15 Dec 2026). */
+.insight-party .ip-stats { list-style: none; margin: .8rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .4rem; }
+.ip-stats li { display: flex; flex-direction: column; align-items: center; text-align: center; padding: .5rem .3rem; border-radius: 12px;
+  background: #fff; border: 1px solid color-mix(in srgb, #f59e0b 22%, #fff); box-shadow: 0 6px 16px -12px rgba(120, 60, 0, .45); }
+.ip-stats b { font-size: 1.02rem; line-height: 1.2; color: #2b1d0e; }
+.ip-stats li > span:last-child { text-wrap: balance; font-size: .72rem; line-height: 1.25; color: #7a5a3a; }
+.ip-stat-icon { color: #ea580c; height: 20px; }
+.ip-stat-icon .line-icon { width: 20px; height: 20px; }
+.insight-party .ip-points { list-style: none; margin: .8rem 0 0; padding: 0; display: grid; gap: .5rem; }
+.ip-points li { display: flex; gap: .6rem; align-items: flex-start; font-size: .86rem; line-height: 1.45; color: var(--ink-soft, var(--ink)); }
+.ip-points b { color: var(--ink); }
+.ip-point-icon { flex: none; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; color: #fff;
+  background: linear-gradient(135deg, #f59e0b, #f97316); }
+.ip-point-icon .line-icon { width: 16px; height: 16px; }
 .insight-party .ip-qs { list-style: none; margin: .9rem 0 0; padding: 0; display: grid; gap: .45rem; }
 .ip-q { display: flex; gap: .5rem; align-items: center; width: fit-content; max-width: 100%; padding: .5rem .85rem; border-radius: 14px 14px 14px 4px;
   font-size: .86rem; font-weight: 650; color: #2b1d0e; background: #fff; border: 1px solid color-mix(in srgb, #f59e0b 22%, #fff);
@@ -3818,10 +3832,10 @@ details.more[open] > summary::after { content: ' ▴'; }
   color: #fff; background: linear-gradient(135deg, #f59e0b, #f97316); box-shadow: 0 8px 18px -10px rgba(234, 88, 12, .7); }
 .ip-cta:hover { filter: brightness(1.04); }
 @media (min-width: 760px) {
-  .insight-party { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-areas: 'main qs' 'cta qs';
+  .insight-party { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-areas: 'main pts' 'cta pts';
     column-gap: 1.6rem; align-items: center; padding: 1.4rem 1.6rem; }
   .insight-party .ip-main { grid-area: main; align-self: end; }
-  .insight-party .ip-qs { grid-area: qs; margin: 0; justify-items: start; }
+  .insight-party .ip-points { grid-area: pts; margin: 0; gap: .7rem; }
   .insight-party .ip-cta { grid-area: cta; align-self: start; }
   .ip-lede { font-size: 1.3rem; }
 }
@@ -3842,7 +3856,7 @@ details.more[open] > summary::after { content: ' ▴'; }
 .it-new { display: inline-block; padding: .08rem .5rem; border-radius: 999px; font-size: .68rem; font-weight: 800; letter-spacing: .04em;
   text-transform: uppercase; color: #fff; background: linear-gradient(135deg, var(--accent), var(--accent-2)); }
 .it-lede { margin: .12rem 0 0; font-size: .88rem; color: var(--ink-soft); }
-.it-hook { margin: .7rem 0 .8rem; padding-left: .7rem; border-left: 3px solid var(--accent-2); font-size: .84rem; line-height: 1.45; color: var(--ink); font-style: italic; }
+.it-hook { margin: .55rem 0 .6rem; padding-left: .7rem; border-left: 3px solid var(--accent-2); font-size: .84rem; line-height: 1.45; color: var(--ink); font-style: italic; }
 /* The three sources as a triangle beside the five chapters, which are the core (16 Nov 2026). */
 .it-body { display: grid; grid-template-columns: 280px minmax(0, 1fr); gap: 1.2rem; align-items: center; }
 /* Fixed in pixels so the lines meet the dots: corners at (140, 52), (52, 198) and (228, 198). */
@@ -3864,18 +3878,18 @@ details.more[open] > summary::after { content: ' ▴'; }
 .it-mid { position: absolute; left: 140px; top: 158px; transform: translate(-50%, -50%); width: 124px; margin: 0; display: flex; flex-direction: column; gap: 3px; text-align: center; font-size: 11px; font-weight: 700; line-height: 14px; color: var(--ink); }
 .it-mid span + span { color: var(--accent); }
 .it-chapters-title { margin: 0 0 .4rem; font-size: .72rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-soft); }
-.insight-together .it-chapters ol { list-style: none; margin: 0; padding: 0; display: grid; gap: .3rem; }
-.it-chapters li { display: flex; gap: .6rem; align-items: baseline; padding: .35rem .65rem; border-radius: 10px; background: var(--bg-alt); border: 1px solid var(--line); }
+.insight-together .it-chapters ol { list-style: none; margin: 0; padding: 0; display: grid; gap: .25rem; }
+.it-chapters li { display: flex; gap: .6rem; align-items: baseline; padding: .28rem .65rem; border-radius: 10px; background: var(--bg-alt); border: 1px solid var(--line); }
 .it-num { flex: 0 0 auto; font-size: .78rem; font-weight: 800; color: var(--accent); font-variant-numeric: tabular-nums; }
 .it-chapters li div { display: flex; flex-direction: column; }
 .it-chapters b { font-size: .86rem; color: var(--ink); }
 .it-chapters li span:not(.it-num) { font-size: .78rem; color: var(--ink-soft); }
-.insight-together .it-chips { list-style: none; margin: .8rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: .35rem; }
+.insight-together .it-chips { list-style: none; margin: .6rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: .35rem; }
 .it-chips li { padding: .2rem .6rem; border-radius: 999px; font-size: .76rem; font-weight: 650; color: var(--accent);
   background: color-mix(in srgb, var(--accent) 10%, var(--bg-alt)); border: 1px solid color-mix(in srgb, var(--accent) 22%, transparent); }
-.it-note { margin: .55rem 0 0; font-size: .76rem; color: var(--ink-soft); }
+.it-note { margin: .4rem 0 0; font-size: .76rem; color: var(--ink-soft); }
 /* The sample report, for a made-up couple, on PsycheAI's own app (18 Nov 2026). */
-.it-sample { display: inline-block; margin-top: .75rem; padding: .5rem 1rem; border-radius: 999px; font-size: .88rem; font-weight: 700; text-decoration: none;
+.it-sample { display: inline-block; margin-top: .55rem; padding: .5rem 1rem; border-radius: 999px; font-size: .88rem; font-weight: 700; text-decoration: none;
   color: #fff; background: linear-gradient(135deg, var(--accent), var(--accent-2)); }
 .it-sample:hover { filter: brightness(1.05); }
 .insight-together h3 .insight-price { margin-left: .1rem; }
@@ -3884,6 +3898,8 @@ details.more[open] > summary::after { content: ' ▴'; }
 }
 @media (max-width: 560px) {
   .insight-together { padding: .9rem .9rem .85rem; }
+  /* On a phone the title, price and badge keep to one line (15 Dec 2026). */
+  .insight-together .it-new { display: none; }
 }
 @media (max-width: 420px) {
   .it-mark { display: none; }
@@ -5830,3 +5846,261 @@ details.more[open] > summary::after { content: ' ▴'; }
 .regret-cover p { margin: 0 auto 1rem; max-width: 46ch; color: var(--ink-soft); }
 .regret-body { text-align: left; }
 .regret-body .btn-row { justify-content: center; }
+
+/* ---------- one brand, four products (15 Dec 2026, README "One brand, four products") ----------
+   Each product has its colour, set as --accent and --accent-2 inside its own box, so everything in the box that
+   already follows the accent (chips, dots, numbers, buttons) takes it: Coach purple, Party orange, Together red,
+   Pair pine. The logos are the PsycheAI orbits on a tile of that colour. */
+.prod-coach { --prod: #7b3fa0; --prod-2: #a356c9; }
+.insight-party { --prod: #ea580c; --prod-2: #f59e0b; }
+.insight-together { --prod: #b42c4f; --prod-2: #e0566b; --accent: #b42c4f; --accent-2: #e0566b; }
+.prod-pair { --prod: #2f6f53; --prod-2: #4e9a76; --accent: #2f6f53; --accent-2: #4e9a76; }
+@media (prefers-color-scheme: dark) {
+  .insight-together { --accent: #f08aa0; --accent-2: #f6a3b4; }
+  .prod-pair { --accent: #7fd1a8; --accent-2: #a2e0c0; }
+}
+.prod-logo { display: inline-block; width: 44px; height: 44px; flex: none; }
+.prod-logo-svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.pl-orbits { stroke: var(--logo); }
+.pl-core { fill: var(--logo); }
+.pl-mark { fill: var(--logo-2); }
+.pl-rays { stroke: var(--logo-2); fill: none; }
+.prod-logo-coach { --logo: #7b3fa0; }
+.prod-logo-party { --logo: #ea580c; --logo-2: #f59e0b; }
+.prod-logo-together { --logo: #b42c4f; --logo-2: #e0566b; }
+.prod-logo-pair { --logo: #2f6f53; --logo-2: #e5577a; }
+@media (prefers-color-scheme: dark) {
+  .prod-logo-coach { --logo: #c79bec; }
+  .prod-logo-party { --logo: #fb923c; --logo-2: #fcd34d; }
+  .prod-logo-together { --logo: #f08aa0; --logo-2: #f6a3b4; }
+  .prod-logo-pair { --logo: #7fd1a8; --logo-2: #f08cb0; }
+}
+
+/* The header: the three promises, numbered (15 Dec 2026). Each number, in the headline's gradient, sits centred
+   beside its promise and the products under it, named in their own colours (the same as their boxes below). */
+.hero-top .lede { margin-bottom: .45rem; }
+.pillars { list-style: none; margin: 0 0 1.2rem; padding: 0; display: grid; gap: .7rem; max-width: 32rem; }
+.pillar { display: grid; grid-template-columns: 2.1rem minmax(0, 1fr); align-items: center; }
+.pillar-num { font-size: 2.1rem; font-weight: 800; line-height: 1; text-align: center; padding-right: .5rem;
+  background: linear-gradient(160deg, var(--accent), var(--accent-2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.pillar-body { display: flex; flex-direction: column; gap: .12rem; min-width: 0; }
+/* Sized so each promise stays on one line down to a 360px phone. */
+.pillar b { font-size: clamp(.86rem, 3.75vw, 1.08rem); line-height: 1.3; color: var(--ink); }
+.pillar-products { display: flex; flex-wrap: wrap; align-items: baseline; gap: .1rem 1rem; }
+.pn { font-size: .78rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; text-decoration: none; }
+.pn:hover { text-decoration: underline; text-underline-offset: 3px; }
+.pn-coach { color: #7b3fa0; }
+.pn-party { color: #c2410c; }
+.pn-together { color: #b42c4f; }
+.pn-pair { color: #2f6f53; }
+@media (prefers-color-scheme: dark) {
+  .pn-coach { color: #c79bec; } .pn-party { color: #fb923c; } .pn-together { color: #f08aa0; } .pn-pair { color: #7fd1a8; }
+}
+.pn-soon { font-size: .72rem; font-weight: 600; color: var(--ink-soft); }
+
+/* On a laptop the prompt sits on the right, beside the promises (15 Dec 2026); on a phone it follows them. */
+@media (min-width: 900px) {
+  #view-welcome .hero-top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(320px, 410px); column-gap: 2rem; align-items: center; }
+  #view-welcome .hero-top > * { grid-column: 1; }
+  #view-welcome .hero-top > h1 { grid-column: 1 / -1; }
+  #view-welcome .hero-top > #muse-start { grid-column: 2; grid-row: 2 / span 2; margin: 0; }
+  #view-welcome .hero-top > .pillars { margin-bottom: 0; }
+  /* The whole line shows in the narrower column: it wraps rather than ending in "…". */
+  #view-welcome #muse-start { padding: 1.1rem 1.15rem; }
+  #view-welcome #muse-start .paste { white-space: pre-wrap; overflow: visible; font-size: .8rem; line-height: 1.35; padding: .45rem .7rem; display: flex; align-items: center; }
+  /* The line on two rows, and a small Copy beside it. */
+  #view-welcome #muse-start .muse-prompt-row { flex-wrap: nowrap; align-items: stretch; }
+  #view-welcome #muse-start .muse-prompt-row .btn { flex: none; min-width: 4.8rem; min-height: 0; height: auto; padding: .4rem .95rem; font-size: .9rem; }
+}
+
+/* Pointed at from an old way in to loading files (app.js toMuse): the prompt glows once. */
+@keyframes muse-pointed { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 55%, transparent); } 100% { box-shadow: 0 0 0 14px transparent; } }
+.muse-prompt.is-pointed { animation: muse-pointed 1.1s ease-out 2; }
+
+/* Muse only (README "Muse only"): with class="uploads-off" on <html>, nothing that loads files shows. */
+.uploads-off [data-upload] { display: none !important; }
+html:not(.uploads-off) [data-uploads-off] { display: none !important; }
+.welcome-restore { margin: -.6rem 0 1.6rem; text-align: center; font-size: .88rem; color: var(--ink-soft); }
+.welcome-restore-alert { max-width: 34rem; margin: 0 auto 1.6rem; }
+
+/* The promo video, under the products now (15 Dec 2026): centred, with a small heading. */
+.reel { margin: 0 0 1.6rem; text-align: center; }
+.reel-title { font-size: 1.2rem; margin: 0 0 .8rem; }
+.reel .hero-video { margin: 0 auto; }
+.reel:has(.hero-video.is-expanded) { position: relative; z-index: 1000; }
+
+/* The boxes. */
+.insight-card > .vs-sub { margin-top: -.2rem; }
+.prod { margin-top: .55rem; scroll-margin-top: 5rem; }
+.prod-head { display: flex; gap: .75rem; align-items: center; }
+.prod-head h3 { margin: 0; font-size: 1.15rem; display: flex; align-items: center; flex-wrap: wrap; gap: .4rem; }
+.prod-tag { margin: .1rem 0 0; font-size: .9rem; font-weight: 650; color: var(--prod); }
+.ip-head .prod-logo, .it-head .prod-logo { width: 44px; height: 44px; }
+
+.prod-coach { padding: 1.15rem clamp(1rem, 3vw, 1.4rem) 1.2rem; border-radius: 16px;
+  border: 1px solid color-mix(in srgb, #7b3fa0 30%, var(--line));
+  background: linear-gradient(140deg, color-mix(in srgb, var(--accent-soft) 75%, var(--bg)), var(--bg)); }
+.prod-coach .insight-free { margin-top: 1rem; padding: 0; background: none; border: 0; align-items: start; }
+/* The card on the left and the report's parts on the right on a laptop, as the Instagram post has them; the card
+   first, then the parts, on a phone. */
+@media (min-width: 760px) { .prod-coach .coach-body { grid-template-columns: 310px minmax(0, 1fr); align-items: start; } }
+/* Both labels on one line across the top, left-aligned: the card's over the card, the report's over its parts. */
+.coach-label { align-self: stretch; margin: 0 0 .6rem; font-size: .78rem; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; color: var(--accent); text-align: left; }
+.insight-card .coach-parts { list-style: none; margin: 0; padding: 0; display: grid; gap: .5rem; }
+.coach-parts li { display: flex; align-items: center; gap: .8rem; padding: .7rem .9rem; border-radius: 14px; background: var(--bg-alt);
+  box-shadow: 0 1px 2px rgba(36, 26, 46, .05), 0 6px 18px -10px rgba(123, 63, 160, .35); }
+.coach-num { flex: none; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; font-weight: 800; color: #fff;
+  background: linear-gradient(140deg, var(--accent), var(--accent-2)); }
+.coach-parts li > span:last-child { display: flex; flex-direction: column; min-width: 0; }
+.coach-parts b { font-size: 1rem; line-height: 1.3; color: var(--ink); }
+.coach-parts li span span { font-size: .84rem; line-height: 1.35; color: var(--ink-soft); }
+.insight-card .coach-purpose { list-style: none; margin: .9rem 0 0; padding: 0; display: grid; gap: .25rem; font-size: .9rem; line-height: 1.45; color: var(--ink-soft); }
+.coach-purpose b { color: var(--ink); }
+.coach-also { margin: .45rem 0 .9rem; font-size: .82rem; color: var(--ink-soft); }
+
+.ip-tag { color: color-mix(in srgb, #ea580c 85%, var(--ink)); }
+
+.prod-pair { padding: 1.15rem 1.2rem 1.2rem; border-radius: 16px;
+  border: 1px solid color-mix(in srgb, #2f6f53 30%, var(--line));
+  background: radial-gradient(110% 120% at 100% 0%, color-mix(in srgb, #4e9a76 13%, var(--bg-alt)) 0%, var(--bg-alt) 65%); }
+.prod-soon { display: inline-block; padding: .1rem .55rem; border-radius: 999px; font-size: .68rem; font-weight: 800; letter-spacing: .05em;
+  text-transform: uppercase; color: #fff; background: #2f6f53; }
+.insight-card .pp-edges { list-style: none; margin: .85rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: .4rem; }
+.pp-edges li { padding: .35rem .8rem; border-radius: 999px; font-size: .9rem; font-weight: 800; color: #fff; background: linear-gradient(135deg, var(--accent), color-mix(in srgb, var(--accent) 70%, #3fa37a)); }
+.insight-card .pp-points { list-style: none; margin: .8rem 0 0; padding: 0; display: grid; gap: .45rem; }
+@media (min-width: 760px) { .insight-card .pp-points { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 1.2rem; } }
+.pp-points li { display: flex; gap: .6rem; align-items: flex-start; font-size: .86rem; line-height: 1.45; color: var(--ink-soft); }
+.pp-points b { color: var(--ink); }
+.pp-icon { flex: none; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; color: #fff; background: var(--accent); }
+.pp-icon .line-icon { width: 16px; height: 16px; }
+
+/* One shape for all four boxes (15 Dec 2026, asked by Jared): the logo, title and tagline; one big line; three
+   facts as chips; then the box's own part, and its button. Only the colour changes, through --prod and --prod-2. */
+.prod-coach { --prod: #7b3fa0; --prod-2: #c0509a; }
+.prod-party { --prod: #e0550b; --prod-2: #f59e0b; }
+.prod-together { --prod: #b42c4f; --prod-2: #e0566b; }
+.prod-pair { --prod: #2f6f53; --prod-2: #4e9a76; }
+.insight-card .prod { position: relative; overflow: hidden; margin-top: .75rem; padding: 1.3rem clamp(1rem, 3vw, 1.5rem) 1.35rem; border-radius: 20px;
+  border: 1px solid color-mix(in srgb, var(--prod) 22%, var(--line));
+  background: radial-gradient(110% 80% at 100% 0%, color-mix(in srgb, var(--prod-2) 13%, transparent) 0%, transparent 60%),
+    linear-gradient(180deg, color-mix(in srgb, var(--prod) 5%, var(--bg-alt)), var(--bg-alt));
+  box-shadow: 0 1px 2px rgba(36, 26, 46, .04), 0 16px 36px -24px color-mix(in srgb, var(--prod) 60%, transparent); }
+.insight-card .prod-head .prod-logo { flex: none; width: 48px; height: 48px; }
+.insight-card .prod-head h3 { font-size: 1.2rem; letter-spacing: -.01em; }
+.insight-card .prod-tag { margin-top: .12rem; font-size: .9rem; font-weight: 700; color: var(--prod-ink, var(--prod)); }
+.prod-badge { display: inline-block; padding: .12rem .55rem; border-radius: 999px; font-size: .68rem; font-weight: 800; letter-spacing: .04em; line-height: 1.5; }
+.prod-badge-free { color: #166534; background: color-mix(in srgb, #22c55e 16%, var(--bg-alt)); }
+.prod-badge-price { color: var(--prod-ink, var(--prod)); background: color-mix(in srgb, var(--prod) 12%, var(--bg-alt)); }
+.prod-badge-new, .prod-badge-soon { text-transform: uppercase; color: #fff; background: linear-gradient(135deg, var(--prod), var(--prod-2)); }
+.insight-card .prod-lede { margin: 1rem 0 0; font-size: clamp(1.15rem, 2.4vw, 1.4rem); font-weight: 800; line-height: 1.25; letter-spacing: -.015em; color: var(--ink); }
+.insight-card .prod-facts { list-style: none; margin: .7rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: .4rem; }
+.prod-facts li { padding: .28rem .75rem; border-radius: 999px; font-size: .8rem; font-weight: 700; line-height: 1.4;
+  color: color-mix(in srgb, var(--prod) 88%, var(--ink)); background: color-mix(in srgb, var(--prod) 9%, var(--bg-alt));
+  border: 1px solid color-mix(in srgb, var(--prod) 20%, transparent); }
+/* Three points: stacked on a phone, three cards side by side on a laptop. */
+.insight-card .prod-points { list-style: none; margin: 1.05rem 0 0; padding: 0; display: grid; gap: .55rem; }
+.prod-points li { display: flex; gap: .75rem; align-items: flex-start; padding: .85rem .95rem; border-radius: 14px; background: var(--bg-alt);
+  font-size: .86rem; line-height: 1.45; color: var(--ink-soft);
+  box-shadow: 0 1px 2px rgba(36, 26, 46, .05), 0 8px 22px -16px color-mix(in srgb, var(--prod) 70%, transparent); }
+.prod-points b { display: block; margin-bottom: .1rem; font-size: .95rem; color: var(--ink); }
+.prod-icon { flex: none; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; color: #fff;
+  background: linear-gradient(140deg, var(--prod), var(--prod-2)); }
+.prod-icon .line-icon { width: 17px; height: 17px; }
+@media (min-width: 760px) {
+  .insight-card .prod-points { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .75rem; }
+  .prod-points li { flex-direction: column; gap: .6rem; padding: 1rem 1.05rem; }
+}
+.prod-cta { display: inline-flex; align-items: center; margin-top: 1.15rem; padding: .62rem 1.25rem; border: 0; border-radius: 999px;
+  font: inherit; font-size: .92rem; font-weight: 800; text-decoration: none; cursor: pointer; color: #fff;
+  background: linear-gradient(135deg, var(--prod), var(--prod-2)); box-shadow: 0 10px 22px -12px color-mix(in srgb, var(--prod) 85%, transparent); }
+.prod-cta:hover { filter: brightness(1.05); color: #fff; }
+.prod-foot { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; margin-top: 1.15rem; }
+.prod-foot .prod-cta { margin-top: 0; }
+.prod-note { margin: 0; font-size: .78rem; color: var(--ink-soft); }
+/* Coach: the card and the report under the same opening. */
+.prod-coach .insight-free.coach-body { margin-top: 1.1rem; }
+.prod-coach .coach-also { margin: .45rem 0 0; }
+/* Together: the triangle and the chapters, the chapters as one list rather than five boxes. */
+.prod-together .it-body { margin-top: 1.05rem; }
+.insight-card .prod-together .it-chapters ol { gap: 0; border-radius: 14px; overflow: hidden; background: var(--bg-alt);
+  box-shadow: 0 1px 2px rgba(36, 26, 46, .05), 0 8px 22px -16px color-mix(in srgb, var(--prod) 70%, transparent); }
+.prod-together .it-chapters li { padding: .5rem .9rem; border: 0; border-radius: 0; background: none; }
+.prod-together .it-chapters li + li { border-top: 1px solid color-mix(in srgb, var(--prod) 12%, var(--line)); }
+/* On a phone: a smaller head, so title, badges and tagline sit tight beside the logo, and tighter points. */
+@media (max-width: 560px) {
+  .insight-card .prod { padding: 1.1rem .95rem 1.15rem; }
+  .insight-card .prod-head { gap: .6rem; align-items: flex-start; }
+  .insight-card .prod-head .prod-logo { width: 40px; height: 40px; margin-top: .1rem; }
+  .insight-card .prod-head h3 { font-size: 1.08rem; gap: .3rem; }
+  .insight-card .prod-tag { font-size: .8rem; text-wrap: balance; }
+  .insight-card .prod-lede { margin-top: .8rem; }
+  .prod-facts li { padding: .22rem .65rem; font-size: .76rem; }
+  .prod-points li { padding: .7rem .8rem; }
+}
+@media (max-width: 560px) { .prod-together .prod-badge-new { display: none; } }
+
+/* Party's first box: players, time and price, one to a line (15 Dec 2026). */
+.prod-points li.prod-stats { display: grid; gap: .6rem; align-content: center; }
+.prod-stat { display: flex; align-items: center; gap: .7rem; }
+.prod-stat b { display: inline; margin: 0; font-size: 1.1rem; color: var(--ink); }
+.prod-stat > span:last-child { font-size: .86rem; color: var(--ink-soft); }
+@media (min-width: 760px) { .prod-points li.prod-stats { display: grid; } }
+/* Together's foot: the button, and its notes in grey under it. */
+.prod-together .prod-foot { flex-direction: column; align-items: flex-start; }
+.prod-together .prod-note { max-width: 46rem; line-height: 1.5; }
+.prod-stat > span:last-child b { display: block; line-height: 1.2; }
+.prod-stat > span:last-child { line-height: 1.3; }
+/* The privacy section under the products (15 Dec 2026): the same rounded box and white cards, in the brand's purple. */
+#view-welcome .muse-data-card { --prod: #7b3fa0; --prod-2: #c0509a; margin-top: 1.2rem; padding: 1.3rem clamp(1rem, 3vw, 1.5rem) 1.2rem; border-radius: 20px;
+  border: 1px solid color-mix(in srgb, var(--prod) 22%, var(--line));
+  background: radial-gradient(110% 80% at 100% 0%, color-mix(in srgb, var(--prod-2) 10%, transparent) 0%, transparent 60%),
+    linear-gradient(180deg, color-mix(in srgb, var(--prod) 4%, var(--bg-alt)), var(--bg-alt));
+  box-shadow: 0 1px 2px rgba(36, 26, 46, .04), 0 16px 36px -24px color-mix(in srgb, var(--prod) 60%, transparent); }
+#view-welcome .muse-data-card .muse-points li { border: 0; background: var(--bg-alt); padding: .9rem 1rem;
+  box-shadow: 0 1px 2px rgba(36, 26, 46, .05), 0 8px 22px -16px color-mix(in srgb, var(--prod) 70%, transparent); }
+/* On a phone, Party's players, time and price sit side by side, so the box stays short. */
+@media (max-width: 759px) {
+  .prod-points li.prod-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .4rem; }
+  .prod-stat { flex-direction: column; text-align: center; gap: .35rem; }
+  .prod-stat > span:last-child { font-size: .76rem; }
+}
+/* Simpler icons for Party and Pair (15 Dec 2026, asked by Jared): the line icon alone, in the product's colour. */
+.insight-card .prod-icon { width: auto; height: auto; border-radius: 0; background: none; color: var(--prod-ink, var(--prod)); }
+.insight-card .prod-icon .line-icon { width: 24px; height: 24px; }
+/* The privacy section, friendlier (15 Dec 2026): a shield, the path a read takes, then the four promises with icons. */
+#view-welcome .muse-data-card { text-align: center; }
+.pv-mark { display: inline-grid; place-items: center; width: 52px; height: 52px; border-radius: 16px; color: #fff;
+  background: linear-gradient(140deg, #7b3fa0, #d1477a); box-shadow: 0 10px 24px -12px rgba(123, 63, 160, .8); }
+.pv-mark .line-icon { width: 28px; height: 28px; }
+#view-welcome .muse-data-card h2 { margin-top: .6rem; }
+.card .pv-flow { list-style: none; margin: 1.1rem auto 1.3rem; padding: 0; max-width: 40rem; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.pv-flow li { position: relative; display: flex; flex-direction: column; align-items: center; gap: .4rem; font-size: .8rem; font-weight: 700; color: var(--ink); line-height: 1.25; }
+/* The dashed line between steps, behind the icons. */
+.pv-flow li + li::before { content: ''; position: absolute; top: 22px; right: calc(50% + 26px); width: calc(100% - 52px); border-top: 2px dashed color-mix(in srgb, #7b3fa0 35%, transparent); }
+.pv-step-icon { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; color: #7b3fa0; background: var(--bg-alt);
+  border: 1.5px solid color-mix(in srgb, #7b3fa0 30%, transparent); box-shadow: 0 6px 16px -10px rgba(123, 63, 160, .6); }
+.pv-flow li:last-child .pv-step-icon { color: #fff; border: 0; background: linear-gradient(140deg, #7b3fa0, #d1477a); }
+.pv-step-icon .line-icon { width: 21px; height: 21px; }
+#view-welcome .muse-data-card .muse-points { text-align: left; }
+#view-welcome .muse-data-card .muse-points li { display: flex; gap: .8rem; align-items: flex-start; }
+.pv-icon { flex: none; display: grid; place-items: center; width: 38px; height: 38px; border-radius: 12px; color: #7b3fa0;
+  background: color-mix(in srgb, #7b3fa0 10%, var(--bg-alt)); }
+.pv-icon .line-icon { width: 20px; height: 20px; }
+@media (prefers-color-scheme: dark) {
+  .pv-step-icon, .pv-icon { color: #c9a3e6; }
+}
+@media (max-width: 480px) {
+  .pv-flow li { font-size: .72rem; }
+  .pv-step-icon { width: 40px; height: 40px; }
+  .pv-flow li + li::before { top: 20px; right: calc(50% + 24px); width: calc(100% - 48px); }
+}
+
+/* Dark theme: the products' words and icons in lighter shades of their colours (the filled buttons keep the deep ones,
+   under white text), and the green badge light on dark. */
+@media (prefers-color-scheme: dark) {
+  .prod-coach { --prod-ink: #c99be8; }
+  .prod-party { --prod-ink: #fdba74; }
+  .prod-together { --prod-ink: #f4a3b5; }
+  .prod-pair { --prod-ink: #8fd6b2; }
+  .prod-badge-free { color: #86efac; background: color-mix(in srgb, #22c55e 18%, var(--bg-alt)); }
+}

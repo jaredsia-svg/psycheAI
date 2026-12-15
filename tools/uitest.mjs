@@ -645,7 +645,16 @@ const originalNewPage = browser.newPage.bind(browser);
 // saved, and Playwright's own answer to a dialog is to dismiss it, which would cancel each reload and goto.
 const leaveFreely = context => context.on('page', opened => opened.on('dialog', d => (d.type() === 'beforeunload' ? d.accept() : d.dismiss()).catch(() => {})));
 const rawNewContextUnwatched = browser.newContext.bind(browser);
-const rawNewContext = async options => { const context = await rawNewContextUnwatched(options); leaveFreely(context); return context; };
+// Loading files is switched off on the site (15 Dec 2026, README "Muse only"): index.html carries
+// class="uploads-off". The file flows stay in the code to bring back, so the suite keeps checking them on the
+// page with the switch removed; the Muse-only page has its own checks (museOnlyPage).
+const uploadsOn = context => context.route(url => /^(localhost|127\.0\.0\.1)$/.test(url.hostname) && (url.pathname === '/' || url.pathname.endsWith('.html')), async route => {
+  const response = await route.fetch();
+  const body = (await response.text()).replace('<html lang="en" class="uploads-off">', '<html lang="en">');
+  await route.fulfill({ response, body });
+});
+const rawNewContext = async options => { const context = await rawNewContextUnwatched(options); leaveFreely(context); await uploadsOn(context); return context; };
+const museOnlyPage = async options => { const context = await rawNewContextUnwatched(options); leaveFreely(context); await context.addInitScript(PRIVATE_CLOSED); const opened = await context.newPage(); opened.on('close', () => context.close().catch(() => {})); return opened; };
 const rawNewPage = async options => {
   const context = await rawNewContext(options);
   const opened = await context.newPage();
@@ -882,8 +891,8 @@ try {
       ways.tabs === 'none' && ways.tags.join('|') === '⚡ About 2 minutes|🎯 Most complete · 2 hours' &&
       ways.note === '💡 Get best of both worlds and the highest signal score by requesting your Instagram data now, and loading it together with your WhatsApp chats.' && !ways.google &&
       /Export chat/.test(optionalCard) && /Without media/.test(optionalCard), JSON.stringify(ways));
-  check('"How it works in Muse": paste the prompt, allow once, your Psyche in 5 minutes, ask and sync (README "Muse first on the front page"), and nothing calls Google recommended',
-    /How it works in Muse/.test(await page.locator('#view-welcome').innerText()) && /Open a new chat in the Muse app and paste: Install https:\/\/psycheai\.io\/skill and generate my Psyche\./.test(await page.locator('#view-welcome').innerText()) &&
+  check('"How it works in Muse" is gone (15 Dec 2026): the closing prompt says how, and nothing calls Google recommended',
+!/How it works in Muse/.test(await page.locator('#view-welcome').innerText()) && /Open a new chat in Muse, paste it, and tap Always allow this site\./.test(await page.locator('#view-welcome').innerText()) &&
       !/Google data is also recommended/.test(await page.locator('#view-welcome').innerText()));
   {
     // The hero's "No Muse?" link goes to the files' steps, on this page.
@@ -1364,6 +1373,11 @@ try {
   {
     const priv = await rawNewPage({ viewport: { width: 390, height: 844 } });
     try {
+      // A private window's quota, as Chromium gave it when this check was written: newer builds give private
+      // windows a normal-sized quota, so the check sets it as the normal window's check below does.
+      await priv.addInitScript(() => {
+        navigator.storage.estimate = () => Promise.resolve({ quota: 400e6, usage: 0 });
+      });
       await priv.goto('http://localhost:' + PORT + '/', { waitUntil: 'load' });
       await priv.waitForSelector('#inapp-warn:not([hidden])', { timeout: 10000 }).catch(() => {});
       const note = await priv.evaluate(() => ({ shown: !document.querySelector('#inapp-warn').hidden,
@@ -2889,17 +2903,21 @@ try {
           (await guidePage.locator('.hero-have #hero-wa').innerText()).trim() === 'Load your WhatsApp or Instagram files' &&
           /^No Muse\?/.test((await guidePage.locator('.hero-have').innerText()).trim()) &&
           (await guidePage.locator('#hero-start, #hero-load, .hero-actions').count()) === 0 &&
-          /A full personality study from your Instagram, made in Meta Muse\. No questions asked\. Free\./.test(await guidePage.locator('.hero .lede').innerText()));
-      check('above the prompt, four pills on one line: MBTI, Attachment Style, Career Strengths, Blind Spots',
-        await guidePage.evaluate(() => { const lis = [...document.querySelectorAll('.hero-pills li')];
-          return lis.map(l => l.textContent).join('|') === 'MBTI|Attachment Style|Career Strengths|Blind Spots' &&
-            new Set(lis.map(l => Math.round(l.getBoundingClientRect().top))).size === 1 &&
-            lis.at(-1).getBoundingClientRect().right <= innerWidth &&
-            (document.querySelector('.hero-pills').compareDocumentPosition(document.querySelector('#hero-prompt')) & Node.DOCUMENT_POSITION_FOLLOWING) > 0; }));
+          (await guidePage.locator('.hero .lede').innerText()).trim() === 'Made from your own Instagram in Meta Muse, it helps you:');
+      // One brand, four products (15 Dec 2026, README "One brand, four products"): three numbered promises, each
+      // naming its products, each on one line, before the prompt.
+      check('above the prompt, three numbered promises, each naming its products and each on one line',
+        await guidePage.evaluate(() => { const lis = [...document.querySelectorAll('.pillars .pillar')];
+          return lis.map(l => l.querySelector('.pillar-num').textContent + ' ' + l.querySelector('b').textContent + ': ' +
+              [...l.querySelectorAll('.pn')].map(a => a.textContent).join(', ')).join(' | ') ===
+              '1 Understand yourself better: Psyche Coach | 2 Build stronger bonds with loved ones: Psyche Party, Psyche Together | 3 Find the love of your life: Psyche Pair' &&
+            lis.every(l => { const b = l.querySelector('b'); return b.getBoundingClientRect().height < parseFloat(getComputedStyle(b).lineHeight || '20') * 1.6 || b.getClientRects().length === 1; }) &&
+            [...document.querySelectorAll('.pillars .pn')].map(a => a.getAttribute('href')).join(' ') === '#p-coach #p-party #p-together #p-pair' &&
+            (document.querySelector('.pillars').compareDocumentPosition(document.querySelector('#hero-prompt')) & Node.DOCUMENT_POSITION_FOLLOWING) > 0; }));
       check('further down, the Muse way again: where the data goes in Muse (the welcome\'s four points) and the prompt with its Copy button before the files',
         await guidePage.evaluate(() => {
           const data = document.querySelector('#muse-data'), cta = document.querySelector('#muse-cta'), files = document.querySelector('#request-data');
-          return !!(data && cta && files) && /None of your data sent to PsycheAI\. Your Psyche Card and Report are made right in Muse\. Only if you choose to Sync are your card’s few lines, motivation scores and daily rhythm \(when in the day you post and message\) shared\./.test(data.textContent.replace(/\s+/g, ' ')) &&
+          return !!(data && cta && files) && /Only what you’d share reaches PsycheAI, locked\. Your Instagram never leaves Muse\. Some products send PsycheAI only what’s made to be shared, like your Psyche Card or your questions for a Psyche Party, and it’s kept encrypted\./.test(data.textContent.replace(/\s+/g, ' ')) &&
             cta.querySelector('#cta-prompt').textContent === 'Install https://psycheai.io/skill and generate my Psyche' && !!cta.querySelector('button[data-copy="cta-prompt"]') &&
             (cta.compareDocumentPosition(files) & Node.DOCUMENT_POSITION_FOLLOWING) > 0;
         }));
@@ -3051,23 +3069,17 @@ try {
   // line because a lede that lists everything reads as a specification rather
   // than a claim. "and other insights" is doing that work now, so the check
   // asserts the four that are named rather than every framework that exists.
-  // Since 25 October 2026 the lede is the personality study, with no questions: the headline above is the coach.
-  check('the hero lede is a full personality study from your own data, with no questions asked',
+  // Since 15 Dec 2026 (README "One brand, four products") the lede leads into the three promises: what PsycheAI
+  // helps you do, from your own Instagram in Muse. The headline above stays the coach.
+  check('the hero lede says it is made from your own Instagram in Meta Muse and leads into the promises',
     await page.evaluate(() => {
       const lede = document.querySelector('#view-welcome .hero .lede');
-      return Boolean(lede) && lede.textContent.replace(/\s+/g, ' ').trim() ===
-        'A full personality study from your Instagram, made in Meta Muse. No questions asked. Free.';
+      return Boolean(lede) && lede.textContent.replace(/\s+/g, ' ').trim() === 'Made from your own Instagram in Meta Muse, it helps you:' &&
+        lede.nextElementSibling && lede.nextElementSibling.matches('ol.pillars');
     }),
     (await page.locator('#view-welcome .hero .lede').count())
       ? (await page.locator('#view-welcome .hero .lede').innerText()).replace(/\s+/g, ' ').trim()
       : 'no lede');
-  // The claim the whole product rests on, and the one thing no quiz-based
-  // competitor can make: nothing was asked, the report comes off behaviour
-  // that already happened. Pinned because it is the sentence most likely to be
-  // softened by accident in a later rewrite.
-  check('and the hero still says no questions are asked, the actual differentiator',
-    /No questions asked\./.test(await page.locator('#view-welcome .hero .lede').innerText()),
-    (await page.locator('#view-welcome .hero .lede').innerText()).replace(/\s+/g, ' ').trim());
   // The privacy badge moved out of the hero and down to the upload card, then
   // further down to sit under the thing that asks for the file — once the two
   // switches that used to sit between them moved into the review dialog, that
@@ -3181,164 +3193,19 @@ try {
   // was 48px, it is 26 now.
   const bandBelow = () => page.evaluate(() => {
     const hero = document.querySelector('#view-welcome .hero').getBoundingClientRect();
-    const last = Math.max(...['.hero-have', '.hero-video']
+    const last = Math.max(...['.hero-have', '#muse-start']
       .map(selector => document.querySelector(selector).getBoundingClientRect().bottom));
     return Math.round(hero.bottom - last);
   });
   check('the warm band closes just under the last thing in the hero, not a screen later',
     (await bandBelow()) < 34, (await bandBelow()) + 'px of band below it');
 
-  // ---- the hero's video ----
+  // ---- no video ----
   //
-  // 9:16, so its size is set by its width: centred under the buttons on a
-  // phone and no taller than most of the screen, beside the headline on a
-  // laptop, and in neither case wider than the page.
-  for (const [label, width, height] of [['phone', 390, 844], ['laptop', 1280, 900]]) {
-    const vp = await browser.newPage({ viewport: { width, height } });
-    try {
-      await vp.goto('http://localhost:' + PORT + '/', { waitUntil: 'load' });
-      await booted(vp);
-      const box = await vp.evaluate(() => {
-        const r = el => document.querySelector(el).getBoundingClientRect();
-        const v = r('.hero-video');
-        return { left: v.left, right: v.right, top: v.top, bottom: v.bottom, width: v.width, height: v.height,
-          actionsBottom: r('.hero-have').bottom, h1Right: r('#view-welcome h1').right, h1Top: r('#view-welcome h1').top,
-          viewport: innerWidth, scroll: document.documentElement.scrollWidth };
-      });
-      check('the hero video keeps its 9:16 shape on a ' + label,
-        Math.abs(box.height / box.width - 16 / 9) < 0.02, Math.round(box.width) + '×' + Math.round(box.height));
-      check('and widens the page by nothing on a ' + label, box.scroll <= box.viewport, box.scroll + ' > ' + box.viewport);
-      if (label === 'phone') {
-        check('on a phone it sits centred under the buttons, no taller than three quarters of the screen',
-          box.top >= box.actionsBottom && Math.abs((box.left + box.right) / 2 - width / 2) < 2 &&
-          box.height <= height * 0.75, JSON.stringify(box));
-      } else {
-        check('on a laptop it sits beside the headline, phone-sized',
-          box.left >= box.h1Right && box.top < box.actionsBottom && box.width <= 260, JSON.stringify(box));
-      }
-    } finally {
-      await vp.close();
-    }
-  }
-  {
-    const video = await page.evaluate(async () => {
-      const v = document.querySelector('#hero-video');
-      const status = async url => (await fetch(url, { method: 'HEAD' })).status;
-      return { muted: v.muted, inline: v.playsInline, preload: v.getAttribute('preload'),
-        name: v.getAttribute('aria-label'), want: window.PsycheCopy.TEXT.heroVideoLabel,
-        button: document.querySelector('#hero-video-sound').textContent.trim(),
-        sound: window.PsycheCopy.TEXT.heroVideoSound,
-        poster: await status(v.getAttribute('poster')), source: await status(v.querySelector('source').getAttribute('src')) };
-    });
-    check('the video starts muted and inline, and downloads nothing until it is on screen',
-      video.muted && video.inline && video.preload === 'none', JSON.stringify(video));
-    check('it is named for a screen reader, and its one button offers sound',
-      video.name === video.want && video.button.endsWith(video.sound), JSON.stringify(video));
-    check('its poster and the video itself are both there to be served',
-      video.poster === 200 && video.source === 200, JSON.stringify(video));
-  }
-  // The video's own player: a timing bar, play/pause, the time, mute, and full
-  // screen / back. Each control is named for what pressing it does, and full
-  // screen takes the whole player so the controls come with it.
-  {
-    await page.locator('#hero-video-full').scrollIntoViewIfNeeded();
-    const T = await page.evaluate(() => window.PsycheCopy.TEXT);
-    const named = () => page.evaluate(() => Object.assign(Object.fromEntries(['play', 'mute', 'full', 'seek']
-      .map(id => [id, document.querySelector('#hero-video-' + id).getAttribute('aria-label')])),
-    { paused: document.querySelector('#hero-video').paused }));
-    const before = await named();
-    check('the video has a timing bar, play, mute and full screen, each named for what it does',
-      before.play === (before.paused ? T.heroVideoPlayShort : T.heroVideoPause) && before.mute === T.heroVideoUnmute && before.full === T.heroVideoFull &&
-        before.seek === T.heroVideoSeek && /\d:\d\d \/ /.test(await page.locator('#hero-video-time').innerText()),
-      JSON.stringify(before));
-    // Sound on and off from the bar.
-    await page.click('#hero-video-mute');
-    const soundOn = await page.evaluate(() => ({ muted: document.querySelector('#hero-video').muted,
-      label: document.querySelector('#hero-video-mute').getAttribute('aria-label'),
-      invite: document.querySelector('#hero-video-sound').hidden }));
-    await page.click('#hero-video-mute');
-    const soundOff = await page.evaluate(() => document.querySelector('#hero-video').muted);
-    check('its mute button turns the sound on and off, and "Tap for sound" steps aside while it is on',
-      !soundOn.muted && soundOn.label === T.heroVideoMute && soundOn.invite && soundOff, JSON.stringify(soundOn));
-    await page.click('#hero-video-full');
-    await page.waitForFunction(() => document.fullscreenElement, null, { timeout: 3000 }).catch(() => {});
-    await settle(page, '.hero-video');
-    const inFull = await page.evaluate(() => {
-      const frame = document.querySelector('.hero-video');
-      const bar = document.querySelector('.hero-video-bar').getBoundingClientRect();
-      return { full: document.fullscreenElement === frame, muted: document.querySelector('#hero-video').muted,
-        fit: getComputedStyle(document.querySelector('#hero-video')).objectFit,
-        fills: Math.abs(frame.getBoundingClientRect().width - innerWidth) < 2,
-        barShown: bar.bottom <= innerHeight + 1 && bar.height > 20,
-        label: document.querySelector('#hero-video-full').getAttribute('aria-label') };
-    });
-    await page.click('#hero-video-full');
-    await page.waitForFunction(() => !document.fullscreenElement, null, { timeout: 3000 }).catch(() => {});
-    await frames(page);
-    const after = await page.evaluate(() => ({ full: Boolean(document.fullscreenElement),
-      label: document.querySelector('#hero-video-full').getAttribute('aria-label') }));
-    check('full screen takes the whole player, the video whole and the controls with it, with sound',
-      inFull.full && inFull.fills && inFull.barShown && inFull.fit === 'contain' && !inFull.muted &&
-        inFull.label === T.heroVideoExitFull, JSON.stringify(inFull));
-    check('and the same button brings it back to the page',
-      !after.full && after.label === T.heroVideoFull, JSON.stringify(after));
-    await page.evaluate(() => { const v = document.querySelector('#hero-video'); v.muted = true; v.pause(); });
-  }
-  // On a phone the player expands over the page rather than using the
-  // browser's full screen, which on Android lays its own "drag from top to
-  // exit" notice over the video; the phone's Back closes it like any player.
-  // Casting is turned off, which is what put a cast button in its corner.
-  {
-    const phone = await browser.newPage({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
-    try {
-      await phone.goto('http://localhost:' + PORT + '/', { waitUntil: 'load' });
-      await booted(phone);
-      const cast = await phone.evaluate(() => document.querySelector('#hero-video').disableRemotePlayback);
-      const depth = await phone.evaluate(() => history.length);
-      await phone.locator('#hero-video-full').scrollIntoViewIfNeeded();
-      await phone.tap('#hero-video-full');
-      await phone.waitForFunction(() => document.querySelector('.hero-video').classList.contains('is-expanded'), null, { timeout: 5000 }).catch(() => {});
-      await settle(phone, '.hero-video');
-      const open = await phone.evaluate(() => {
-        const frame = document.querySelector('.hero-video');
-        const r = frame.getBoundingClientRect();
-        const top = document.elementFromPoint(innerWidth / 2, 30);
-        return { expanded: frame.classList.contains('is-expanded'), browserFull: Boolean(document.fullscreenElement),
-          covers: r.left === 0 && r.top === 0 && Math.round(r.width) === innerWidth && Math.round(r.height) === innerHeight,
-          onTop: frame.contains(top), muted: document.querySelector('#hero-video').muted,
-          fit: getComputedStyle(document.querySelector('#hero-video')).objectFit, depth: history.length,
-          label: document.querySelector('#hero-video-full').getAttribute('aria-label') };
-      });
-      await phone.goBack();
-      await phone.waitForFunction(() => !document.querySelector('.hero-video').classList.contains('is-expanded'), null, { timeout: 5000 }).catch(() => {});
-      await frames(phone);
-      const closed = await phone.evaluate(() => ({ expanded: document.querySelector('.hero-video').classList.contains('is-expanded'),
-        welcome: !document.querySelector('#view-welcome').hidden, url: location.pathname }));
-      check('on a phone the video is never cast: no cast button', cast === true, String(cast));
-      check('on a phone full screen covers the window with the player, sound on, without the browser\'s full screen',
-        open.expanded && !open.browserFull && open.covers && open.onTop && !open.muted && open.fit === 'contain' &&
-          open.depth === depth + 1, JSON.stringify(open));
-      check('and the phone\'s Back closes it, staying on the page',
-        !closed.expanded && closed.welcome && closed.url === '/', JSON.stringify(closed));
-    } finally {
-      await phone.close();
-    }
-  }
-  // A reader who asked for less motion is never shown a moving picture
-  // uninvited: the button says it will play rather than offering sound.
-  {
-    const still = await browser.newPage({ viewport: { width: 1100, height: 900 }, reducedMotion: 'reduce' });
-    try {
-      await still.goto('http://localhost:' + PORT + '/', { waitUntil: 'load' });
-      await booted(still);
-      const state = await still.evaluate(() => ({ paused: document.querySelector('#hero-video').paused,
-        button: document.querySelector('#hero-video-sound').textContent.trim(), want: window.PsycheCopy.TEXT.heroVideoPlay }));
-      check('with reduced motion the video waits to be played, and the button says so',
-        state.paused && state.button.endsWith(state.want), JSON.stringify(state));
-    } finally {
-      await still.close();
-    }
-  }
+  // The promo video left the front page on 15 Dec 2026 (README "One brand, four products"); its files stay in
+  // docs/media and initHeroVideo does nothing without it, so it can come back as one block of index.html.
+  check('the front page carries no video, and nothing breaks without it',
+    await page.evaluate(() => !document.querySelector('#view-welcome video, .hero-video, .reel')));
   // ---- the heading outline ----
   //
   // Somebody navigating by heading meets these in order and nothing else. A
@@ -3355,27 +3222,9 @@ try {
       ? headingSkips.map(h => 'h' + h.level + ' "' + h.text + '"').join(', ') + ' after h' +
         outline[outline.indexOf(headingSkips[0]) - 1].level
       : outline.map(h => 'h' + h.level).join(' '));
-  check('the steps row is the section the new level names',
-    outline.length > 1 && outline[1].level === 2 && /how it works/i.test(outline[1].text),
+  check('after the headline, the first section is the four products',
+    outline.length > 1 && outline[1].level === 2 && outline[1].text === 'What PsycheAI does for you',
     JSON.stringify(outline[1] || null));
-  // It reads as a heading, not as a caption: the page's own ink, the same as
-  // the headings inside the cards below it. Compared against a card heading
-  // rather than against a hex value, so it stays right in both themes — the
-  // dark theme's ink is nearly white, and a literal black would vanish.
-  check('the section label is the page ink, not the muted grey',
-    await page.evaluate(() => {
-      const label = getComputedStyle(document.querySelector('.row-head')).color;
-      const heading = getComputedStyle(document.querySelector('.step-card h3')).color;
-      const muted = getComputedStyle(document.querySelector('.step-card p')).color;
-      return label === heading && label !== muted;
-    }),
-    await page.evaluate(() => getComputedStyle(document.querySelector('.row-head')).color +
-      ' vs card heading ' + getComputedStyle(document.querySelector('.step-card h3')).color));
-  // How it works in Muse (5 Nov 2026, README "Muse first on the front page"): paste, allow once, the Psyche, ask and sync.
-  check('the four steps are the Muse way: paste the prompt, always allow this site, gain insights, ask and sync',
-    (await page.locator('.step-card h3').allInnerTexts()).join(' | ') === 'Paste the prompt | Always allow this site | Gain insights | Ask and sync' &&
-      /It covers app\.psycheai\.io, PsycheAI’s own server, only\./.test(await page.locator('.step-card').nth(1).innerText()),
-    (await page.locator('.step-card h3').allInnerTexts()).join(' | '));
   // ---- the footer ----
   const footer = await page.evaluate(() => {
     const nav = document.querySelector('.nav-links a[data-nav="about"]');
@@ -4067,28 +3916,49 @@ try {
     await page.mouse.move(2, 2);
     check('and moving away hides it again', (await page.locator('.peek-pop').count()) === 0);
   }
-  // The free tier: what is on the summary card, by the card's own labels,
-  // and a real card drawn beside it.
+  // ---- the four products (15 Dec 2026, README "One brand, four products") ----
+  //
+  // One box each, in its own colour, in one shape: logo, title and tagline, one big line, then its own part.
+  // Psyche Coach first: a real sample card beside the report's five parts.
   await page.waitForFunction(() => {
     const el = document.querySelector('#insight-card-preview');
     return el && el.children.length > 0;
   }, null, { timeout: 15000 }).catch(() => null);
-  const freeTier = await page.evaluate(() => {
-    const C = window.PsycheCopy;
-    const tier = document.querySelector('#view-welcome .insight-free');
-    return {
-      badge: tier && tier.querySelector('.tier-badge') && tier.querySelector('.tier-badge').textContent.trim(),
-      items: tier ? [...tier.querySelectorAll('.card-features strong')].map(n => n.textContent.trim()) : [],
-      want: [C.STRUCTURED.titles.motivators, C.TEXT.cardType, C.TEXT.cardBigFive, C.STRUCTURED.cardStandFor, C.STRUCTURED.cardInto],
-      preview: Boolean(document.querySelector('#insight-card-preview .psyche-card, #insight-card-preview > *')),
-    };
+  const products = await page.evaluate(() => {
+    const I = window.PsycheCopy.STRUCTURED.insights;
+    return [...document.querySelectorAll('#view-welcome .insight-card .prod')].map(box => ({
+      id: box.id, title: box.querySelector('.prod-head h3').firstChild.textContent.trim(),
+      badges: [...box.querySelectorAll('.prod-head h3 > span')].map(n => n.textContent.trim()),
+      tag: box.querySelector('.prod-tag').textContent, lede: box.querySelector('.prod-lede').textContent,
+      logo: Boolean(box.querySelector('.prod-logo svg')), logoFill: box.querySelector('.prod-logo svg rect') ? 'rect' : 'none',
+      facts: box.querySelectorAll('.prod-facts').length,
+      want: { coach: I.coach.tagline, pair: I.pair.tagline },
+    }));
   });
-  check('the free tier is the summary card: everything on it, by the card\'s own labels',
-    freeTier.badge === 'Free in Muse' && freeTier.items.length === 8 &&
-    freeTier.want.every(label => freeTier.items.includes(label)), JSON.stringify(freeTier));
-  check('and a real card from the sample is drawn beside the list', freeTier.preview);
-  check('with no caption under it',
-    await page.evaluate(() => !/A real card, from the sample report/i.test(document.querySelector('#view-welcome .insight-free').textContent)));
+  check('four product boxes in order, Coach, Party, Together, Pair, each with its logo (no background), title, tagline and one big line, and no chips',
+    products.map(p => p.id).join() === 'p-coach,p-party,p-together,p-pair' &&
+      products.map(p => p.title).join('|') === 'Psyche Coach|Psyche Party|Psyche Together|Psyche Pair' &&
+      products.every(p => p.logo && p.logoFill === 'none' && p.tag && p.lede && p.facts === 0), JSON.stringify(products));
+  check('Coach is "Your personal coach that already knows you.", Free in Muse; Pair is the matchmaker, coming soon',
+    products[0].tag === 'Your personal coach that already knows you.' && products[0].badges.join() === 'Free in Muse' &&
+      products[1].badges.join() === 'Free,New' && products[2].tag === 'A relationship coach for the two of you.' &&
+      products[3].tag === 'Your personal matchmaker that understands you.' && products[3].badges.join() === 'Coming soon', JSON.stringify(products));
+  const coach = await page.evaluate(() => {
+    const box = document.querySelector('#p-coach');
+    return { labels: [...box.querySelectorAll('.coach-label')].map(n => n.textContent),
+      parts: [...box.querySelectorAll('.coach-parts b')].map(n => n.textContent),
+      nums: [...box.querySelectorAll('.coach-num')].map(n => n.textContent).join(''),
+      purpose: [...box.querySelectorAll('.coach-purpose li')].map(n => n.textContent),
+      preview: Boolean(box.querySelector('#insight-card-preview .psyche-card, #insight-card-preview > *')) };
+  });
+  check('Coach: the Psyche Card (a real sample, drawn) beside the Psyche Report\'s five numbered parts, by the report\'s own names',
+    coach.labels.join('|') === 'Psyche Card|Psyche Report · 5 parts' && coach.preview && coach.nums === '12345' &&
+      coach.parts.join('|') === 'Who you are|What drives you|How you connect|How you work|Putting it together', JSON.stringify(coach));
+  check('and it says the card is made to share and the report is just for you',
+    coach.purpose.join('|') === 'Psyche Card is made to share. Post it or send it to friends.|Psyche Report is just for you. The full read, with the evidence behind every finding.',
+    coach.purpose.join('|'));
+  check('with no caption under the card',
+    await page.evaluate(() => !/A real card, from the sample report/i.test(document.querySelector('#p-coach').textContent)));
   // The preview is a button: clicking it shows the full card full screen in
   // the sample card dialog, and escape puts it away again.
   {
@@ -4133,202 +4003,74 @@ try {
     await page.setViewportSize({ width: 1100, height: 900 });
   }
   check('the welcome page no longer offers the Enneagram or the old IG behaviour branch',
-    !/Enneagram|IG behaviour/.test(await page.evaluate(() =>
-      [...document.querySelectorAll('#view-welcome .insight-free-copy, #view-welcome .insight-premium, #view-welcome .insight-compat')]
-        .map(n => n.textContent).join(' '))));
-  // The premium tier: the full report by its five parts, by the report's own
-  // part names, and the price the unlock charges.
-  const premiumTier = await page.evaluate(() => {
-    const S = window.PsycheCopy.STRUCTURED;
-    const tier = document.querySelector('#view-welcome .insight-premium');
-    return {
-      parts: tier ? [...tier.querySelectorAll('.insight-part h4')].map(n => n.textContent.trim()) : [],
-      want: ['who', 'drives', 'connect', 'career', 'together'].map(key => S.parts[key].title),
-      nums: tier ? [...tier.querySelectorAll('.insight-part-num')].map(n => n.textContent) : [],
-      connectChips: tier ? [...tier.querySelectorAll('.insight-part')[2].querySelectorAll('.insight-part-chips span')].map(n => n.textContent) : [],
-      careerChips: tier ? [...tier.querySelectorAll('.insight-part')[3].querySelectorAll('.insight-part-chips span')].map(n => n.textContent) : [],
-      togetherChips: tier ? tier.querySelectorAll('.insight-part')[4].querySelectorAll('.insight-part-chips').length : -1,
-      oldLine: tier ? tier.querySelectorAll('.insight-premium-how').length : -1,
-    };
-  });
-  // Free, as the card is: the card's own green badge over the title, and no price in the head.
-  check('the front page\'s Psyche Report wears the card\'s green "Free in Muse" badge to the right of its title, as the card does, with no price in its head',
+    !/Enneagram|IG behaviour/.test(await page.evaluate(() => document.querySelector('#view-welcome .insight-card').textContent)));
+  check('the old tiers, Sync and Ask blocks are gone; no price for the report on the front page',
+    await page.evaluate(() => !document.querySelector('#view-welcome :is(.insight-premium, .insight-compat, .insight-ask, .insight-rerun, .premium-tier-price)') &&
+      !/US\$/.test(document.querySelector('#p-coach').textContent)));
+  check('Party: players, time and price in a box of their own first, then two points, then its button to the Party page',
     await page.evaluate(() => {
-      const tier = document.querySelector('#view-welcome .insight-premium');
-      const badge = tier && tier.querySelector('.premium-tier-head .tier-badge-free');
-      const card = document.querySelector('#view-welcome .insight-free .tier-badge-free');
-      const look = el => el && [getComputedStyle(el).backgroundColor, getComputedStyle(el).color].join();
-      // On the title's line, to its right (26 October 2026), for the report and the card alike.
-      const beside = (b, t) => { const x = b.getBoundingClientRect(), y = t.getBoundingClientRect();
-        return x.left >= y.right - 1 && Math.abs((x.top + x.bottom) / 2 - (y.top + y.bottom) / 2) <= 8; };
-      return Boolean(badge && card) && badge.textContent === 'Free in Muse' && card.textContent === 'Free in Muse' && look(badge) === look(card) &&
-        beside(badge, tier.querySelector('.tier-title')) &&
-        beside(card, document.querySelector('#view-welcome .insight-free .tier-title')) &&
-        !tier.querySelector('.premium-tier-head .premium-tier-price') && !/first one is free/i.test(tier.textContent);
-    }) && premiumTier.oldLine === 0);
-  // No re-run price on the front page since 5 Nov 2026: in Muse a fresh read is free (README "Free in Muse, on the front page").
-  check('the front page names no re-run price under the Psyche Report',
-    await page.evaluate(() => !document.querySelector('#view-welcome .insight-rerun') && !/Re-runs are/.test(document.querySelector('#view-welcome .insight-premium').textContent)));
-  check('the premium tier is the Psyche Report, by its five numbered parts',
-    premiumTier.parts.join() === premiumTier.want.join() && premiumTier.nums.join() === '01,02,03,04,05' &&
-      premiumTier.parts.join('|') === 'Who you are|What drives you|How you connect|How you work|Putting it together',
-    JSON.stringify(premiumTier));
-  check('and How you connect carries a Conflict style pill, after Attachment style',
-    premiumTier.connectChips.join('|') === 'Your love languages|Attachment style|Conflict style|Who suits you',
-    premiumTier.connectChips.join('|'));
-  check('and Putting it together has one pill, Your development plan, in place of its line (27 October 2026)',
-    premiumTier.togetherChips === 1, String(premiumTier.togetherChips));
-  check('and How you work is a part of its own: your edge, what holds you back, the careers that suit you',
-    premiumTier.careerChips.join('|') === 'Your edge|What holds you back|Careers that suit you',
-    premiumTier.careerChips.join('|'));
-  check('and Psyche Sync and Ask PsycheAI are both "Free in Muse", in the card tier\'s faint green design',
-    await page.evaluate(() => { const c = document.querySelector('#view-welcome .insight-compat'), pill = c && c.querySelector('h3 .insight-free-pill');
-      const price = document.querySelector('#view-welcome .insight-ask .insight-free-pill');
-      const badge = document.querySelector('#view-welcome .tier-badge-free');
-      const look = el => el && [getComputedStyle(el).backgroundColor, getComputedStyle(el).color].join();
-      return Boolean(pill && price && badge) && pill.textContent === 'Free in Muse' && price.textContent === 'Free in Muse' && /Psyche Sync/.test(c.querySelector('h3').textContent) &&
-        getComputedStyle(pill).backgroundColor !== 'rgba(0, 0, 0, 0)' && look(pill) === look(badge) && look(price) === look(badge); }));
-  check('and under it, Ask PsycheAI: a personal coach that already knows you, with no price on the front page',
-    await page.evaluate(() => { const a = document.querySelector('#view-welcome .insight-ask');
-      return Boolean(a) && /Ask PsycheAI/.test(a.textContent) && /already knows you/.test(a.textContent) &&
-        !/for 5|US\$/.test(a.textContent); }));
-
-  // ---- the premium tier block ----
-  //
-  // Built once from PAID_SECTIONS, so what it advertises cannot drift from what
-  // the report renders. That is the whole reason it is generated rather than
-  // written into index.html by hand.
-  //
-  // One slot now, on the welcome page. It used to have a second on the FAQ,
-  // under a "What you can expect?" card that the FAQ rewrite replaced: that
-  // page answers "what does it cost?" in a sentence naming the price now, and
-  // no longer enumerates the four sections the money buys. Worth knowing what
-  // that costs a reader — the enumeration was generated from the source of
-  // truth, so it could never be wrong, where a sentence can be — but the
-  // welcome page still carries the generated block, which is where somebody
-  // deciding whether to pay actually meets it.
+      const box = document.querySelector('#p-party');
+      const stats = [...box.querySelectorAll('.prod-stat')].map(n => n.textContent.replace(/\s+/g, ' ').trim());
+      const points = [...box.querySelectorAll('.prod-points > li:not(.prod-stats) b')].map(n => n.textContent);
+      const cta = box.querySelector('a.prod-cta');
+      return box.querySelector('.prod-points > li').matches('.prod-stats') &&
+        stats.join('|') === '2–20+ players|~30 minutes|Free best with Muse & IG' &&
+        points.join('|') === 'Made for who you really are.|Grow closer to your people.' &&
+        box.querySelector('.prod-lede').textContent === 'How well do your friends & family really know you?' &&
+        Boolean(cta) && cta.getAttribute('href') === 'https://psycheai.io/party' && cta.textContent === 'Start a Psyche Party →';
+    }));
+  check('Together: the triangle and the five chapters, its sample, and the research, plan and check-in in grey under it',
+    await page.evaluate(() => {
+      const box = document.querySelector('#p-together');
+      return box.querySelectorAll('.it-node').length === 3 && box.querySelectorAll('.it-chapters li').length === 5 &&
+        box.querySelector('a.prod-cta').getAttribute('href') === 'https://app.psycheai.io/together/sample' &&
+        box.querySelector('.prod-note').textContent === 'Backed by research, with a 28-day plan and a check-in 4 weeks later. About 2 minutes each, in your own Muse. Coaching, not counselling.' &&
+        !box.querySelector('.it-chips, .it-hook');
+    }));
+  check('Pair: three short points, no steps and no button while it is coming soon',
+    await page.evaluate(() => {
+      const box = document.querySelector('#p-pair');
+      return [...box.querySelectorAll('.prod-points b')].map(n => n.textContent).join('|') === 'No swiping. No burnout.|Ready in about 3 minutes.|Smart matching by AI.' &&
+        /80%\+/.test(box.textContent) && !box.querySelector('.pp-steps, .prod-cta');
+    }));
   // The footer no longer shows a release number.
   check('the footer shows no version number',
     (await page.locator('#footer-version').count()) === 0 && !/\bv\d+\.\d+\.\d+\b/.test(await page.locator('.footer').innerText()));
-  // The price is the one number on this page a reader makes a decision on, so
-  // it is pinned against the same string the unlock button renders rather than
-  // against a literal — two places showing different prices is worse than
-  // either being wrong on its own.
-  check('the price shown is the one the unlock button charges',
-    await page.evaluate(() => {
-      const label = window.PsycheCopy.TEXT.premiumPriceLabel;
-      return [...document.querySelectorAll('.premium-tier-price')]
-        .every(node => node.textContent.trim() === label) && /US\$5/.test(label);
-    }),
-    (await page.locator('.premium-tier-price').allInnerTexts()).join(' | '));
-  check('and Your Psyche Report stands alone in its head, with no "Premium" badge, and its blurb says what it holds beyond the card',
-    await page.evaluate(() => document.querySelectorAll('.premium-tier-head .mode-badge').length === 0 &&
-      document.querySelector('.premium-tier .tier-blurb').textContent === 'Every part of your card explained, with the evidence from your own data behind each finding. Plus deeper insights the card has no room for: your attachment style, career strengths, wellbeing and a plan to grow.'));
-  // Since 27 October 2026 no part keeps a line: the plan is a pill too.
-  check('every part is its pills, the last one "Your development plan", with no lines beneath',
-    await page.evaluate(() => document.querySelectorAll('.premium-tier .insight-part-q').length === 0 &&
-      [...document.querySelectorAll('.premium-tier .insight-part:last-child .insight-part-chips span')].map(s => s.textContent).join('|') === 'Your development plan') &&
-      await page.evaluate(() => document.querySelectorAll('.premium-tier .insight-part').length === 5));
-  // ---- "See sample report" closes the premium tier ----
-  //
-  // It sat beside "What insights will I get?" for a while; it now closes the
-  // full premium report's own tier, at its bottom right, so "can I see one"
-  // comes straight after what the full report holds. The heading stands alone.
-  check('the insight card opens with its heading alone',
+  check('the insight card opens with its heading and one line under it',
     await page.evaluate(() => {
       const head = document.querySelector('#view-welcome .insight-card-head');
-      if (!head) return false;
-      const h2 = head.querySelector('h2');
-      return Boolean(h2) && /What insights will I get/.test(h2.textContent) &&
-        !head.querySelector('button') &&
-        head === document.querySelector('.insight-card').firstElementChild;
+      const h2 = head && head.querySelector('h2');
+      return Boolean(h2) && h2.textContent === 'What PsycheAI does for you' && !head.querySelector('button') &&
+        head === document.querySelector('.insight-card').firstElementChild &&
+        head.nextElementSibling.textContent === 'One read of your own Instagram, made in Meta Muse, powers every one of them.';
     }));
-  check('the sample button sits inside the premium tier, as its last thing',
+  check('"See sample" closes Coach\'s report column, in the product\'s filled button',
     await page.evaluate(() => {
       const btn = document.querySelector('#insight-sample');
-      const tier = document.querySelector('#view-welcome .insight-premium');
-      return Boolean(btn && tier && tier.contains(btn)) &&
-        btn.textContent.trim() === window.PsycheCopy.STRUCTURED.insights.sampleButton &&
-        btn.closest('.insight-premium-foot') === tier.lastElementChild;
+      const col = document.querySelector('#p-coach .coach-report');
+      const s = getComputedStyle(btn);
+      return Boolean(btn && col) && col.lastElementChild === btn && btn.classList.contains('prod-cta') &&
+        btn.textContent.trim() === window.PsycheCopy.STRUCTURED.insights.sampleButton && /gradient/.test(s.backgroundImage);
     }));
-  // Filled purple would make it a second loud call next to the hero's filled
-  // button. Checked as computed style, not the class list, so a rule
-  // change that quietly refilled the button would still be caught.
-  check('the sample button is outlined, not filled like the hero\'s main button',
-    await page.evaluate(() => {
-      const s = getComputedStyle(document.querySelector('#insight-sample'));
-      return /rgba?\(0, ?0, ?0, ?0\)|transparent/.test(s.backgroundColor) &&
-        parseFloat(s.borderWidth) >= 2;
-    }));
-  // Bottom right on a laptop and a phone alike: its right edge meets the
-  // tier's content edge and nothing in the tier sits below it.
-  {
-    await page.setViewportSize({ width: 1100, height: 900 });
-    await settle(page);
-    const row = await page.evaluate(() => {
-      const button = document.querySelector('#insight-sample').getBoundingClientRect();
-      const last = [...document.querySelectorAll('.insight-premium .insight-extras li')].pop().getBoundingClientRect();
-      return { sameLine: Math.abs((button.top + button.bottom) / 2 - (last.top + last.bottom) / 2) < 14,
-        text: document.querySelector('#insight-sample').textContent.trim(),
-        extras: [...document.querySelectorAll('.insight-premium .insight-extras li')].map(li => li.textContent.trim()),
-        icons: document.querySelectorAll('.insight-premium .insight-extras li svg.line-icon').length };
-    });
-    check('on a laptop "See sample" shares the last line of what comes with the report, the re-run footnote',
-      row.sameLine && row.text === 'See sample' &&
-        row.extras.join('|') === 'A report file to keep|Evidence behind every finding' && row.icons === 2, JSON.stringify(row));
-  }
-  for (const [label, width] of [['a laptop', 1100], ['a phone', 390]]) {
-    await page.setViewportSize({ width, height: 900 });
-    await settle(page);
-    const place = await page.evaluate(() => {
-      const tier = document.querySelector('.insight-premium');
-      const pad = parseFloat(getComputedStyle(tier).paddingRight);
-      const t = tier.getBoundingClientRect();
-      const b = document.querySelector('#insight-sample').getBoundingClientRect();
-      // Below the five parts; on a laptop it shares the last line with the extras.
-      const lowest = Math.max(...[...tier.querySelectorAll('.insight-part')]
-        .map(n => n.getBoundingClientRect().bottom));
-      return { rightGap: Math.round(t.right - pad - b.right), below: b.top >= lowest - 1 };
-    });
-    check('on ' + label + ' the sample button sits at the premium tier\'s bottom right',
-      Math.abs(place.rightGap) <= 2 && place.below, JSON.stringify(place));
-  }
-  await page.setViewportSize({ width: 1100, height: 900 });
-  // The two tiers sit side by side with nothing squeezed: the free tier puts
-  // the card beside its list on a laptop and under it on a phone, and the
-  // five parts go two by two (the last across the row), then one by one.
-  const tierLayout = {};
+  const boxLayout = {};
   for (const width of [1100, 390]) {
     await page.setViewportSize({ width, height: 900 });
     await settle(page);
-    tierLayout[width] = await page.evaluate(() => {
-      const list = document.querySelector('.insight-free .card-features').getBoundingClientRect();
-      const card = document.querySelector('.insight-preview').getBoundingClientRect();
-      const parts = [...document.querySelectorAll('.insight-part')].map(p => Math.round(p.getBoundingClientRect().top));
-      // The eight things on the card are one white box, four rows of two.
-      const box = document.querySelector('.insight-free .card-features');
-      const items = [...box.children].map(li => li.getBoundingClientRect());
-      const bg = getComputedStyle(box).backgroundColor;
-      return { cardBeside: card.left >= list.right - 1, cardBelow: card.top >= list.bottom - 1, partRows: new Set(parts).size,
-        boxes: document.querySelectorAll('.insight-free .card-features').length,
-        filled: !/rgba\(0, 0, 0, 0\)|transparent/.test(bg),
-        featureRows: new Set(items.map(r => Math.round(r.top))).size,
-        featureCols: new Set(items.map(r => Math.round(r.left))).size,
-        inBox: items.every(r => r.left >= list.left - 1 && r.right <= list.right + 1),
+    boxLayout[width] = await page.evaluate(() => {
+      const r = sel => document.querySelector(sel).getBoundingClientRect();
+      const rows = sel => new Set([...document.querySelectorAll(sel)].map(n => Math.round(n.getBoundingClientRect().top))).size;
+      return { cardBeside: r('#p-coach .insight-deck-wrap').right <= r('#p-coach .coach-report').left + 1,
+        cardAbove: r('#p-coach .insight-deck-wrap').bottom <= r('#p-coach .coach-report').top + 1,
+        partyRows: rows('#p-party .prod-points > li'), pairRows: rows('#p-pair .prod-points > li'),
         spill: document.documentElement.scrollWidth - document.documentElement.clientWidth };
     });
   }
   await page.setViewportSize({ width: 1100, height: 900 });
-  check('on a laptop the deck of cards sits beside its list and the parts run two by two, the plan across the last row',
-    tierLayout[1100].cardBeside && tierLayout[1100].partRows === 3, JSON.stringify(tierLayout[1100]));
-  for (const width of [1100, 390]) {
-    const t = tierLayout[width];
-    check('at ' + width + 'px the eight things on the card are one filled box, four rows of two',
-      t.boxes === 1 && t.filled && t.featureRows === 4 && t.featureCols === 2 && t.inBox, JSON.stringify(t));
-  }
+  check('on a laptop the card sits beside the report\'s parts, and Party\'s and Pair\'s three boxes run side by side',
+    boxLayout[1100].cardBeside && boxLayout[1100].partyRows === 1 && boxLayout[1100].pairRows === 1, JSON.stringify(boxLayout[1100]));
   check('on a phone they stack, with nothing running off the side',
-    tierLayout[390].cardBelow && tierLayout[390].partRows === 5 && tierLayout[390].spill <= 1,
-    JSON.stringify(tierLayout[390]));
+    boxLayout[390].cardAbove && boxLayout[390].partyRows === 3 && boxLayout[390].pairRows === 3 && boxLayout[390].spill <= 1,
+    JSON.stringify(boxLayout[390]));
   // The gallery: the full sample's card and five more, each a different
   // character and person, in a strip that scrolls sideways without the page
   // doing so; full screen, the cards step left and right and wrap round.
@@ -4424,7 +4166,9 @@ try {
     return page.evaluate(selectors => {
       const lin = c => { c /= 255; return c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4); };
       const lum = r => 0.2126 * lin(r[0]) + 0.7152 * lin(r[1]) + 0.0722 * lin(r[2]);
-      const parse = s => (s.match(/\d+/g) || [0, 0, 0]).slice(0, 3).map(Number);
+      // rgb(r, g, b), or color(srgb r g b) from 0 to 1, as color-mix() computes.
+      const parse = s => /^color\(srgb/.test(s) ? (s.match(/[\d.]+/g) || [0, 0, 0]).slice(0, 3).map(n => Number(n) * 255)
+        : (s.match(/\d+/g) || [0, 0, 0]).slice(0, 3).map(Number);
       const out = {};
       for (const sel of selectors) {
         const node = document.querySelector(sel);
@@ -4437,7 +4181,8 @@ try {
       return out;
     }, selectors);
   };
-  const accentFilled = ['.step-num'];
+  // The products' filled badges (15 Dec 2026): the green Free in Muse, and Together's price.
+  const accentFilled = ['#p-coach .prod-badge-free', '#p-together .prod-badge-price'];
   const selectors = accentFilled;
   const darkContrast = await contrastOn('dark');
   const lightContrast = await contrastOn('light');
@@ -4485,8 +4230,8 @@ try {
   check('the filled button does not get darker at the pink end in the light theme',
     buttonLight.start >= 4.5 && buttonLight.end >= 4.25, JSON.stringify(buttonLight));
 
-  check('step four offers Ask PsycheAI and Sync with a connection',
-    /^Ask PsycheAI anything about yourself, or sync with a connection to see how you click\.$/.test((await page.locator('.step-card').nth(3).locator('p').innerText()).replace(/\s+/g, ' ').trim()));
+  check('Coach still mentions asking your coach and syncing with a friend, as a footnote',
+    (await page.locator('#p-coach .coach-also').innerText()).trim() === 'Then ask your coach anything about yourself, or sync with a friend.');
 
   // Until a profile exists both of these lead straight back to the upload
   // page, so they are noise on a first visit.

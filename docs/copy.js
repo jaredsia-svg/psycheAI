@@ -1290,6 +1290,42 @@
     // full report by its five parts. Section names are taken from the report's
     // own labels in app.js, so these hold only what the page says around them.
     insights: {
+      // One brand, four products (15 Dec 2026, asked by Jared; README "One brand, four products"): the welcome page's
+      // products section, one box each, in this order, each with its own logo and colour.
+      coach: {
+        title: 'Psyche Coach',
+        tagline: 'Your personal coach that already knows you.',
+        // Every box has the same shape (15 Dec 2026, asked by Jared): title and tagline, one big line, then its own part.
+        lede: 'Understand yourself better, from your own Instagram.',
+        // Laid out as the Instagram post "Your Card & Report" (7 Nov 2026; asked by Jared, 15 Dec 2026): the card
+        // to share on one side, the report's five parts on the other. The part names are the report's own.
+        cardLabel: 'Psyche Card',
+        reportLabel: 'Psyche Report \u00b7 5 parts',
+        partLines: {
+          who: 'Patterns \u00b7 MBTI & Big Five \u00b7 Wellbeing',
+          drives: 'Motivators \u00b7 Interests \u00b7 Values',
+          connect: 'Love languages \u00b7 Attachment \u00b7 Who suits you',
+          career: 'Work style \u00b7 Career fit \u00b7 Next moves',
+          together: 'Your plan to grow',
+        },
+        // What each is for (asked by Jared, 15 Dec 2026), then Ask PsycheAI and Psyche Sync as a footnote, not sold.
+        purpose: [['Psyche Card', 'made to share. Post it or send it to friends.'],
+          ['Psyche Report', 'just for you. The full read, with the evidence behind every finding.']],
+        also: 'Then ask your coach anything about yourself, or sync with a friend.',
+      },
+      pair: {
+        title: 'Psyche Pair',
+        badge: 'Coming soon',
+        tagline: 'Your personal matchmaker that understands you.',
+        lede: 'Matched on who you are, not how you swipe.',
+        // Its edge (15 Dec 2026, asked by Jared): no swiping, about 3 minutes, from your own Instagram, matched by AI.
+        // As psycheai-app builds it: weekly drops, up to two picks, 80%+ fit only (lib/weekly.js THRESHOLD).
+        points: [
+          ['🌱', 'No swiping. No burnout.', 'A few matches a week, each an 80%+ fit.'],
+          ['⏱', 'Ready in about 3 minutes.', 'One paste in Muse. No questionnaire, no interview.'],
+          ['💘', 'Smart matching by AI.', 'Matched on how you really live, and told why you two fit.'],
+        ],
+      },
       // "Free in Muse" since 5 Nov 2026 (README "Free in Muse, on the front page"): Muse is the way in.
       freeBadge: 'Free in Muse',
       freeTitle: 'Your Psyche Card',
@@ -1343,13 +1379,12 @@
         // 9 Dec 2026 (asked by Jared): the tagline under the title, and the question names family too.
         tagline: 'The party game that\u2019s about you',
         lede: 'How well do your friends & family really know you?',
-        // Its edge over other party games (9 Dec 2026, asked by Jared): no generic deck, questions about each player.
-        edge: 'No generic cards: every question is about one of you, from your own Instagram.',
-        // Real question types from the game (psycheai-app lib/partydeck.js and the quiz), with made-up names.
-        samples: [
-          ['📸', 'What would Jake most want to do after retiring?'],
-          ['👽', 'What is Emily secretly obsessed with?'],
-          ['😂', 'In a heist, who here gets everyone caught?'],
+        // As the Party page has them (psycheai-app lib/partypage.js, 15 Dec 2026, asked by Jared).
+        // Players, time and price in a box of their own, first (as the Party page has them).
+        stats: [['🤝', '2\u201320+', 'players'], ['⏱', '~30', 'minutes'], ['🎁', 'Free', 'best with Muse & IG']],
+        points: [
+          ['🎯', 'Made for who you really are.', 'Every question comes from your own Instagram, written by Muse, or typed by you. No deck of strangers\u2019 trivia.'],
+          ['💞', 'Grow closer to your people.', 'See who really knows you, and learn what you never knew about your friends and family.'],
         ],
         cta: 'Start a Psyche Party',
         url: 'https://psycheai.io/party',
@@ -1361,6 +1396,7 @@
         // (the same amounts as the report), bought on PsycheAI's own page, never inside Muse.
         price: p => p + ' for both',
         badge: 'New',
+        tagline: 'A relationship coach for the two of you.',
         lede: 'Your AI relationship coach, built from both your Psyches.',
         hook: 'Couples who stay together turn towards each other\u2019s small bids 86% of the time. Couples who split: 33% (Gottman). What\u2019s your number?',
         // The triangle (16 Nov 2026): the three things it reads, at its corners.
@@ -1380,8 +1416,7 @@
           ['Attachment & Commitment', 'How each of you attaches, and how secure you feel'],
           ['Conflict & Repair', 'What you disagree about, your cycle, how you repair'],
         ],
-        chips: ['Backed by research', 'A 28-day plan', 'A check-in 4 weeks later'],
-        note: 'About 2 minutes each, in your own Muse. Coaching, not counselling.',
+        note: 'Backed by research, with a 28-day plan and a check-in 4 weeks later. About 2 minutes each, in your own Muse. Coaching, not counselling.',
         sample: 'See a sample report',
         sampleUrl: 'https://app.psycheai.io/together/sample',
       },
@@ -2065,6 +2100,7 @@
     '📈': '<path d="M3 17l6-6 4 4 8-8M15 7h6v6"/>',
     '💘': '<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/><path d="M9.5 11.5l2 2 3.5-4"/>',
     '🔇': '<path d="M11 5L6 9H3v6h3l5 4zM16 9l5 6M21 9l-5 6"/>',
+    '⏱': '<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M10 2h4"/>',
   };
 
   /** The line icon standing in for an emoji, as SVG markup, or '' for one with none. */
