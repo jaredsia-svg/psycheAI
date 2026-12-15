@@ -2192,7 +2192,9 @@ async function museInstall(request, response) {
 // player's own address, which it trusts only with the shared PSYCHE_EDGE_SECRET (the same value on both services).
 const PARTY_APP = process.env.PSYCHE_APP_ORIGIN || 'https://app.psycheai.io';
 // 11 Dec 2026: /party-skill too, so the invite line can name psycheai.io.
-const PARTY_PROXIED = /^\/(?:party(?:\/.*)?|party-skill(?:\/.*)?|quiz\/character\/[^/]+|sync\/?)$/i;
+// 15 Dec 2026 (asked by Jared): /pair and /pair/* too, so Psyche Pair from the website stays on psycheai.io/pair
+// (psycheai-app README "Psyche Pair from the website": its page, skill files and the locked hand-over).
+const PARTY_PROXIED = /^\/(?:party(?:\/.*)?|party-skill(?:\/.*)?|pair(?:\/.*)?|quiz\/character\/[^/]+|sync\/?)$/i;
 const PARTY_PASS = ['content-type', 'content-length', 'accept', 'accept-encoding', 'accept-language', 'user-agent', 'range', 'if-none-match', 'if-modified-since'];
 const PARTY_BACK = ['content-type', 'content-length', 'content-encoding', 'cache-control', 'etag', 'last-modified', 'accept-ranges', 'content-range',
   'content-security-policy', 'location', 'vary'];
