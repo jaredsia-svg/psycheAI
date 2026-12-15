@@ -2647,6 +2647,8 @@ and the hub `/game-night-ideas` (every other one sits under it in the breadcrumb
   not from `docs/`; the selftest's sitemap checks leave it out (it is not in `docs/`), and IndexNow sends it too.
   The game page itself became indexable the same day (psycheai-app README, "Found by search").
 - **The guides' footer** gained a row of the party pages. 63 pages in the sitemap from `docs/`, plus `/party`.
+- **The character pages lead to the party** (asked by Jared the same day): each of the five character pages and /characters has a "Play it with your friends" section, since Psyche Party's finale is which character each friend is, with "Start a Psyche Party".
+- **Dr Watson's page is back** (asked by Jared the same day): he is public domain (Arthur Conan Doyle) and still a character people get, and had lost his page only when he left the samples (21 October). `MARKETED` has six; his page names Sherlock Holmes, The Tin Man and Mulan as most in sync (`MARKETING_SYNCS`), and /dr-watson-personality no longer redirects. 64 pages in the sitemap.
 
 **Psyche Party date nights in the Muse privacy pages** (15 December 2026). `/muse-privacy` and `/muse-docs` said tagged
 posts are read "never who posted them". For a Psyche Party date night (Couples) the skill now notes who posted the posts

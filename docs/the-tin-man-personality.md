@@ -4,7 +4,7 @@ description: "Gentle, devoted and all heart, even when they doubt it. What it me
 canonical: https://psycheai.io/the-tin-man-personality
 author: "Jared, founder of PsycheAI"
 published: 2026-10-21
-updated: 2026-10-29
+updated: 2026-12-15
 ---
 
 # Most like The Tin Man
@@ -40,6 +40,10 @@ A Tin Man reading is someone whose kindness runs deeper than they give themselve
 MBTI types this temperament often reads as: [ISFP](https://psycheai.io/isfp-personality) [INFP](https://psycheai.io/infp-personality)
 
 Most in sync with [Mulan](https://psycheai.io/mulan-personality), [Rapunzel](https://psycheai.io/rapunzel-personality) and [Odysseus](https://psycheai.io/odysseus-personality).
+
+## Play it with your friends
+
+Psyche Party is a free game on everyone’s phone. Its finale shows each player’s character, and everyone guesses which friend is which.
 
 ## How the character is chosen
 

@@ -8,7 +8,7 @@
 //
 // What it writes:
 //   faq.html, sample-report.html                   from docs/index.html and docs/sample.json
-//   characters.html, <slug>-personality.html (5)   from tools/seo/characters.mjs (MARKETED)
+//   characters.html, <slug>-personality.html (6)   from tools/seo/characters.mjs (MARKETED)
 //   mbti-types.html, <type>-personality.html (16)  from tools/seo/types.mjs
 //   the topic pages                                 from tools/seo/topics.mjs
 //   sitemap.xml, llms.txt
@@ -175,6 +175,8 @@ const faqBlock = faq => section('Questions', faq.map(([q, a]) => `<h3>${esc(q)}<
 const faqSchema = faq => ({ '@type': 'FAQPage', mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: textOf(a) } })) });
 
 const pages = new Map();
+// 15 December 2026 (asked by Jared): the character pages lead to Psyche Party, whose finale is "Which character are you?"
+const PARTY_CHARS = section('Play it with your friends', '<p>Psyche Party is a free game on everyone’s phone. Its finale shows each player’s character, and everyone guesses which friend is which.</p><p class="btn-row"><a class="btn" href="/party">Start a Psyche Party</a></p>');
 
 // ---------- characters ----------
 const byName = new Map(CHARACTERS.map(c => [c.name, c]));
@@ -201,6 +203,7 @@ for (const c of CHARACTERS) {
       section(`You might be most like ${c.name} if…`, ticks(c.signs)) +
       section('Strengths and what to watch', `<h3>Strengths</h3>${ticks(c.strengths)}<h3>Worth watching</h3>${ticks(c.growth)}`) +
       section('Often paired with', `<p>MBTI types this temperament often reads as: ${types}</p><p>Most in sync with ${syncs}.</p>`) +
+      PARTY_CHARS +
       section('How the character is chosen', `<p>Your Psyche Card names the character whose temperament is closest to yours, from ${CATALOGUE_SIZE} characters, using the same evidence as your MBTI and Big Five: how you post, write, keep in touch and spend your attention. It is a reading of temperament, never of looks.</p><p class="fineprint">Characters belong to their owners. PsycheAI is not affiliated with or endorsed by any of them.</p>`) +
       faqBlock(faq),
   }));
@@ -216,6 +219,7 @@ for (const c of CHARACTERS) {
     h1: 'Which character are you most like?',
     lede: `Your Psyche Card names the character whose temperament is closest to yours, out of ${CATALOGUE_SIZE}, read from how you actually behave in your own data. No quiz.`,
     body: section('The characters', list + `<p>…and ${CATALOGUE_SIZE - CHARACTERS.length} more, met only when you make your card.</p>`) +
+      PARTY_CHARS +
       section('How it works', '<p>The same evidence that scores your MBTI and Big Five is matched against each character’s temperament: how you plan, how you keep in touch, what you care about and how you handle a hard moment. You get the character, and the reasons from your own data.</p><p class="fineprint">Characters belong to their owners. PsycheAI is not affiliated with or endorsed by any of them.</p>'),
   }));
 }

@@ -8183,7 +8183,7 @@ check('the schema requires evidence on where they align and differ',
     `],
     { env: { PATH: process.env.PATH }, timeout: 20000 });
   const got = JSON.parse(child.toString());
-  check('the sitemap lists the front page, the guides, the policies and the generated pages', paths.length === 63 &&      // 52, and Psyche Party's 11 (tools/seo/party.mjs, 15 Dec 2026)
+  check('the sitemap lists the front page, the guides, the policies and the generated pages', paths.length === 64 &&      // 52, Psyche Party's 11 and Dr Watson's (15 Dec 2026) (tools/seo/party.mjs, 15 Dec 2026)
 
     ['/', '/privacy', '/terms', '/refunds', '/faq', '/sample-report', '/characters', '/mbti-types', '/intj-personality']
       .every(path => paths.includes(path)), JSON.stringify(paths));
@@ -8226,7 +8226,8 @@ check('the schema requires evidence on where they align and differ',
       /"@type":"FAQPage"/.test(faq) && /class="footer-note"/.test(faq) && !/<script src=/.test(faq));
     const generated = paths.filter(p => /-personality$|^\/(faq|sample-report|characters|mbti-types|love-language-test|big-five-personality-test|what-instagram-knows-about-you|instagram-data-download-help|best-friend-compatibility-test)$/.test(p));
     check('the front page links to none of the generated pages',
-      generated.length === 30 && generated.every(p => !index.includes('href="' + p + '"') && !index.includes('href="' + p.slice(1) + '"')),
+      generated.length === 31 &&      // Dr Watson back, 15 Dec 2026
+      generated.every(p => !index.includes('href="' + p + '"') && !index.includes('href="' + p.slice(1) + '"')),
       generated.filter(p => index.includes('href="' + p + '"')).join());
     // Dates, author and a Markdown copy on every dated page; drafts stay out of search.
     const { TOPICS } = await import(join(root, 'tools', 'seo', 'topics.mjs'));
@@ -8245,7 +8246,7 @@ check('the schema requires evidence on where they align and differ',
         !md.startsWith('---\n') || !md.includes('canonical: https://psycheai.io' + p + '\n') || !md.includes('updated: ' + d.modified + '\n') || /<[a-z\/]/.test(md);
     }).map(([p]) => p);
     check('every guide and generated page carries its dates, its author and a clean Markdown copy, and the sitemap its last change',
-      dated.length === 59 && undated.length === 0, undated.join());
+      dated.length === 60 && undated.length === 0, undated.join());
     const drafts = TOPICS.filter(t => t.draft).map(t => '/' + t.slug);
     const llmsText = readFileSync(join(root, 'docs', 'llms.txt'), 'utf8');
     check('a draft page is written but kept out of search: noindex, undated, no Markdown copy, not in the sitemap or llms.txt',
@@ -8377,10 +8378,10 @@ check('the schema requires evidence on where they align and differ',
         serverText.includes("'totoro-personality': 'characters'") && serverText.includes("'woody-personality': 'characters'"));
     // Only the five the marketing shows keep a page; the rest of the
     // catalogue's addresses go to the list.
-    const marketed = ['mulan', 'odysseus', 'rapunzel', 'sherlock-holmes', 'the-tin-man'];
+    const marketed = ['mulan', 'odysseus', 'rapunzel', 'sherlock-holmes', 'the-tin-man', 'dr-watson'];      // Dr Watson back, 15 Dec 2026
     const unlisted = names.map(n => n.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')).filter(s => !marketed.includes(s));
     check('only the five marketed characters have a page, and the others\' addresses go to /characters',
-      marketed.every(s => existsSync(join(root, 'docs', s + '-personality.html'))) && unlisted.length === 23 &&
+      marketed.every(s => existsSync(join(root, 'docs', s + '-personality.html'))) && unlisted.length === 22 &&
         unlisted.every(s => !existsSync(join(root, 'docs', s + '-personality.html')) && serverText.includes("'" + s + "-personality': 'characters'")),
       unlisted.filter(s => existsSync(join(root, 'docs', s + '-personality.html'))).join());
     check('every pairing goes both ways (28 characters pair off, October 2026)',
@@ -10818,6 +10819,13 @@ console.log('  stills counted    : ' + withPhotos.coverage.stillsInArchive + ' (
   };
   walk(root);
   check('no word known to name a real person is anywhere in the repo (listed here only as hashes)', !found.length, [...new Set(found)].join(', '));
+}
+
+{
+  // 15 December 2026 (asked by Jared): the character pages and /characters lead to Psyche Party.
+  const pagesWith = ['characters', 'mulan-personality', 'odysseus-personality', 'rapunzel-personality', 'sherlock-holmes-personality', 'the-tin-man-personality', 'dr-watson-personality']
+    .filter(n => { const h = readFileSync(join(root, 'docs', n + '.html'), 'utf8'); return h.includes('<h2>Play it with your friends</h2>') && h.includes('<a class="btn" href="/party">Start a Psyche Party</a>'); });
+  check('the character pages and /characters lead to Psyche Party, whose finale is which character each friend is', pagesWith.length === 7, pagesWith.join(', '));
 }
 
 if (failures.length) {

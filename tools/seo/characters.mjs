@@ -10,7 +10,8 @@
 // samples and marketing show (21 October 2026). The rest stay in the
 // catalogue, and in this file for when they are wanted, but have no page; their
 // old addresses are sent on to /characters (server.js, RETIRED_PAGES).
-export const MARKETED = ['Mulan', 'Odysseus', 'Rapunzel', 'Sherlock Holmes', 'The Tin Man'];
+// 15 December 2026 (asked by Jared): Dr Watson's page is back: he is public domain and still in the catalogue.
+export const MARKETED = ['Mulan', 'Odysseus', 'Rapunzel', 'Sherlock Holmes', 'The Tin Man', 'Dr Watson'];
 export const CHARACTERS = [
   {
     name: 'Mulan', franchise: 'Disney',

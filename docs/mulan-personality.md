@@ -4,7 +4,7 @@ description: "Quietly brave, steady under pressure, loyal to the people they lov
 canonical: https://psycheai.io/mulan-personality
 author: "Jared, founder of PsycheAI"
 published: 2026-10-12
-updated: 2026-10-29
+updated: 2026-12-15
 ---
 
 # Most like Mulan
@@ -40,6 +40,10 @@ A Mulan reading is someone who does the hard thing without making a show of it. 
 MBTI types this temperament often reads as: [ISFJ](https://psycheai.io/isfj-personality) [ISTJ](https://psycheai.io/istj-personality)
 
 Most in sync with [Rapunzel](https://psycheai.io/rapunzel-personality), [Odysseus](https://psycheai.io/odysseus-personality) and [The Tin Man](https://psycheai.io/the-tin-man-personality).
+
+## Play it with your friends
+
+Psyche Party is a free game on everyone’s phone. Its finale shows each player’s character, and everyone guesses which friend is which.
 
 ## How the character is chosen
 

@@ -4,7 +4,7 @@ description: "A full sample PsycheAI reading for a fictional reader: the charact
 canonical: https://psycheai.io/sample-report
 author: "Jared, founder of PsycheAI"
 published: 2026-10-12
-updated: 2026-11-05
+updated: 2026-12-15
 ---
 
 # A sample PsycheAI report

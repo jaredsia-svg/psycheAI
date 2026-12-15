@@ -4,7 +4,7 @@ description: "ISFJ, the caring protector: ISFJs look after the people around the
 canonical: https://psycheai.io/isfj-personality
 author: "Jared, founder of PsycheAI"
 published: 2026-10-12
-updated: 2026-10-21
+updated: 2026-12-15
 ---
 
 # ISFJ: The caring protector
@@ -39,7 +39,7 @@ ISFJs look after the people around them with quiet, practical care. They remembe
 
 ## Characters it often matches
 
-[Mulan](https://psycheai.io/mulan-personality)
+[Mulan](https://psycheai.io/mulan-personality), [Dr Watson](https://psycheai.io/dr-watson-personality)
 
 ## A type read from behaviour
 

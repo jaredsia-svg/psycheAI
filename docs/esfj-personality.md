@@ -4,7 +4,7 @@ description: "ESFJ, the generous host: ESFJs are warm, sociable and focused on m
 canonical: https://psycheai.io/esfj-personality
 author: "Jared, founder of PsycheAI"
 published: 2026-10-12
-updated: 2026-10-21
+updated: 2026-12-15
 ---
 
 # ESFJ: The generous host
@@ -36,6 +36,10 @@ ESFJs are warm, sociable and focused on making people feel welcome and cared for
 
 - Their own needs alongside others’
 - Taking criticism less personally
+
+## Characters it often matches
+
+[Dr Watson](https://psycheai.io/dr-watson-personality)
 
 ## A type read from behaviour
 

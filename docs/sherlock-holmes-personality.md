@@ -4,7 +4,7 @@ description: "Observant, analytical and happiest with a puzzle to solve. What it
 canonical: https://psycheai.io/sherlock-holmes-personality
 author: "Jared, founder of PsycheAI"
 published: 2026-10-21
-updated: 2026-10-29
+updated: 2026-12-15
 ---
 
 # Most like Sherlock Holmes
@@ -40,6 +40,10 @@ A Sherlock Holmes reading is someone who notices what other people miss and cann
 MBTI types this temperament often reads as: [INTJ](https://psycheai.io/intj-personality) [INTP](https://psycheai.io/intp-personality)
 
 Most in sync with [Odysseus](https://psycheai.io/odysseus-personality), [Rapunzel](https://psycheai.io/rapunzel-personality) and [Mulan](https://psycheai.io/mulan-personality).
+
+## Play it with your friends
+
+Psyche Party is a free game on everyone’s phone. Its finale shows each player’s character, and everyone guesses which friend is which.
 
 ## How the character is chosen
 

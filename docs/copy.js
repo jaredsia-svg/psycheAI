@@ -1997,6 +1997,8 @@
     'Rapunzel': ['Mulan', 'Sherlock Holmes', 'The Tin Man'],
     'Sherlock Holmes': ['Odysseus', 'Rapunzel', 'Mulan'],
     'The Tin Man': ['Mulan', 'Rapunzel', 'Odysseus'],
+    // 15 December 2026: Dr Watson's search page is back (he has no sample card).
+    'Dr Watson': ['Sherlock Holmes', 'The Tin Man', 'Mulan'],
   };
 
 

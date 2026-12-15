@@ -1,33 +1,38 @@
 {
   "mulan-personality": {
     "published": "2026-10-12",
-    "modified": "2026-10-29",
-    "hash": "bf4a2bdd15c3d5d1"
+    "modified": "2026-12-15",
+    "hash": "fe597049e3e3d0fc"
   },
   "rapunzel-personality": {
     "published": "2026-10-12",
-    "modified": "2026-10-29",
-    "hash": "8f7f629748b1bedc"
+    "modified": "2026-12-15",
+    "hash": "839c6489597d57dd"
+  },
+  "dr-watson-personality": {
+    "published": "2026-10-21",
+    "modified": "2026-10-21",
+    "hash": "2d57cf4dd5ca215d"
   },
   "the-tin-man-personality": {
     "published": "2026-10-21",
-    "modified": "2026-10-29",
-    "hash": "4de3d320416e2bd2"
+    "modified": "2026-12-15",
+    "hash": "311c8e11c148b5c0"
   },
   "odysseus-personality": {
     "published": "2026-10-21",
-    "modified": "2026-10-29",
-    "hash": "4decdd6d1712c069"
+    "modified": "2026-12-15",
+    "hash": "1181cff710dbe001"
   },
   "sherlock-holmes-personality": {
     "published": "2026-10-21",
-    "modified": "2026-10-29",
-    "hash": "6ea127b10069fff8"
+    "modified": "2026-12-15",
+    "hash": "2c09835b6f3ff622"
   },
   "characters": {
     "published": "2026-10-12",
-    "modified": "2026-10-21",
-    "hash": "a90e96d67d130d69"
+    "modified": "2026-12-15",
+    "hash": "c8847535bde92f39"
   },
   "intj-personality": {
     "published": "2026-10-12",
@@ -76,8 +81,8 @@
   },
   "isfj-personality": {
     "published": "2026-10-12",
-    "modified": "2026-10-21",
-    "hash": "5f2fc6da69ae3c29"
+    "modified": "2026-12-15",
+    "hash": "57a558d1bc6b0f45"
   },
   "estj-personality": {
     "published": "2026-10-12",
@@ -86,8 +91,8 @@
   },
   "esfj-personality": {
     "published": "2026-10-12",
-    "modified": "2026-10-21",
-    "hash": "27b0340d2398b89f"
+    "modified": "2026-12-15",
+    "hash": "194e505bfcc4c33b"
   },
   "istp-personality": {
     "published": "2026-10-12",
@@ -271,8 +276,8 @@
   },
   "sample-report": {
     "published": "2026-10-12",
-    "modified": "2026-11-05",
-    "hash": "26c243c9847b0bea"
+    "modified": "2026-12-15",
+    "hash": "90a99406edd8fce5"
   },
   "instagram-personality-test": {
     "published": "2026-10-08",

@@ -2068,12 +2068,11 @@ function applySecurityHeaders(request, response) {
 const RETIRED_PAGES = {
   'totoro-personality': 'characters',
   // Their public-domain replacements in the same slots (21 October 2026);
-  // Woody's went to Dr Watson, who has since left the five with a page.
+  // Woody's went to Dr Watson, whose page is back (15 December 2026).
   'woody-personality': 'characters', 'iron-man-personality': 'odysseus-personality',
   'batman-personality': 'sherlock-holmes-personality',
   // Only the five the marketing shows keep a page (21 October 2026); the rest
   // of the catalogue's pages go to the list.
-  'dr-watson-personality': 'characters',
   'elsa-personality': 'characters',
   'moana-personality': 'characters',
   'simba-personality': 'characters',

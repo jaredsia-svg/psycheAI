@@ -4,7 +4,7 @@ description: "Creative, hopeful and endlessly curious about the world. What it m
 canonical: https://psycheai.io/rapunzel-personality
 author: "Jared, founder of PsycheAI"
 published: 2026-10-12
-updated: 2026-10-29
+updated: 2026-12-15
 ---
 
 # Most like Rapunzel
@@ -40,6 +40,10 @@ A Rapunzel reading is someone who fills their days with making things and notici
 MBTI types this temperament often reads as: [ENFP](https://psycheai.io/enfp-personality) [ISFP](https://psycheai.io/isfp-personality)
 
 Most in sync with [Mulan](https://psycheai.io/mulan-personality), [Sherlock Holmes](https://psycheai.io/sherlock-holmes-personality) and [The Tin Man](https://psycheai.io/the-tin-man-personality).
+
+## Play it with your friends
+
+Psyche Party is a free game on everyone’s phone. Its finale shows each player’s character, and everyone guesses which friend is which.
 
 ## How the character is chosen
 

@@ -4,7 +4,7 @@ description: "Resourceful, quick-thinking and always finding a way through. What
 canonical: https://psycheai.io/odysseus-personality
 author: "Jared, founder of PsycheAI"
 published: 2026-10-21
-updated: 2026-10-29
+updated: 2026-12-15
 ---
 
 # Most like Odysseus
@@ -40,6 +40,10 @@ An Odysseus reading is someone with a plan for every problem and a better one wh
 MBTI types this temperament often reads as: [ENTP](https://psycheai.io/entp-personality) [ENTJ](https://psycheai.io/entj-personality)
 
 Most in sync with [Sherlock Holmes](https://psycheai.io/sherlock-holmes-personality), [Mulan](https://psycheai.io/mulan-personality) and [The Tin Man](https://psycheai.io/the-tin-man-personality).
+
+## Play it with your friends
+
+Psyche Party is a free game on everyone’s phone. Its finale shows each player’s character, and everyone guesses which friend is which.
 
 ## How the character is chosen
 
