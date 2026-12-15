@@ -102,6 +102,12 @@ body:has(dialog[open]:not(.ask-dialog)) { overflow: hidden; }
   html { scrollbar-gutter: stable; }
 }
 
+/* Headings in Plus Jakarta Sans (16 Dec 2026, asked by Jared: the system font's heavy weights, Segoe UI on
+   Windows, looked blocky). Self-hosted, one variable file, Latin only; the body stays the system font. */
+@font-face { font-family: "Plus Jakarta Sans"; src: url("fonts/plus-jakarta-sans.woff2") format("woff2");
+  font-weight: 200 800; font-style: normal; font-display: swap; }
+:root { --font-head: "Plus Jakarta Sans", var(--font); }
+h1, .h1, h2, h3, .prod-head h3 { font-family: var(--font-head); }
 h1, .h1, h2, h3 { line-height: 1.25; margin: 0 0 .5em; font-weight: 650; letter-spacing: -.015em; }
 /* .h1: a view's title styled as a heading 1 without being an <h1> — the
    front page keeps the document's only one (see index.html). */
@@ -5943,7 +5949,7 @@ html:not(.uploads-off) [data-uploads-off] { display: none !important; }
 .prod-coach .insight-free { margin-top: 1rem; padding: 0; background: none; border: 0; align-items: start; }
 /* The card on the left and the report's parts on the right on a laptop, as the Instagram post has them; the card
    first, then the parts, on a phone. */
-@media (min-width: 760px) { .prod-coach .coach-body { grid-template-columns: 310px minmax(0, 1fr); align-items: start; } }
+@media (min-width: 760px) { .prod-coach .coach-body { grid-template-columns: 310px minmax(0, 1fr); column-gap: 2.6rem; align-items: start; } }
 /* Both labels on one line across the top, left-aligned: the card's over the card, the report's over its parts. */
 .coach-label { align-self: stretch; margin: 0 0 .6rem; font-size: .78rem; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; color: var(--accent); text-align: left; }
 .insight-card .coach-parts { list-style: none; margin: 0; padding: 0; display: grid; gap: .5rem; }
@@ -5992,7 +5998,6 @@ html:not(.uploads-off) [data-uploads-off] { display: none !important; }
 .prod-badge-free { color: #166534; background: color-mix(in srgb, #22c55e 16%, var(--bg-alt)); }
 .prod-badge-price { color: var(--prod-ink, var(--prod)); background: color-mix(in srgb, var(--prod) 12%, var(--bg-alt)); }
 .prod-badge-new, .prod-badge-soon { text-transform: uppercase; color: #fff; background: linear-gradient(135deg, var(--prod), var(--prod-2)); }
-.insight-card .prod-lede { margin: 1rem 0 0; font-size: clamp(1.15rem, 2.4vw, 1.4rem); font-weight: 800; line-height: 1.25; letter-spacing: -.015em; color: var(--ink); }
 .insight-card .prod-facts { list-style: none; margin: .7rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: .4rem; }
 .prod-facts li { padding: .28rem .75rem; border-radius: 999px; font-size: .8rem; font-weight: 700; line-height: 1.4;
   color: color-mix(in srgb, var(--prod) 88%, var(--ink)); background: color-mix(in srgb, var(--prod) 9%, var(--bg-alt));
@@ -6033,7 +6038,6 @@ html:not(.uploads-off) [data-uploads-off] { display: none !important; }
   .insight-card .prod-head .prod-logo { width: 40px; height: 40px; margin-top: .1rem; }
   .insight-card .prod-head h3 { font-size: 1.08rem; gap: .3rem; }
   .insight-card .prod-tag { font-size: .8rem; text-wrap: balance; }
-  .insight-card .prod-lede { margin-top: .8rem; }
   .prod-facts li { padding: .22rem .65rem; font-size: .76rem; }
   .prod-points li { padding: .7rem .8rem; }
 }

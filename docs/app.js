@@ -2985,9 +2985,9 @@
       '<div><h3>' + esc(title) + ' ' + badgeHtml + '</h3><p class="prod-tag">' + esc(tagline) + '</p></div></div>';
   }
 
-  /** Every box's opening, the same in all four (15 Dec 2026): the head and one big line. */
+  /** Every box's opening, the same in all four: the head alone (16 Dec 2026, asked by Jared: the big line under it is gone). */
   function prodIntro(kind, P, badgeHtml) {
-    return prodHead(kind, P.title, badgeHtml, P.tagline) + '<p class="prod-lede">' + esc(P.lede) + '</p>';
+    return prodHead(kind, P.title, badgeHtml, P.tagline);
   }
 
   /** Three boxes side by side, each with a line icon: Party's and Pair's. `first` is a box of its own to lead with. */
@@ -3025,7 +3025,8 @@
             '<span><b>' + esc(S.parts[key].title) + '</b><span>' + esc(C.partLines[key]) + '</span></span></li>').join('') + '</ol>' +
           '<ul class="coach-purpose">' + C.purpose.map(([name, what]) => '<li><b>' + esc(name) + '</b> is ' + esc(what) + '</li>').join('') + '</ul>' +
           '<p class="coach-also">' + esc(C.also) + '</p>' +
-          '<button class="prod-cta" id="insight-sample" type="button">' + esc(I.sampleButton) + '</button>' +
+          // The sample is the report file Muse makes (16 Dec 2026, asked by Jared), at app.psycheai.io/sample.
+          '<a class="prod-cta" id="insight-sample" href="/muse-sample" target="_blank" rel="noopener">' + esc(I.sampleButton) + ' \u2192</a>' +
         '</div>' +
       '</div>' +
     '</div>' +
@@ -4549,7 +4550,7 @@
   }
   // Drawn with the insights block, after this runs, so the clicks are delegated.
   document.addEventListener('click', event => {
-    const sample = event.target.closest('#insight-sample, .tier-sample');
+    const sample = event.target.closest('.tier-sample');
     if (sample) { showSample(sample); return; }
     const card = event.target.closest('#insight-deck .insight-preview.is-front');
     if (card) { openInsightCard(Number(card.getAttribute('data-card')) || 0); return; }

@@ -1296,7 +1296,6 @@
         title: 'Psyche Coach',
         tagline: 'Your personal coach that already knows you.',
         // Every box has the same shape (15 Dec 2026, asked by Jared): title and tagline, one big line, then its own part.
-        lede: 'Understand yourself better, from your own Instagram.',
         // Laid out as the Instagram post "Your Card & Report" (7 Nov 2026; asked by Jared, 15 Dec 2026): the card
         // to share on one side, the report's five parts on the other. The part names are the report's own.
         cardLabel: 'Psyche Card',
@@ -1317,7 +1316,6 @@
         title: 'Psyche Pair',
         badge: 'Coming soon',
         tagline: 'Your personal matchmaker that understands you.',
-        lede: 'Matched on who you are, not how you swipe.',
         // Its edge (15 Dec 2026, asked by Jared): no swiping, about 3 minutes, from your own Instagram, matched by AI.
         // As psycheai-app builds it: weekly drops, up to two picks, 80%+ fit only (lib/weekly.js THRESHOLD).
         points: [
@@ -1378,7 +1376,6 @@
         free: 'Free',
         // 9 Dec 2026 (asked by Jared): the tagline under the title, and the question names family too.
         tagline: 'The party game that\u2019s about you',
-        lede: 'How well do your friends & family really know you?',
         // As the Party page has them (psycheai-app lib/partypage.js, 15 Dec 2026, asked by Jared).
         // Players, time and price in a box of their own, first (as the Party page has them).
         stats: [['🤝', '2\u201320+', 'players'], ['⏱', '~30', 'minutes'], ['🎁', 'Free', 'best with Muse & IG']],
@@ -1397,7 +1394,6 @@
         price: p => p + ' for both',
         badge: 'New',
         tagline: 'A relationship coach for the two of you.',
-        lede: 'Your AI relationship coach, built from both your Psyches.',
         hook: 'Couples who stay together turn towards each other\u2019s small bids 86% of the time. Couples who split: 33% (Gottman). What\u2019s your number?',
         // The triangle (16 Nov 2026): the three things it reads, at its corners.
         sources: [
