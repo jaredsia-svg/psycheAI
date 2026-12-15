@@ -4,7 +4,7 @@ description: "What is in your Instagram data download, from posts and messages t
 canonical: https://psycheai.io/what-instagram-knows-about-you
 author: "Jared, founder of PsycheAI"
 published: 2026-10-12
-updated: 2026-10-25
+updated: 2026-12-15
 ---
 
 # What Instagram knows about you
@@ -25,28 +25,28 @@ Together these are a detailed record of how you spend attention and how you trea
 
 ## How PsycheAI reads it, privately
 
-PsycheAI opens your download inside your own browser. The zip, your photos and your full messages never leave your device. A short summary of your own activity is de-identified first, you review it, and only then is it sent to Google Vertex AI (Gemini, on Google Cloud’s enterprise tier, which does not train on it) to write your reading. PsycheAI keeps no copy.
+PsycheAI needs no download. In Meta Muse it reads your Instagram right in your own Muse account, de-identifies it first (names, handles, numbers and links removed, and no one else quoted), and writes your Psyche Card and Report in your own Muse workspace. None of your posts or messages come to PsycheAI. [How it works in Muse](https://psycheai.io/muse).
 
-## How to get your data
+## How to get your data for yourself
 
-It takes about 30 seconds to request, and Instagram emails you the file, usually within 1–2 hours. [Follow the step-by-step guide](https://psycheai.io/download-instagram-data), choosing JSON format and All time.
+To look inside it yourself, request it in about 30 seconds, and Instagram emails you the file, usually within 1–2 hours. [Follow the step-by-step guide](https://psycheai.io/download-instagram-data), choosing JSON format and All time.
 
 ## Questions
 
 ### Can Instagram see what I do with my download?
 
-No. Once downloaded, the file is yours, and PsycheAI reads it on your own device.
+No. Once downloaded, the file is yours. PsycheAI does not need it: it reads your Instagram in Meta Muse.
 
-### Does PsycheAI read my photos?
+### Does PsycheAI judge my photos?
 
-No. Photos and videos are never read or uploaded; only text and activity counts are used.
+No. It never judges anyone’s face, body or looks, and your photos never come to PsycheAI.
 
 ### How do I delete what PsycheAI saved?
 
-Everything is kept in your browser. Press Delete everything in the app to remove it.
+Say “Delete my PsycheAI data” in Muse, or tap My data and privacy.
 
 ---
 
-Get your Psyche free in Muse: paste "Install https://psycheai.io/skill and generate my Psyche" into Meta Muse ([how it works](https://psycheai.io/skill)). No Muse? [Load your files on the website](https://psycheai.io/#files).
+Get your Psyche free in Muse: paste "Install https://psycheai.io/skill and generate my Psyche" into Meta Muse ([how it works](https://psycheai.io/skill)).
 
 [See a sample report](https://psycheai.io/sample-report) · [FAQ](https://psycheai.io/faq)

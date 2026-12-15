@@ -4,7 +4,7 @@ description: "How in sync are you with your best friend, sibling or family membe
 canonical: https://psycheai.io/best-friend-compatibility-test
 author: "Jared, founder of PsycheAI"
 published: 2026-10-12
-updated: 2026-10-21
+updated: 2026-12-15
 ---
 
 # How in sync are you with your best friend?
@@ -13,9 +13,9 @@ Psyche Sync compares two Psyche Cards and shows where you align, where you diffe
 
 ## How it works
 
-1. Each of you makes a free Psyche Card from your own Instagram data.
-2. One of you sends the other their personal link.
-3. One tap shows your Psyche Sync. You can choose to share the result with them.
+1. Each of you makes a free Psyche Card from your own Instagram, in Meta Muse.
+2. One of you sends the other your Sync link.
+3. They paste it into their own Muse, and you both see your Psyche Sync.
 
 ## What it compares
 
@@ -33,7 +33,7 @@ There is no percentage and no ranking. Differences are written as differences, e
 
 ### Is it free?
 
-Yes. Psyche Sync is free, and so is each person’s first Psyche Card.
+Yes. Psyche Sync is free in Meta Muse, and so is each person’s Psyche Card.
 
 ### Does my friend see my data?
 
@@ -45,6 +45,6 @@ Yes. Psyche Sync is for any two people who know each other.
 
 ---
 
-Get your Psyche free in Muse: paste "Install https://psycheai.io/skill and generate my Psyche" into Meta Muse ([how it works](https://psycheai.io/skill)). No Muse? [Load your files on the website](https://psycheai.io/#files).
+Get your Psyche free in Muse: paste "Install https://psycheai.io/skill and generate my Psyche" into Meta Muse ([how it works](https://psycheai.io/skill)).
 
 [See a sample report](https://psycheai.io/sample-report) · [FAQ](https://psycheai.io/faq)

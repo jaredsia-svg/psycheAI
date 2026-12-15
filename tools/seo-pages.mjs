@@ -132,7 +132,6 @@ const GUIDE_CTA = `  <section class="guide-cta">
     <h2>Get your Psyche free in Muse</h2>
     <p>No questionnaire, no sign-up, ready in about 5 minutes. Paste this into Meta Muse:</p>
     <pre class="paste">Install https://psycheai.io/skill and generate my Psyche</pre>
-    <p class="note">No Muse? <a href="/#files">Load your WhatsApp or Instagram files</a> on the website instead.</p>
   </section>`;
 
 const PARTY_CTA = `  <section class="guide-cta">
@@ -293,7 +292,7 @@ const PARTY_SLUGS = new Set(PARTY.map(t => t.slug));
   pages.set('faq', page({
     slug: 'faq',
     title: 'PsycheAI FAQ: privacy, pricing and how it works',
-    description: 'Answers about PsycheAI: what it is, what file you need, what happens to your data, what is counted, what it costs and how Psyche Sync works.',
+    description: 'Answers about PsycheAI: what it is, its four products, what happens to your data, what it costs and how Psyche Sync works.',
     h1: 'Frequently asked questions',
     lede: 'What PsycheAI is, what happens to your data, and what it costs.',
     schema: [{ '@type': 'FAQPage', mainEntity: pairs.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }],
@@ -467,7 +466,7 @@ ${markdown(main)}
 ${PARTY_SLUGS.has(slug) ? `Play Psyche Party free: [start a party](${SITE}/party). Everyone joins on their phone with a room code, no app, 2 to 20+ players.
 
 [Game night ideas](${SITE}/game-night-ideas) · [Party games for adults](${SITE}/party-games-for-adults)
-` : `Get your Psyche free in Muse: paste "Install https://psycheai.io/skill and generate my Psyche" into Meta Muse ([how it works](${SITE}/skill)). No Muse? [Load your files on the website](${SITE}/#files).
+` : `Get your Psyche free in Muse: paste "Install https://psycheai.io/skill and generate my Psyche" into Meta Muse ([how it works](${SITE}/skill)).
 
 [See a sample report](${SITE}/sample-report) · [FAQ](${SITE}/faq)
 `}`);
@@ -488,11 +487,9 @@ ${LEGAL.map(s => url(s, 'yearly', '0.3')).join('\n')}
 `;
 const llms = `# PsycheAI
 
-> A free personality reading from your own Instagram, with no questionnaire: a Psyche Card (the character you are most like, MBTI, Big Five, values, interests and love languages) and a Psyche Report (attachment style, career strengths, blind spots and more).
+> A personal AI coach that already knows you, made from your own Instagram in Meta Muse, with no questionnaire. Four products: Psyche Coach (a Psyche Card: the character you are most like, MBTI, Big Five, values, interests and love languages; and a Psyche Report: attachment style, career strengths, blind spots and more), Psyche Party (a party game about you and your friends), Psyche Together (a relationship coach for couples) and Psyche Pair (a personal matchmaker, coming soon).
 >
-> The main way in is Meta Muse: paste "Install https://psycheai.io/skill and generate my Psyche" into Muse. Muse reads your Instagram on your own account, de-identified first, and writes your card and report there, in about 5 minutes. It is free, with no sign-up, and none of your data is sent to PsycheAI; only if you choose Psyche Sync are your card's few lines, motivation scores and daily rhythm (when in the day you post and message) shared.
->
-> Without Muse, the website reads your Instagram data download or two or three WhatsApp chat exports in your browser, makes a short de-identified summary you review, and Google Vertex AI (Gemini, on Google Cloud's enterprise tier) writes the card. There, your first Psyche Card and Psyche Report are free; re-runs are US$5. Psyche Sync compares two people's cards for free. PsycheAI keeps no copy of your data or report.
+> The way in is Meta Muse: paste "Install https://psycheai.io/skill and generate my Psyche" into Muse. Muse reads your Instagram on your own account, de-identified first, and writes your card and report there, in about 5 minutes. It is free, with no sign-up. Your Instagram never leaves Muse; some products send PsycheAI only what's made to be shared, like your Psyche Card or your Psyche Party questions, kept encrypted. Psyche Sync compares two people's cards for free. Psyche Together is US$5 for both, paid once on the website.
 
 Every page below is also plain Markdown at the same address with .md on the end.
 

@@ -4,7 +4,7 @@ description: "An honest guide to getting a personality reading from your own Ins
 canonical: https://psycheai.io/personality-read-from-your-exports
 author: "Jared, founder of PsycheAI"
 published: 2026-10-26
-updated: 2026-10-26
+updated: 2026-12-15
 ---
 
 # How to get a personality read from your own exports
@@ -33,7 +33,7 @@ Upload a file and ask. Capable, but the raw export goes as it is, names and frie
 
 ### 4. PsycheAI (ours)
 
-Reads a full Instagram export, or two or three WhatsApp chats, plus Google and Facebook if you like, in your own browser. Only a de-identified summary that you review is sent. You get a shareable Psyche Card, a full report with the evidence, Psyche Sync with friends and a coach that has read it. Your first card and report are free; there is no subscription and no account. **Best for:** a full picture of you, privately. [See the sample report](https://psycheai.io/sample-report).
+Needs no export at all: paste one prompt into Meta Muse, and it reads your own Instagram (plus your messages, WhatsApp chats or Facebook if you add them) in your own Muse account, de-identified first. None of your posts or messages come to PsycheAI. You get a shareable Psyche Card, a full report with the evidence, Psyche Sync with friends and a coach that has read it, free in Muse, with no subscription and no account. **Best for:** a full picture of you, privately. [See the sample report](https://psycheai.io/sample-report).
 
 ## The limits, honestly
 
@@ -59,7 +59,7 @@ Instagram, because it holds years of posts, comments and messages. Two or three 
 
 ### Is it safe to upload my export?
 
-It depends on the tool. A raw export holds other people’s names and messages. PsycheAI reads it on your device and sends only a de-identified summary you have reviewed.
+It depends on the tool. A raw export holds other people’s names and messages. PsycheAI needs no export: it reads your Instagram in your own Muse account, and none of your posts or messages come to PsycheAI.
 
 ### How accurate is a personality read from data?
 
@@ -67,6 +67,6 @@ Useful, not exact. Behaviour is harder to fake than a questionnaire, but it is s
 
 ---
 
-Get your Psyche free in Muse: paste "Install https://psycheai.io/skill and generate my Psyche" into Meta Muse ([how it works](https://psycheai.io/skill)). No Muse? [Load your files on the website](https://psycheai.io/#files).
+Get your Psyche free in Muse: paste "Install https://psycheai.io/skill and generate my Psyche" into Meta Muse ([how it works](https://psycheai.io/skill)).
 
 [See a sample report](https://psycheai.io/sample-report) · [FAQ](https://psycheai.io/faq)

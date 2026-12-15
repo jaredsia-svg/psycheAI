@@ -4,18 +4,18 @@ description: "Send a friend your Psyche Card link for a free Psyche Sync: what c
 canonical: https://psycheai.io/compatibility-test
 author: "Jared, founder of PsycheAI"
 published: 2026-10-08
-updated: 2026-10-21
+updated: 2026-12-15
 ---
 
 # A friend compatibility test built on how you both actually behave
 
-Quizzes compare two sets of answers. Psyche Sync compares two friends as their own data shows them: their rhythms, values, how they show care, how they keep in touch and how they disagree. Send a friend your Psyche Card link and see how in sync you are.
+Quizzes compare two sets of answers. Psyche Sync compares two friends as their own data shows them: their rhythms, values, how they show care, how they keep in touch and how they disagree. Send a friend your Sync link, and see how in sync you are, right in Meta Muse.
 
 ## How it works
 
-1. Each of you gets a Psyche Card from your own Instagram data. The first one is free.
-2. One of you sends the other their personal link (it is also a QR code on your card).
-3. Once their card is ready, one tap shows your Psyche Sync. It is free, and you can choose to share the result with them.
+1. Each of you makes a free Psyche Card from your own Instagram, in Meta Muse.
+2. One of you sends the other your Sync link.
+3. They paste it into their own Muse, and you both see your Psyche Sync. It is free.
 
 ## What Psyche Sync tells you
 
@@ -24,7 +24,7 @@ Quizzes compare two sets of answers. Psyche Sync compares two friends as their o
 - **Where you differ**, and how each difference can work for you, never as a fault in either of you.
 - **How to relate better**: things each of you could do, addressed to each person, and things to do together.
 
-It is for friends, family or anyone close, never romance. Download it as a PDF, or share the result as an image.
+It is for friends, family or anyone close, never romance. For couples, there is [Psyche Together](https://psycheai.io/psyche-together).
 
 ## Why not just compare MBTI types?
 
@@ -42,15 +42,15 @@ It works the same for a [best friend, a sibling or a parent](https://psycheai.io
 
 ### Is Psyche Sync free?
 
-Yes. Syncing two Psyche Cards is free; each person needs their own card, and the first card is free too.
+Yes. Syncing two Psyche Cards is free in Meta Muse, and so is each person’s card.
 
 ### Does my friend see my data?
 
-No. A Psyche Card’s link carries only the card’s short summary, never your data export, messages or report.
+No. A Sync carries only your card’s short summary, never your posts, messages or report.
 
 ### Do I see my friend’s result?
 
-Yes, when they sync with your personal link: if they choose to share it, the result and their Psyche Card arrive in your Sync list. Their device locks it with your link’s key, so PsycheAI cannot read it.
+Yes. Each Sync is locked so it opens only in your Muse and your friend’s, and PsycheAI cannot read it.
 
 ### Is it a score or a prediction?
 
@@ -58,6 +58,6 @@ Neither. There is no percentage and no verdict: it is a reading of how two peopl
 
 ---
 
-Get your Psyche free in Muse: paste "Install https://psycheai.io/skill and generate my Psyche" into Meta Muse ([how it works](https://psycheai.io/skill)). No Muse? [Load your files on the website](https://psycheai.io/#files).
+Get your Psyche free in Muse: paste "Install https://psycheai.io/skill and generate my Psyche" into Meta Muse ([how it works](https://psycheai.io/skill)).
 
 [See a sample report](https://psycheai.io/sample-report) · [FAQ](https://psycheai.io/faq)

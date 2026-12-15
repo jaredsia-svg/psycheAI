@@ -4,7 +4,7 @@ description: "Ways to test friendship compatibility in 2026: BFF quizzes, MBTI c
 canonical: https://psycheai.io/best-friendship-compatibility-tests
 author: "Jared, founder of PsycheAI"
 published: 2026-10-24
-updated: 2026-10-24
+updated: 2026-12-15
 ---
 
 # The best friendship compatibility tests in 2026
@@ -27,7 +27,7 @@ Each of you takes the quiz and compares how you like to give and receive care. *
 
 ### 4. Psyche Sync (ours)
 
-Each of you makes a free Psyche Card from your own Instagram data, then one link compares them: where you align, where you differ, and what each of you can do for the other, with the evidence from both cards. No score and no verdict, and never romantic. **Measures:** your actual temperaments, side by side. [How Psyche Sync works](https://psycheai.io/best-friend-compatibility-test).
+Each of you makes a free Psyche Card from your own Instagram in Meta Muse, then one link compares them: where you align, where you differ, and what each of you can do for the other, with the evidence from both cards. No score and no verdict, and never romantic. **Measures:** your actual temperaments, side by side. [How Psyche Sync works](https://psycheai.io/best-friend-compatibility-test).
 
 ## What makes a friendship test worth taking
 
@@ -39,7 +39,7 @@ Each of you makes a free Psyche Card from your own Instagram data, then one link
 
 ### Is there a free friendship compatibility test?
 
-Yes. Psyche Sync is free, and so is each person’s first Psyche Card. BFF quiz apps and MBTI charts are usually free too.
+Yes. Psyche Sync is free, and so is each person’s Psyche Card, in Meta Muse. BFF quiz apps and MBTI charts are usually free too.
 
 ### Does MBTI compatibility work?
 
@@ -51,6 +51,6 @@ Yes. Psyche Sync works for any two people who know each other.
 
 ---
 
-Get your Psyche free in Muse: paste "Install https://psycheai.io/skill and generate my Psyche" into Meta Muse ([how it works](https://psycheai.io/skill)). No Muse? [Load your files on the website](https://psycheai.io/#files).
+Get your Psyche free in Muse: paste "Install https://psycheai.io/skill and generate my Psyche" into Meta Muse ([how it works](https://psycheai.io/skill)).
 
 [See a sample report](https://psycheai.io/sample-report) · [FAQ](https://psycheai.io/faq)

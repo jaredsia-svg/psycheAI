@@ -4,7 +4,7 @@ description: "AI life coach apps in 2026 compared by what they know about you: c
 canonical: https://psycheai.io/best-ai-life-coach-apps
 author: "Jared, founder of PsycheAI"
 published: 2026-10-24
-updated: 2026-10-25
+updated: 2026-12-15
 ---
 
 # The best AI life coach apps in 2026
@@ -33,9 +33,9 @@ A coaching app from the author Mark Manson, built to challenge your assumptions 
 
 Human coaches with AI support, mostly through employers. **Knows you from:** assessments and sessions. **Best for:** work and leadership, if your company offers it.
 
-### 6. Ask PsycheAI (ours)
+### 6. Psyche Coach (ours)
 
-Starts from a full personality study of your own Instagram data (and, if you like, WhatsApp, Google or Facebook): your type, traits, patterns and values, each with its evidence. You skip the background and ask the real question, such as [am I in the wrong job?](https://psycheai.io/am-i-in-the-wrong-job) or [what will I regret when I am old?](https://psycheai.io/what-will-i-regret-when-im-old) Your first question is free. **Knows you from:** what you actually do. **Best for:** deep questions about yourself.
+Starts from a full personality study of your own Instagram, made in Meta Muse (and, if you like, your messages, WhatsApp chats or Facebook): your type, traits, patterns and values, each with its evidence. You skip the background and ask the real question, such as [am I in the wrong job?](https://psycheai.io/am-i-in-the-wrong-job) or [what will I regret when I am old?](https://psycheai.io/what-will-i-regret-when-im-old) Free in Muse. **Knows you from:** what you actually do. **Best for:** deep questions about yourself.
 
 ## Why where the advice comes from matters
 
@@ -43,13 +43,13 @@ A coach that knows only what you tell it can only work with the story you alread
 
 ## A note on privacy
 
-Uploading your raw Instagram or chat history to a general chatbot sends everything, names and all, to its servers as it is. PsycheAI reads your files on your own device and sends only a de-identified summary. [How PsycheAI handles your data](https://psycheai.io/faq), and [what ChatGPT can see when you ask it about yourself](https://psycheai.io/chatgpt-tell-me-about-myself).
+Uploading your raw Instagram or chat history to a general chatbot sends everything, names and all, to its servers as it is. PsycheAI reads your Instagram in your own Muse account, de-identified first, and none of your posts or messages come to PsycheAI. [How PsycheAI handles your data](https://psycheai.io/faq), and [what ChatGPT can see when you ask it about yourself](https://psycheai.io/chatgpt-tell-me-about-myself).
 
 ## Questions
 
 ### What is the best free AI life coach?
 
-Several have free tiers: Rocky.ai for daily goals, Pi and ChatGPT for conversation. PsycheAI gives a free personality reading and one free question to its coach.
+Several have free tiers: Rocky.ai for daily goals, Pi and ChatGPT for conversation. PsycheAI gives a free personality reading and a coach that has read it, in Meta Muse.
 
 ### Can an AI coach replace a therapist?
 
@@ -61,6 +61,6 @@ Most know only what you tell them. PsycheAI starts from a study of your own data
 
 ---
 
-Get your Psyche free in Muse: paste "Install https://psycheai.io/skill and generate my Psyche" into Meta Muse ([how it works](https://psycheai.io/skill)). No Muse? [Load your files on the website](https://psycheai.io/#files).
+Get your Psyche free in Muse: paste "Install https://psycheai.io/skill and generate my Psyche" into Meta Muse ([how it works](https://psycheai.io/skill)).
 
 [See a sample report](https://psycheai.io/sample-report) · [FAQ](https://psycheai.io/faq)

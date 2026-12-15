@@ -1,22 +1,21 @@
 ---
 title: "WhatsApp chat analysis: what it says about you | PsycheAI"
-description: "Analyse an exported WhatsApp chat privately: who starts conversations, how fast you reply, when you are active, and what it says about your personality."
+description: "Add exported WhatsApp chats to your Psyche in Meta Muse: what your own side of them says about how you show care, plan and disagree. Private and free."
 canonical: https://psycheai.io/whatsapp-chat-analysis
 author: "Jared, founder of PsycheAI"
 published: 2026-10-25
-updated: 2026-10-26
+updated: 2026-12-15
 ---
 
 # A WhatsApp chat analysis that is about you
 
-The short answer: export the chat from WhatsApp, without media, and PsycheAI reads it on your own device: who starts the conversations, how quickly each of you replies, when you are active and how you write. Two or three chats are enough for a free personality reading, or they add to your Instagram data, and what is sent is the chats’ numbers and a de-identified sample of your side of them.
+The short answer: export up to three chats from WhatsApp, without media, and add them to your Psyche in Meta Muse. They are read in your own Muse workspace, only your own side of them is used, and they sharpen how your reading sees you show care, plan and disagree.
 
 ## What it reads in a chat
 
-- **Who starts conversations**, you or them.
-- **How quickly each of you replies**, as a typical time, not a race.
-- **When you are active**, by hour and by day of the week.
-- **How you write**: the length of your messages, how often you ask questions, and a sample of your own words across the life of the chat.
+- **Your own messages**, dated, spread across the life of the chat.
+- **How you write**: how you comfort, plan, tease and disagree.
+- **Only your side**: everyone else becomes Friend A, Friend B, and numbers, emails, links and handles are removed.
 
 ## Why one chat adds so much
 
@@ -24,36 +23,32 @@ Instagram shows how you are in public and in your DMs. A WhatsApp chat with some
 
 Because you choose the chats, they are usually with your closest people. The reading is told so, and does not take how much you message in them as a sign of how social you are.
 
-## What is sent
+## Where it goes
 
-The chat is read on your device and never uploaded, and you are asked which sender is you. The summary holds the chat’s numbers and a sample of your own messages, some with a short, de-identified line of what they answered. Names become numbers, and links, emails and phone numbers are removed. You review it before anything is sent, and PsycheAI keeps no copy.
+The chats are read in your own Muse workspace, and only your own side of them is kept there. Nothing from them comes to PsycheAI, and once your fresh Psyche is written, Muse offers to delete them.
 
-## How to export a WhatsApp chat
+## How to add a WhatsApp chat
 
 1. Open the chat and tap ⋮ (or the contact’s name on iPhone), then More → Export chat.
-2. Choose **Without media** and save the .zip it makes.
-3. Do the same for one or two more people, and load them in PsycheAI at once. Add your Instagram data too if you have it.
+2. Choose **Without media** and save the .zip it makes. Do the same for one or two more people.
+3. In Meta Muse, with your Psyche made, choose **Go deeper** → **Add my WhatsApp chats**, and share the .zip files in the chat.
 
 ## Questions
 
 ### Do I need Instagram too?
 
-No. Two or three WhatsApp chats are enough for a free Psyche Card. Your Instagram data makes a fuller read, with your posts and interests beside the chats: requesting it takes about 30 seconds, and the file usually arrives within 1–2 hours.
+Yes. In Muse, your chats add to your Psyche from your own Instagram, which Muse reads with nothing to export.
 
 ### Does it read my friend’s messages?
 
-They are read on your device to time the conversation. What is sent is a sample of your own messages, some with a short, de-identified line of what they answered, and your friend’s name becomes a number.
-
-### Can I add a group chat?
-
-Yes. A group chat loads the same way, and the reading is told it is a group.
+No. Only your own side is used, and your friend becomes Friend A.
 
 ### Is it free?
 
-Yes. Your first Psyche Card and Psyche Report are free.
+Yes. Your Psyche Card and Psyche Report are free in Meta Muse, chats added or not.
 
 ---
 
-Get your Psyche free in Muse: paste "Install https://psycheai.io/skill and generate my Psyche" into Meta Muse ([how it works](https://psycheai.io/skill)). No Muse? [Load your files on the website](https://psycheai.io/#files).
+Get your Psyche free in Muse: paste "Install https://psycheai.io/skill and generate my Psyche" into Meta Muse ([how it works](https://psycheai.io/skill)).
 
 [See a sample report](https://psycheai.io/sample-report) · [FAQ](https://psycheai.io/faq)

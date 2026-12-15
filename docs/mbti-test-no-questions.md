@@ -1,10 +1,10 @@
 ---
 title: "MBTI test without questions, from your data | PsycheAI"
-description: "Your MBTI type and Big Five traits without a single question, read from your own Instagram data, with how clear each letter is and the evidence."
+description: "Your MBTI type and Big Five traits without a single question, read from your own Instagram in Meta Muse, with how clear each letter is and the evidence."
 canonical: https://psycheai.io/mbti-test-no-questions
 author: "Jared, founder of PsycheAI"
 published: 2026-10-08
-updated: 2026-10-25
+updated: 2026-12-15
 ---
 
 # Your MBTI type, without answering a single question
@@ -24,14 +24,15 @@ Self-report tests have a well-known problem: the answers drift with mood, with h
 
 ## How to start
 
-1. In Instagram, open Settings → **Accounts Centre** → **Your information and permissions** → **Download your information**.
-2. Choose **Create export** → your account → **Export to device**.
-3. Set Date range to **All time**, Format to **JSON** (not HTML) and Media quality to **Lower**.
-4. Instagram emails a link, usually within 1–2 hours. Download the .zip and load it into PsycheAI.
+1. Open a new chat in Meta Muse and paste “Install https://psycheai.io/skill and generate my Psyche”.
+2. Tap **Always allow this site**, and choose whether to include your messages.
+3. About 5 minutes later, your Psyche Card and Psyche Report are ready, right in Muse.
+
+Nothing to download or upload: Muse reads your own Instagram where it is. Adding your WhatsApp chats or Facebook in Muse makes the reading sharper, and is optional.
 
 ## What happens to your data
 
-Your Instagram zip, your photos and videos, the finished report and other people’s messages – apart from a short, anonymised line of what some of your messages were replying to – never leave your device. A short digest of your own words and activity is de-identified first (your name becomes a blank; emails, phone and ID numbers are removed; other people’s handles and the names of people you message become numbers like [P1] and [N1]) and is sent once to Google Vertex AI (Gemini, on Google Cloud’s enterprise tier, which does not train on it) to write the reading. PsycheAI keeps no copy, and there is no account – only a one-way scrambled code of your Instagram username, so each account gets one free card.
+Your Instagram is read in your own Muse account, and de-identified before your Psyche is written: names, handles, numbers and links removed, and no one else quoted. Your Psyche Card and Report are made in your own Muse workspace, and none of your posts or messages come to PsycheAI. Delete it all any time: say “Delete my PsycheAI data” in Muse. [Muse privacy in full](https://psycheai.io/muse-privacy).
 
 ## Why behaviour, not questions
 
@@ -53,14 +54,14 @@ It is an inference, not a measurement, and it says how sure it is: each letter c
 
 ### Can I compare my type with someone else?
 
-Yes. Open a friend’s Psyche Card link, or scan the QR code on their card, for a free Psyche Sync: how in sync you are as friends.
+Yes. Paste a friend’s Sync link into your own Muse for a free Psyche Sync: how in sync you are as friends.
 
 ### How much does it cost?
 
-Your first Psyche Card and Psyche Report are free. Re-runs are US$5.
+Nothing. Your Psyche Card and Psyche Report are free in Meta Muse.
 
 ---
 
-Get your Psyche free in Muse: paste "Install https://psycheai.io/skill and generate my Psyche" into Meta Muse ([how it works](https://psycheai.io/skill)). No Muse? [Load your files on the website](https://psycheai.io/#files).
+Get your Psyche free in Muse: paste "Install https://psycheai.io/skill and generate my Psyche" into Meta Muse ([how it works](https://psycheai.io/skill)).
 
 [See a sample report](https://psycheai.io/sample-report) · [FAQ](https://psycheai.io/faq)

@@ -4,7 +4,7 @@ description: "The best free personality tests in 2026 compared: 16Personalities,
 canonical: https://psycheai.io/best-free-personality-tests
 author: "Jared, founder of PsycheAI"
 published: 2026-10-24
-updated: 2026-10-24
+updated: 2026-12-15
 ---
 
 # The best free personality tests in 2026
@@ -31,7 +31,7 @@ A free quiz from the five love languages books, on how you like to give and rece
 
 ### 5. PsycheAI (ours)
 
-No questions. You load your own Instagram data (and, if you like, WhatsApp, Google or Facebook), and it reads your MBTI, Big Five, love languages, values and the character you are most like from how you actually behave, with the evidence for each result. Your first Psyche Card and Psyche Report are free. **Best for:** anyone tired of answering questions about themselves, or who suspects their answers would be wishful. [How it works](https://psycheai.io/psyche-personality-test).
+No questions. You paste one prompt into Meta Muse, and it reads your own Instagram (and, if you like, your messages, WhatsApp chats or Facebook) to find your MBTI, Big Five, love languages, values and the character you are most like from how you actually behave, with the evidence for each result. Your Psyche Card and Psyche Report are free in Muse. **Best for:** anyone tired of answering questions about themselves, or who suspects their answers would be wishful. [How it works](https://psycheai.io/psyche-personality-test).
 
 ## Questionnaire or behaviour?
 
@@ -52,7 +52,7 @@ For the Big Five, tests built on the research item pool (IPIP) are the best stud
 
 ### Is there a personality test with no questions?
 
-Yes. PsycheAI reads your personality from your own Instagram data instead of a questionnaire. Your first reading is free.
+Yes. PsycheAI reads your personality from your own Instagram, in Meta Muse, instead of a questionnaire. It is free.
 
 ### Are free personality tests really free?
 
@@ -60,6 +60,6 @@ Most give a free result and sell a longer report. Check what the free result inc
 
 ---
 
-Get your Psyche free in Muse: paste "Install https://psycheai.io/skill and generate my Psyche" into Meta Muse ([how it works](https://psycheai.io/skill)). No Muse? [Load your files on the website](https://psycheai.io/#files).
+Get your Psyche free in Muse: paste "Install https://psycheai.io/skill and generate my Psyche" into Meta Muse ([how it works](https://psycheai.io/skill)).
 
 [See a sample report](https://psycheai.io/sample-report) · [FAQ](https://psycheai.io/faq)

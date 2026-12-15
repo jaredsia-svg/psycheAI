@@ -4,12 +4,12 @@ description: "What your Google Takeout searches and YouTube history add to a per
 canonical: https://psycheai.io/personality-report-from-google-takeout
 author: "Jared, founder of PsycheAI"
 published: 2026-10-26
-updated: 2026-10-26
+updated: 2026-12-15
 ---
 
 # A personality report from your Google Takeout
 
-The short answer: your Google searches and YouTube history are the most honest record of what you are curious about, and PsycheAI can add them to your reading. Google data alone is not enough for a Psyche Card, though: it adds to your Instagram data or two or three WhatsApp chats, which show how you are with people.
+The short answer: your Google searches and YouTube history are the most honest record of what you are curious about. PsycheAI does not read them now, though: it works in Meta Muse, from your own Instagram (and your messages, WhatsApp chats or Facebook if you add them), which show how you are with people, with nothing to export.
 
 ## What Takeout adds
 
@@ -24,11 +24,10 @@ Searches say little about how you treat people, so the parts of your reading abo
 1. Open Google Takeout, choose **Deselect all**, then tick **My Activity** only.
 2. In the My Activity row, open **Multiple formats** and set Activity records to **JSON**.
 3. Choose **Export once** and a .zip. Google emails a link, usually within minutes.
-4. Load it in PsycheAI with your Instagram data or WhatsApp chats.
 
-## What is sent
+## What PsycheAI reads instead
 
-The Takeout file is read on your device and never uploaded. Interface noise (notifications, Lens and Assistant wake-ups) is filtered out, and what remains is reduced to your most repeated searches and viewing topics, with links, emails and phone numbers removed. You review it, and can switch it off, before anything is sent. PsycheAI keeps no copy.
+In Meta Muse, PsycheAI reads your own Instagram in your own Muse account, with nothing to export or upload. Your posts are de-identified first, and your Psyche Card and Report are written in your own Muse workspace. [How it works in Muse](https://psycheai.io/muse).
 
 ## See a real result first
 
@@ -36,20 +35,16 @@ The [sample report](https://psycheai.io/sample-report) shows what a full reading
 
 ## Questions
 
-### Can I get a reading from Google data alone?
+### Can PsycheAI read my Google data?
 
-No. Searches show interests, not how you are with people, so PsycheAI needs your Instagram data or two or three WhatsApp chats as well.
-
-### Does it read my location history or emails?
-
-No. Only My Activity is read: searches and YouTube. Export just that, and nothing else is in the file.
+Not now. It works in Meta Muse from your own Instagram, and your messages, WhatsApp chats or Facebook if you add them.
 
 ### Is it free?
 
-Yes. Your first Psyche Card and Psyche Report are free, with Google data added or not.
+Yes. Your Psyche Card and Psyche Report are free in Meta Muse.
 
 ---
 
-Get your Psyche free in Muse: paste "Install https://psycheai.io/skill and generate my Psyche" into Meta Muse ([how it works](https://psycheai.io/skill)). No Muse? [Load your files on the website](https://psycheai.io/#files).
+Get your Psyche free in Muse: paste "Install https://psycheai.io/skill and generate my Psyche" into Meta Muse ([how it works](https://psycheai.io/skill)).
 
 [See a sample report](https://psycheai.io/sample-report) · [FAQ](https://psycheai.io/faq)

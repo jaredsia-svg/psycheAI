@@ -4895,7 +4895,8 @@
   });
   // The FAQ's "what file do I need" answer ends with the same offer, for the
   // reader who came here to find out rather than to load anything yet.
-  $('#faq-guide-open').addEventListener('click', event => {
+  // Gone with loading files (15 Dec 2026, README "Muse only"), so only if it is there.
+  if ($('#faq-guide-open')) $('#faq-guide-open').addEventListener('click', event => {
     event.preventDefault();
     showGuide();
   });

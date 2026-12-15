@@ -4,12 +4,12 @@ description: "Request your Instagram data in 30 seconds: the screens to tap, the
 canonical: https://psycheai.io/download-instagram-data
 author: "Jared, founder of PsycheAI"
 published: 2026-10-08
-updated: 2026-10-21
+updated: 2026-12-15
 ---
 
 # How to download your Instagram data
 
-Instagram will export everything you have done on it: posts, comments, likes, follows, saved posts and messages. Requesting it takes about 30 seconds. Instagram then emails you when the file is ready, usually within 1–2 hours.
+Instagram will export everything you have done on it: posts, comments, likes, follows, saved posts and messages. Requesting it takes about 30 seconds. Instagram then emails you when the file is ready, usually within 1–2 hours. You no longer need it for PsycheAI: in Meta Muse, it reads your Instagram right in your own Muse account.
 
 ## Step by step, on the Instagram app
 
@@ -53,22 +53,22 @@ Then tap Start export. Password is required.
 
 ![The Confirm your export screen. The Date range, Format and Media quality rows are ringed. The account name and email are redacted.](https://psycheai.io/guide/07-confirm-export.jpg)
 
-### 4. Wait for the email, then upload the file
+### 4. Wait for the email, then download the file
 
-Instagram emails you when your data is ready. Download the `.zip` from the email to the device you will use, then load it into PsycheAI. Do not unzip it first.
+Instagram emails you when your data is ready. Download the `.zip` from the email to the device you will use.
 
 ## The three settings that matter
 
-- **Format: JSON, not HTML.** HTML is for reading in a browser; JSON is what tools such as PsycheAI can read. It is the one setting worth checking twice, because you only find out hours later.
+- **Format: JSON, not HTML.** HTML is for reading in a browser; JSON is what tools that read your data need. It is the one setting worth checking twice, because you only find out hours later.
 - **Date range: All time.** A recent slice leaves out the years that show who you are rather than what you did this month.
-- **Media quality: Lower quality.** Full-resolution photos and videos make the file gigabytes larger and slower to arrive. PsycheAI does not need them.
+- **Media quality: Lower quality.** Full-resolution photos and videos make the file gigabytes larger and slower to arrive.
 
 ## If something goes wrong
 
 - **No email yet?** It usually takes 1–2 hours; check spam, and the request’s progress in Download your information.
 - **Downloaded HTML by mistake?** Request again with Format set to JSON.
 - **Link expired?** Instagram’s links last a few days; requesting again is quick.
-- **Several zip files?** Load them all at once.
+- **Several zip files?** Keep them together: each holds part of your history.
 
 More fixes in [Instagram data download help](https://psycheai.io/instagram-data-download-help), and what the file contains in [what Instagram knows about you](https://psycheai.io/what-instagram-knows-about-you).
 
@@ -86,12 +86,12 @@ Yes. Sign in to Instagram in your browser, open the Menu (≡) to Settings, choo
 
 Request your data again with Format set to JSON. Data in HTML cannot be turned into JSON.
 
-### What does PsycheAI do with the file?
+### Do I need the file for PsycheAI?
 
-It reads your data in your browser and builds a reduced summary of it, which you can review before anything is sent. Only that summary goes to the AI model that writes your Psyche Card. There is no account, and your data, the summary and the report are never stored by PsycheAI.
+No. PsycheAI now works in Meta Muse, which reads your own Instagram in your own Muse account, with nothing to download or upload. Your Psyche Card and Report are made there, and none of your posts or messages come to PsycheAI.
 
 ---
 
-Get your Psyche free in Muse: paste "Install https://psycheai.io/skill and generate my Psyche" into Meta Muse ([how it works](https://psycheai.io/skill)). No Muse? [Load your files on the website](https://psycheai.io/#files).
+Get your Psyche free in Muse: paste "Install https://psycheai.io/skill and generate my Psyche" into Meta Muse ([how it works](https://psycheai.io/skill)).
 
 [See a sample report](https://psycheai.io/sample-report) · [FAQ](https://psycheai.io/faq)

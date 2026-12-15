@@ -4,7 +4,7 @@ description: "The Psyche personality test reads your MBTI, Big Five, love langua
 canonical: https://psycheai.io/psyche-personality-test
 author: "Jared, founder of PsycheAI"
 published: 2026-10-20
-updated: 2026-10-26
+updated: 2026-12-15
 ---
 
 # The Psyche personality test
@@ -22,9 +22,9 @@ Most personality tests ask you questions about yourself. The Psyche personality 
 
 ## How it works
 
-1. Request your data from Instagram. It takes about 30 seconds, and the file usually arrives within 1–2 hours. [Step-by-step guide](https://psycheai.io/download-instagram-data). Or export two or three WhatsApp chats, which takes seconds.
-2. Load the file in PsycheAI. It is read in your own browser and reduced to a short, de-identified digest of your own activity, which you can review.
-3. Your Psyche Card is written from that digest, with a signal strength score saying how much evidence there was.
+1. Open a new chat in Meta Muse and paste “Install https://psycheai.io/skill and generate my Psyche”.
+2. Tap Always allow this site. Muse reads your own Instagram right in your own Muse account, with nothing to export or upload, and de-identifies it before anything is written.
+3. About 5 minutes later you have your Psyche Card and Psyche Report, with the evidence behind every finding.
 
 ## Why no questions
 
@@ -32,28 +32,28 @@ A questionnaire measures how you see yourself on the day you answer it. Years of
 
 ## Card, report and coach
 
-Your free **Psyche Card** is a shareable summary of all of the above. The **Psyche Report** explains every part with the evidence, and adds your wellbeing, attachment style, career strengths and a development plan. [Ask PsycheAI](https://psycheai.io/ai-personality-coach) then answers your own questions about it, as a coach that has read your report.
+Your free **Psyche Card** is a shareable summary of all of the above. The **Psyche Report** explains every part with the evidence, and adds your wellbeing, attachment style, career strengths and a development plan. Then [ask your coach](https://psycheai.io/ai-personality-coach) anything about yourself, right in Muse, as a coach that has read your report.
 
 ## Questions
 
 ### Is the Psyche personality test free?
 
-Yes. Your first Psyche Card and Psyche Report are free, together.
+Yes. Your Psyche Card and Psyche Report are free in Meta Muse.
 
 ### How long does it take?
 
-About a minute once your Instagram data has arrived. Requesting it takes about 30 seconds.
+About 5 minutes, with nothing to download or wait for.
 
 ### Is it accurate?
 
-It is an inference from behaviour, not a clinical measurement, and it says how confident it is. More of your own writing gives a stronger signal; you can add WhatsApp chats or Google and Facebook data to sharpen it.
+It is an inference from behaviour, not a clinical measurement, and it says how confident it is. More of your own writing gives a stronger signal; you can add your messages, WhatsApp chats or Facebook in Muse to sharpen it.
 
 ### Do I need an account?
 
-No. There is no account. Your results stay in your browser until you delete them.
+No sign-up and no password: it runs in your own Muse account. Delete it all any time by saying “Delete my PsycheAI data” in Muse.
 
 ---
 
-Get your Psyche free in Muse: paste "Install https://psycheai.io/skill and generate my Psyche" into Meta Muse ([how it works](https://psycheai.io/skill)). No Muse? [Load your files on the website](https://psycheai.io/#files).
+Get your Psyche free in Muse: paste "Install https://psycheai.io/skill and generate my Psyche" into Meta Muse ([how it works](https://psycheai.io/skill)).
 
 [See a sample report](https://psycheai.io/sample-report) · [FAQ](https://psycheai.io/faq)

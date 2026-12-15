@@ -4,7 +4,7 @@ description: "The most common regrets at the end of life, from a palliative care
 canonical: https://psycheai.io/what-will-i-regret-when-im-old
 author: "Jared, founder of PsycheAI"
 published: 2026-10-24
-updated: 2026-10-24
+updated: 2026-12-15
 ---
 
 # What will I regret most when I’m old?
@@ -37,7 +37,7 @@ From Bronnie Ware’s *The Top Five Regrets of the Dying* (2012), based on her y
 
 ## Which one is yours?
 
-Your future regrets are usually visible now, in small patterns: the friends you keep meaning to call, the plans you save and never book, the messages home that have shrunk to a word. They are easy to miss in yourself and plain in your own data. Asked this question, Ask PsycheAI answers from the patterns in your own Instagram data (and WhatsApp, Google or Facebook, if you add them), with the evidence, and says what to do this week. [How Ask PsycheAI works](https://psycheai.io/ai-personality-coach).
+Your future regrets are usually visible now, in small patterns: the friends you keep meaning to call, the plans you save and never book, the messages home that have shrunk to a word. They are easy to miss in yourself and plain in your own data. Asked this question, your Psyche Coach answers from the patterns in your own Instagram (and your messages, WhatsApp chats or Facebook, if you add them), with the evidence, and says what to do this week. [How Psyche Coach works](https://psycheai.io/ai-personality-coach).
 
 ## Start this week
 
@@ -62,6 +62,6 @@ No. It is about how you spend your time. If you are struggling, talk to someone 
 
 ---
 
-Get your Psyche free in Muse: paste "Install https://psycheai.io/skill and generate my Psyche" into Meta Muse ([how it works](https://psycheai.io/skill)). No Muse? [Load your files on the website](https://psycheai.io/#files).
+Get your Psyche free in Muse: paste "Install https://psycheai.io/skill and generate my Psyche" into Meta Muse ([how it works](https://psycheai.io/skill)).
 
 [See a sample report](https://psycheai.io/sample-report) · [FAQ](https://psycheai.io/faq)

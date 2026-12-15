@@ -4,7 +4,7 @@ description: "Am I in the wrong job, or am I the problem? Signs it is the job, s
 canonical: https://psycheai.io/am-i-in-the-wrong-job
 author: "Jared, founder of PsycheAI"
 published: 2026-10-24
-updated: 2026-10-24
+updated: 2026-12-15
 ---
 
 # Am I in the wrong job?
@@ -27,7 +27,7 @@ The short answer: often it is not the whole job but the part of it you spend mos
 
 ## How to find the part you love
 
-Notice what you talk about when no one asks: the projects you describe at length to friends, the problems you keep turning over, the help people come to you for. That is the evidence a careers test cannot ask about. A [Psyche Report](https://psycheai.io/psyche-personality-test) reads it from your own Instagram data (and, if you like, WhatsApp, Google or Facebook): your edge, what is holding you back, and the kinds of work that suit you and drain you. Then [Ask PsycheAI](https://psycheai.io/ai-personality-coach) the question directly.
+Notice what you talk about when no one asks: the projects you describe at length to friends, the problems you keep turning over, the help people come to you for. That is the evidence a careers test cannot ask about. A [Psyche Report](https://psycheai.io/psyche-personality-test) reads it from your own Instagram in Meta Muse (and, if you like, your messages, WhatsApp chats or Facebook): your edge, what is holding you back, and the kinds of work that suit you and drain you. Then [ask your coach](https://psycheai.io/ai-personality-coach) the question directly.
 
 ## What to do next
 
@@ -51,6 +51,6 @@ It can point to patterns. PsycheAI reads the careers that suit you, and the ones
 
 ---
 
-Get your Psyche free in Muse: paste "Install https://psycheai.io/skill and generate my Psyche" into Meta Muse ([how it works](https://psycheai.io/skill)). No Muse? [Load your files on the website](https://psycheai.io/#files).
+Get your Psyche free in Muse: paste "Install https://psycheai.io/skill and generate my Psyche" into Meta Muse ([how it works](https://psycheai.io/skill)).
 
 [See a sample report](https://psycheai.io/sample-report) · [FAQ](https://psycheai.io/faq)

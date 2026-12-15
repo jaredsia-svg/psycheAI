@@ -4,20 +4,20 @@ description: "Fixes for common Instagram data download problems: HTML instead of
 canonical: https://psycheai.io/instagram-data-download-help
 author: "Jared, founder of PsycheAI"
 published: 2026-10-12
-updated: 2026-10-21
+updated: 2026-12-15
 ---
 
 # Instagram data download not working? Common fixes
 
-Requesting your Instagram data is quick, but a few small settings decide whether the file works. Here are the problems people run into most, and how to fix each.
+Requesting your Instagram data is quick, but a few small settings decide whether the file works. Here are the problems people run into most, and how to fix each. For PsycheAI you no longer need the file at all: in Meta Muse it reads your Instagram directly.
 
 ## You chose HTML instead of JSON
 
-The download has two formats. PsycheAI needs **JSON**; an HTML download cannot be read. Request a new download and set Format to JSON before you confirm.
+The download has two formats. Tools that read your data need **JSON**; an HTML download is only for looking through. Request a new download and set Format to JSON before you confirm.
 
 ## Only part of your history is there
 
-The date range defaults to a recent slice. Set Date range to **All time**, or the reading will only see the last few months.
+The date range defaults to a recent slice. Set Date range to **All time**, or the file will hold only the last few months.
 
 ## The email has not arrived
 
@@ -29,7 +29,7 @@ The link Instagram sends only works for a few days. If it has expired, request a
 
 ## Your download came as several zip files
 
-Large accounts can arrive in parts. Load all of them at once: PsycheAI reads them together.
+Large accounts can arrive in parts. Keep them all together: each holds part of your history.
 
 ## You cannot find the setting
 
@@ -47,14 +47,14 @@ Usually 1–2 hours. Large accounts can take longer.
 
 ### Can I use the file on my phone?
 
-Yes. Save the zip to Files (iPhone) or Downloads (Android), then load it in PsycheAI in Safari or Chrome.
+Yes. Save the zip to Files (iPhone) or Downloads (Android).
 
-### Is my data safe?
+### Do I need the file for PsycheAI?
 
-The zip is read in your own browser and never uploaded. Only a short, de-identified summary you review is sent for the reading.
+No. In Meta Muse, PsycheAI reads your Instagram right in your own Muse account, with nothing to download or upload.
 
 ---
 
-Get your Psyche free in Muse: paste "Install https://psycheai.io/skill and generate my Psyche" into Meta Muse ([how it works](https://psycheai.io/skill)). No Muse? [Load your files on the website](https://psycheai.io/#files).
+Get your Psyche free in Muse: paste "Install https://psycheai.io/skill and generate my Psyche" into Meta Muse ([how it works](https://psycheai.io/skill)).
 
 [See a sample report](https://psycheai.io/sample-report) · [FAQ](https://psycheai.io/faq)

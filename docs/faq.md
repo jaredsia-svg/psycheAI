@@ -1,10 +1,10 @@
 ---
 title: "PsycheAI FAQ: privacy, pricing and how it works"
-description: "Answers about PsycheAI: what it is, what file you need, what happens to your data, what is counted, what it costs and how Psyche Sync works."
+description: "Answers about PsycheAI: what it is, its four products, what happens to your data, what it costs and how Psyche Sync works."
 canonical: https://psycheai.io/faq
 author: "Jared, founder of PsycheAI"
 published: 2026-10-12
-updated: 2026-12-09
+updated: 2026-12-15
 ---
 
 # Frequently asked questions
@@ -15,7 +15,7 @@ What PsycheAI is, what happens to your data, and what it costs.
 
 ### What is PsycheAI?
 
-A personal AI coach that already knows you. It reads your own Instagram and writes your Psyche: a card with the character you are most like, your patterns, motivations, MBTI and Big Five, and a full report with the evidence and a plan. No quiz: it is not a test and not a diagnosis.
+A personal AI coach that already knows you, made from your own Instagram in Meta Muse. It has four products: Psyche Coach, your Psyche Card and Report, to understand yourself better; Psyche Party, a party game about you and your friends; Psyche Together, a relationship coach for the two of you; and Psyche Pair, a personal matchmaker, coming soon. No quiz: it is not a test and not a diagnosis.
 
 ### How do I start?
 
@@ -27,7 +27,7 @@ About 5 minutes.
 
 ### Is it free?
 
-Yes. Your Psyche, fresh reads and Syncs in Muse cost nothing.
+Yes. Your Psyche, fresh reads, Syncs and Psyche Party cost nothing. Psyche Together is US$5 for both of you, paid once on this website.
 
 ### What does it read?
 
@@ -35,7 +35,7 @@ Your Instagram posts, stories and comments, and your messages if you choose. Wha
 
 ### Does PsycheAI get my data?
 
-No. Your data is de-identified first, and your report and Psyche Card are made right in your Muse account. None of your posts, messages or report go to PsycheAI, so there is nothing of yours for anyone to take from us. Only if you choose to Sync are your card’s few lines, motivation scores and daily rhythm (when in the day you post and message) shared, locked under your Sync link.
+Only what you’d share, locked. Your Instagram never leaves Muse: it is de-identified first, and your report and Psyche Card are made right in your Muse account. Some products send PsycheAI only what’s made to be shared, like your Psyche Card or your questions for a Psyche Party, and it’s kept encrypted.
 
 ### Can I delete it?
 
@@ -57,37 +57,33 @@ Send a connection your Sync link. They paste it into their own Muse, and you bot
 
 No. Names, questions, options and characters are locked on your phone before they’re sent, and the key is in your party link, which is never sent to PsycheAI. Only phones in your party can read them. PsycheAI never sees your Instagram posts or messages, and the party is deleted about 12 hours after it starts. Share the link only with your friends.
 
-## No Muse? Load your files
+### What is Psyche Together?
 
-### What file do I need?
+A relationship coach for the two of you. It reads both your Psyches, your chat with each other and a few private questions each, about 2 minutes each in your own Muse, and gives you five chapters, a 28-day plan and a check-in 4 weeks later. Coaching, not counselling.
 
-Two or three WhatsApp chats, each exported Without media, ready in minutes. Or your Instagram data as a .zip in JSON format, which Instagram takes 1–2 hours to prepare. [See the illustration](https://psycheai.io/download-instagram-data) for every step.
+### What is Psyche Pair?
 
-### What leaves this device?
+A personal matchmaker that understands you, coming soon. No swiping: a few matches a week, each an 80%+ fit, read from your own Instagram in Muse, with why you two fit.
 
-Your files never leave this device: they are read in your browser. Only a short, de-identified summary of your own activity is sent, after you review it, over HTTPS to Google Vertex AI’s enterprise tier, which does not train on it. PsycheAI keeps no copy of your data, summary or report, and our hosting and payment providers can see only that the site was used or a payment made, never your data.
-
-### What does PsycheAI keep?
-
-Only a few small things that do not name you, such as daily totals of cards made and how many came from a creator’s link. The [privacy policy](https://psycheai.io/privacy) lists every one. Your shared card and any Sync sent to you are locked with a key that lives only in your link, so PsycheAI cannot read them.
-
-### What does it cost?
-
-Your first Psyche Card and Report are free, and so is every Psyche Sync. After that, a re-run is US$5, and Ask PsycheAI answers one question free, then five for US$5.
-
-### How does PsycheAI make money?
-
-From paid re-runs and questions on this website, never from your data. No ads, and nothing about you is sold or shared.
-
-### How does Psyche Sync work here?
-
-Send a connection your personal link. They make their own card free, then see what clicks between you. If they share the result, it reaches you with their card, locked so PsycheAI cannot read it, and deleted once your device has it, or after 30 days.
+## Made your Psyche on this website?
 
 ### How do I keep my report?
 
-On this website it is saved only in this browser. Press Save a backup on My Psyche to keep a copy as a file, and restore it from Load my data.
+A Psyche made on this website is saved only in this browser. Press Save a backup on My Psyche to keep a copy as a file, and bring it back with Restore it from a backup on the front page.
 
 ⚠️ Clearing website data or removing the app deletes your Psyche. Save a backup first.
+
+### What does PsycheAI keep?
+
+Only a few small things that do not name you, such as daily totals of cards made and how many came from a creator’s link. The [privacy policy](https://psycheai.io/privacy) lists every one. Your shared card is locked with a key that lives only in your link. A Sync sent back to you is locked so PsycheAI cannot read it, and deleted once your device has it, or after 30 days.
+
+### What does it cost?
+
+Everything in Muse is free. On this website, Psyche Together is US$5 for both of you, and for a Psyche made here, Ask PsycheAI answers one question free, then five for US$5.
+
+### How does PsycheAI make money?
+
+From one-time payments on this website, never from your data. No ads, and nothing about you is sold or shared.
 
 ### How do I contact PsycheAI?
 
@@ -103,6 +99,6 @@ Founder with a private equity and venture capital background, building AI tools 
 
 ---
 
-Get your Psyche free in Muse: paste "Install https://psycheai.io/skill and generate my Psyche" into Meta Muse ([how it works](https://psycheai.io/skill)). No Muse? [Load your files on the website](https://psycheai.io/#files).
+Get your Psyche free in Muse: paste "Install https://psycheai.io/skill and generate my Psyche" into Meta Muse ([how it works](https://psycheai.io/skill)).
 
 [See a sample report](https://psycheai.io/sample-report) · [FAQ](https://psycheai.io/faq)

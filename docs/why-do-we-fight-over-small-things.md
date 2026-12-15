@@ -4,7 +4,7 @@ description: "Why couples and families fight over small things, what the fight i
 canonical: https://psycheai.io/why-do-we-fight-over-small-things
 author: "Jared, founder of PsycheAI"
 published: 2026-10-24
-updated: 2026-10-24
+updated: 2026-12-15
 ---
 
 # Why do we fight over small things?
@@ -28,6 +28,8 @@ The 69% figure is from John and Julie Gottman’s research on couples.
 
 You cannot read your partner’s mind, but you can know your own patterns: how you show care, how you want to receive it, and what you do in a disagreement. A [Psyche Report](https://psycheai.io/psyche-personality-test) reads these from your own data: your love languages, your attachment style, how you handle conflict, and what you need from the person you love. It reads only your data, so it speaks for you, never for them. [More on love languages](https://psycheai.io/love-language-test).
 
+To look at it together, [Psyche Together](https://psycheai.io/psyche-together) is a relationship coach for the two of you: it reads both your Psyches, your chat with each other and a few private questions each, and shows where you agree and where you have a blind spot.
+
 ## Try this next time
 
 1. Name the feeling, not the dishes: “I feel like I come second.”
@@ -46,10 +48,10 @@ Find what the fights have in common, say the feeling underneath, and agree on ho
 
 ### Can PsycheAI analyse my relationship?
 
-It reads only your own data: how you love, your attachment style and how you handle conflict. Psyche Sync compares two people, but for friends and family, never romance. For serious difficulties, a couples counsellor can help.
+Yes, with Psyche Together, if you both take part: it reads both your Psyches, your chat with each other and a few private questions each, and gives you five chapters and a 28-day plan. It is coaching, not counselling: for serious difficulties, a couples counsellor can help.
 
 ---
 
-Get your Psyche free in Muse: paste "Install https://psycheai.io/skill and generate my Psyche" into Meta Muse ([how it works](https://psycheai.io/skill)). No Muse? [Load your files on the website](https://psycheai.io/#files).
+Get your Psyche free in Muse: paste "Install https://psycheai.io/skill and generate my Psyche" into Meta Muse ([how it works](https://psycheai.io/skill)).
 
 [See a sample report](https://psycheai.io/sample-report) · [FAQ](https://psycheai.io/faq)
