@@ -4,7 +4,7 @@ description: "Observant, analytical and happiest with a puzzle to solve. What it
 canonical: https://psycheai.io/sherlock-holmes-personality
 author: "Jared, founder of PsycheAI"
 published: 2026-10-21
-updated: 2026-12-15
+updated: 2026-12-16
 ---
 
 # Most like Sherlock Holmes
@@ -65,4 +65,4 @@ People whose card matches Sherlock Holmes most often read as INTJ or INTP, thoug
 
 Get your Psyche free in Muse: paste "Install https://psycheai.io/skill and generate my Psyche" into Meta Muse ([how it works](https://psycheai.io/skill)).
 
-[See a sample report](https://psycheai.io/sample-report) · [FAQ](https://psycheai.io/faq)
+[See a sample report](https://psycheai.io/muse-sample) · [FAQ](https://psycheai.io/faq)

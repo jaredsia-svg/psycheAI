@@ -4,7 +4,7 @@ description: "What is in your Instagram data download, from posts and messages t
 canonical: https://psycheai.io/what-instagram-knows-about-you
 author: "Jared, founder of PsycheAI"
 published: 2026-10-12
-updated: 2026-12-15
+updated: 2026-12-16
 ---
 
 # What Instagram knows about you
@@ -29,7 +29,7 @@ PsycheAI needs no download. In Meta Muse it reads your Instagram right in your o
 
 ## How to get your data for yourself
 
-To look inside it yourself, request it in about 30 seconds, and Instagram emails you the file, usually within 1–2 hours. [Follow the step-by-step guide](https://psycheai.io/download-instagram-data), choosing JSON format and All time.
+To look inside it yourself, open Instagram, go to your profile, tap the menu (≡), then **Accounts Centre** → **Your information and permissions** → **Download your information**. Instagram emails you the file, usually within 1–2 hours.
 
 ## Questions
 
@@ -49,4 +49,4 @@ Say “Delete my PsycheAI data” in Muse, or tap My data and privacy.
 
 Get your Psyche free in Muse: paste "Install https://psycheai.io/skill and generate my Psyche" into Meta Muse ([how it works](https://psycheai.io/skill)).
 
-[See a sample report](https://psycheai.io/sample-report) · [FAQ](https://psycheai.io/faq)
+[See a sample report](https://psycheai.io/muse-sample) · [FAQ](https://psycheai.io/faq)

@@ -4,7 +4,7 @@ description: "A free personality test from your own Instagram in Meta Muse, no q
 canonical: https://psycheai.io/instagram-personality-test
 author: "Jared, founder of PsycheAI"
 published: 2026-10-08
-updated: 2026-12-15
+updated: 2026-12-16
 ---
 
 # What does your Instagram say about you?
@@ -48,7 +48,7 @@ Your Instagram is read in your own Muse account, and de-identified before your P
 - **When you are active**, hour by hour and week by week, shows your rhythm: steady or in bursts, mornings or late nights.
 - **What you like and save** shows where your attention goes when nobody is watching, which can differ from what you post.
 
-None of these alone says much. Together, over years, they are a detailed picture, which is why the reading cites its evidence for every finding. See [what is in your Instagram data](https://psycheai.io/what-instagram-knows-about-you), [the characters you could get](https://psycheai.io/characters) and [a full sample report](https://psycheai.io/sample-report).
+None of these alone says much. Together, over years, they are a detailed picture, which is why the reading cites its evidence for every finding. See [what is in your Instagram data](https://psycheai.io/what-instagram-knows-about-you), [the characters you could get](https://psycheai.io/characters) and [a full sample report](https://psycheai.io/muse-sample).
 
 ## Questions
 
@@ -72,4 +72,4 @@ Yes. Your Psyche Card and Psyche Report, fresh reads and Psyche Sync, seeing how
 
 Get your Psyche free in Muse: paste "Install https://psycheai.io/skill and generate my Psyche" into Meta Muse ([how it works](https://psycheai.io/skill)).
 
-[See a sample report](https://psycheai.io/sample-report) · [FAQ](https://psycheai.io/faq)
+[See a sample report](https://psycheai.io/muse-sample) · [FAQ](https://psycheai.io/faq)

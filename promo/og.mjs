@@ -21,7 +21,7 @@ const sandbox = { window: {} };
 sandbox.self = sandbox.window;
 sandbox.globalThis = sandbox;
 vm.createContext(sandbox);
-vm.runInContext(readFileSync(dir + '/../docs/copy.js', 'utf8'), sandbox);
+vm.runInContext(readFileSync(dir + '/../tools/seo/copy.js', 'utf8'), sandbox);
 const MARK = (sandbox.PsycheCopy || sandbox.window.PsycheCopy).BRAND_MARK;
 const font = 'data:font/woff2;base64,' + readFileSync(dir + '/assets/inter.woff2').toString('base64');
 const card = 'data:image/png;base64,' + readFileSync(dir + '/assets/card.png').toString('base64');

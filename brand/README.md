@@ -6,7 +6,7 @@ browser, the PDF writer and a canvas. They are kept here as the reference the in
 version was derived from.
 
 `psycheai-icon.svg` is the mark: three ellipses — one rotated 60° — plus a filled
-centre circle. `docs/copy.js` carries the same shape with each ellipse written out as
+centre circle. `tools/seo/copy.js` carries the same shape with each ellipse written out as
 four cubic Béziers, pre-rotated, because every renderer downstream already parses `C`
 commands natively; going through arc commands would mean trusting three separate arc
 implementations to agree. The conversion was verified by rendering both versions and

@@ -10,8 +10,7 @@ Every page below is also plain Markdown at the same address with .md on the end.
 - [PsycheAI](https://psycheai.io/): make your free Psyche Card
 - [PsycheAI in Muse](https://psycheai.io/skill): the Muse skill, what it reads and what it shares
 - [FAQ](https://psycheai.io/faq.md): privacy, pricing and how it works
-- [Sample report](https://psycheai.io/sample-report.md): what a reading looks like
-- [Download your Instagram data](https://psycheai.io/download-instagram-data.md): the steps, in JSON format
+- [Sample report](https://psycheai.io/muse-sample): what a Psyche Report looks like
 
 ## Guides
 - [instagram personality test](https://psycheai.io/instagram-personality-test.md)
@@ -22,7 +21,6 @@ Every page below is also plain Markdown at the same address with .md on the end.
 - [love language test](https://psycheai.io/love-language-test.md)
 - [big five personality test](https://psycheai.io/big-five-personality-test.md)
 - [what instagram knows about you](https://psycheai.io/what-instagram-knows-about-you.md)
-- [instagram data download help](https://psycheai.io/instagram-data-download-help.md)
 - [best friend compatibility test](https://psycheai.io/best-friend-compatibility-test.md)
 - [best free personality tests](https://psycheai.io/best-free-personality-tests.md)
 - [best ai life coach apps](https://psycheai.io/best-ai-life-coach-apps.md)
@@ -30,11 +28,7 @@ Every page below is also plain Markdown at the same address with .md on the end.
 - [am i in the wrong job](https://psycheai.io/am-i-in-the-wrong-job.md)
 - [what will i regret when im old](https://psycheai.io/what-will-i-regret-when-im-old.md)
 - [why do we fight over small things](https://psycheai.io/why-do-we-fight-over-small-things.md)
-- [instagram chat analyzer](https://psycheai.io/instagram-chat-analyzer.md)
-- [whatsapp chat analysis](https://psycheai.io/whatsapp-chat-analysis.md)
 - [mbti test from instagram chats](https://psycheai.io/mbti-test-from-instagram-chats.md)
-- [personality report from google takeout](https://psycheai.io/personality-report-from-google-takeout.md)
-- [personality read from your exports](https://psycheai.io/personality-read-from-your-exports.md)
 - [chatgpt tell me about myself](https://psycheai.io/chatgpt-tell-me-about-myself.md)
 
 ## Psyche Party

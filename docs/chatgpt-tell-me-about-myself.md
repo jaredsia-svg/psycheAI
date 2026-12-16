@@ -4,7 +4,7 @@ description: "What ChatGPT knows when you ask it to tell you about yourself, wha
 canonical: https://psycheai.io/chatgpt-tell-me-about-myself
 author: "Jared, founder of PsycheAI"
 published: 2026-10-25
-updated: 2026-12-15
+updated: 2026-12-16
 ---
 
 # “ChatGPT, tell me about myself”
@@ -57,4 +57,4 @@ Yes. Your Psyche Card and Psyche Report, fresh reads, Syncs and your questions t
 
 Get your Psyche free in Muse: paste "Install https://psycheai.io/skill and generate my Psyche" into Meta Muse ([how it works](https://psycheai.io/skill)).
 
-[See a sample report](https://psycheai.io/sample-report) · [FAQ](https://psycheai.io/faq)
+[See a sample report](https://psycheai.io/muse-sample) · [FAQ](https://psycheai.io/faq)

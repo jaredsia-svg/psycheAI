@@ -2,68 +2,30 @@
 
 *Your personal AI coach that already knows you.*
 
-Load your own Instagram data, and optionally up to three WhatsApp chats with close connections and
-your Google data. PsycheAI reads them in your browser and reduces them to a de-identified **digest**:
-your name becomes a blank, other people's handles become `[P1]` and the names of people you message `[N1]`, and contact details and links are
-removed. You review the digest and untick anything you like. The server then relays it to a language
-model (**Google Gemini**, directly or through Vertex AI, **Anthropic Claude** or **xAI Grok**) and
-keeps no copy of it.
+psycheai.io is PsycheAI's website. Every Psyche is made in **Meta Muse**, by the PsycheAI skill
+(psycheai-app, app.psycheai.io), from the reader's own Instagram: the read and the report stay in their own
+Muse workspace. This website is a set of static pages (the front page, the FAQ, the search guides and the
+policies) plus the addresses Muse and the products use, passed on to app.psycheai.io: the install link
+(`/skill`, `/muse`), Psyche Party (`/party`, `/party-skill`), Psyche Pair (`/pair`), Psyche Together and the
+sample report. It reads nothing of anyone's and keeps only the old day totals.
 
-- **Psyche Card (free).** A 1080×1920 story card: the character you are most like, your MBTI and
-  Big Five, signature patterns, motivators, values, interests and love languages. Under it on My
-  Psyche, free: the report's **Overview** (executive summary and signature patterns with their
-  evidence), then a secret roast. The card's wording is always neutral or positive and never romantic.
-- **Psyche Report (US$5, local prices in `docs/prices.js`).** The full report, which explains
-  every part of the card with evidence from your data. It is anchored to the card, so it never
-  contradicts it, and it downloads as a PDF typeset in the browser. Your **first** one is free
-  once one connection opens your link; re-runs are always paid. It can also come
-  free from a gift link, a 100% promo code, or a correct guess of your character before your first card.
-- **Psyche Sync (free).** Each reader has one personal link (`/c/<id>#<key>`), also printed on the
-  card as a QR code for someone to open. A connection who opens it sees your card and makes their
-  own. Psyche Sync then reads what clicks between the two of you, where you differ and how to
-  relate better. It is for friends, family or anyone close, never romance, and it has no score.
-
-> **Current behaviour, in short.** The free result is a **Psyche Card**, a shareable story card; the
-> paid **Psyche Report** (US$5) explains it. Each reader has one **personal link** (`/c/<id>#<key>`,
-> also a QR code on the card). A friend or family member who opens it makes their own card, and
-> **Psyche Sync** reads how the two of them sync: no score, never romance, de-identified (Person A and
-> Person B), and shared back to the link's owner only if the person syncing chooses to. This README is
-> the design log, in the order things were decided. Older sections describe things since replaced
-> (romantic and work modes, a percentage score, camera QR scanning); where they disagree, the later
-> section and the code win.
+> **Read this first.** Until 16 December 2026 this website also made a Psyche from files a reader loaded
+> (an Instagram export, WhatsApp chats, Google Takeout), sold re-runs and Ask PsycheAI questions, and kept
+> short card links and Syncs. That upload version was removed ("Muse only: the upload version removed", at
+> the end). Everything below that entry, until it, is the design log of the upload version, kept for the
+> reasons it records; none of that code is here any more.
 
 ## Running it
 
-PsycheAI needs a server because an API key cannot ship inside a web page. Set whichever key you have:
-
 ```bash
-npm install
-
-# Google Gemini — get a key at aistudio.google.com/apikey
-export GEMINI_API_KEY=...
+npm install               # Playwright, for the browser suite only: the server has no dependencies
 npm start                 # http://localhost:3000
-
-# …or Anthropic Claude
-export ANTHROPIC_API_KEY=sk-ant-...
-npm start
-
-# …or xAI Grok — get a key at console.x.ai
-export XAI_API_KEY=xai-...
-npm start
+npm test                  # tools/selftest.mjs: the server against a stand-in for app.psycheai.io, and every page
+npm run test:ui           # tools/uitest.mjs: the front page on a laptop and a phone, and every page, in Chromium
+node tools/seo-pages.mjs  # regenerate the search pages, the FAQ, sitemap.xml and llms.txt (npm test fails while stale)
 ```
 
-Or click through the whole app with canned analyses and no API calls:
-
-```bash
-npm run mock              # http://localhost:3000, PSYCHEAI_MOCK=1
-```
-
-Gemini can also be reached through Vertex AI with a service account (`GOOGLE_GENAI_USE_VERTEXAI=true`
-and the variables listed at the top of `lib/gemini.js`). When `GEMINI_API_KEY` is set as well, the
-key is the fallback.
-
-`npm test` runs the unit and integration suite, and `npm run test:ui` runs the browser suite against
-mock servers it starts itself.
+`PSYCHE_APP_ORIGIN` points the passed-on addresses at another copy of the app (the tests use a stand-in).
 
 ### "Download full report", and the address list that used to stand in front of it
 
@@ -10462,3 +10424,41 @@ never judging anyone's looks from it.
 
 /muse-privacy and /muse-docs now say a story's own description from Instagram is kept on every read (it costs no call),
 and only the descriptions asked for photos follow the 20,000-character scale (psycheai-app release 262).
+
+## Muse only: the upload version removed (16 Dec 2026)
+
+Asked by Jared: "since there is no more going manual website upload version of PsycheAI (card and report), and
+everything is done through Muse … are we able to just get rid of all that?" The numbers agreed: the last report made
+on the website was on 1 November, and readers said they did not want to upload anything. He chose to remove it
+straight away, with no notice period, and to send its search pages to the front page.
+
+- **Order.** psycheai-app stopped calling this site first (its README "One server for Muse"): the Sync guide is
+  pinned in its skill and the Sync PDF is gone. Only then were `/api/import*` removed here.
+- **The front page** is static HTML (`docs/index.html`) with one small script, `docs/front.js`: the deck of sample
+  Psyche Cards (now pictures, `docs/media/cards/`, captured from the old page at 1080×1920), its arrows, swipe and
+  arrow keys, and the full-screen view. `copybutton.js` copies the prompt for Muse. It looks as it did.
+- **Gone:** `app.js` and every script it used (zip, instagram, supplement, whatsapp, digest, card, llm, pdf,
+  report-pdf, reportshape, early, prices, the QR code), the Instagram download guide pictures, the sample report,
+  the server's model providers, prompts, Stripe, promo codes, Ask PsycheAI credits, referrals, gifts, the
+  guessing game, short links, the Sync box, the Muse import routes and budget; the model SDKs and Stripe from
+  package.json; the tools that compared or probed models; the intro and privacy videos.
+- **Old addresses.** `/api/*` (but status and stats) answers 410 Gone, saying PsycheAI is made in Meta Muse.
+  The upload-only guides (download-instagram-data, instagram-data-download-help, personality-read-from-your-exports,
+  personality-report-from-google-takeout, whatsapp-chat-analysis, instagram-chat-analyzer) move permanently to `/`;
+  `/sample-report` and `/report-pdf` to `/muse-sample`; an old card link `/c/<id>` to `/` (`MOVED_PAGES` in
+  server.js).
+- **`/api/status`** is `{ ready, build: { version } }`.
+- **The FAQ** is built from `tools/seo/faq.html` (it was the app's hidden About view); "Made your Psyche on this
+  website?" became "About PsycheAI". The character art and `copy.js` moved to `tools/seo/`, the only place that
+  still reads them (the character pages and the promo renders). The promo character strip moved to
+  `promo/assets/`; `promo/capture.mjs`, which drove the old app, is gone (its pictures are kept).
+- **Policies.** Privacy says what this site does now: reads nothing, keeps the old day totals, passes the Muse
+  pages on to app.psycheai.io, and that the upload version and its records are gone. Terms and refunds no longer
+  describe paying here; anyone who paid for something never delivered can still ask for a refund.
+- **The records it kept** in Upstash (link:, syncbox:, ref:, refip:, first:, gift:, grant:, guess:, ask:, paybind:,
+  promo:, budget:) are read by nothing. `tools/forget-upload-records.mjs` counts them, and deletes them with
+  `--delete`, run where the store's two variables are set.
+- **Tests.** The two suites were about 25,000 lines driving the upload app; they are now about 400: the server
+  against a stand-in for the app (every address, header, redirect and pass-through), every page (links, inline
+  styles, canonical, sitemap, no therapy claims, no upload wording), and the front page in a browser.
+- **No longer used on Render:** `PSYCHEAI_IMPORT_SECRET`, the model keys, `STRIPE_*`, `PSYCHEAI_PROMO_CODES`.

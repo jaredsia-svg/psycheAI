@@ -4,7 +4,7 @@ description: "Gentle, devoted and all heart, even when they doubt it. What it me
 canonical: https://psycheai.io/the-tin-man-personality
 author: "Jared, founder of PsycheAI"
 published: 2026-10-21
-updated: 2026-12-15
+updated: 2026-12-16
 ---
 
 # Most like The Tin Man
@@ -65,4 +65,4 @@ People whose card matches The Tin Man most often read as ISFP or INFP, though yo
 
 Get your Psyche free in Muse: paste "Install https://psycheai.io/skill and generate my Psyche" into Meta Muse ([how it works](https://psycheai.io/skill)).
 
-[See a sample report](https://psycheai.io/sample-report) · [FAQ](https://psycheai.io/faq)
+[See a sample report](https://psycheai.io/muse-sample) · [FAQ](https://psycheai.io/faq)

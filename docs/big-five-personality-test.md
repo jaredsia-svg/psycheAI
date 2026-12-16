@@ -4,7 +4,7 @@ description: "Your Big Five traits (openness, conscientiousness, extraversion, a
 canonical: https://psycheai.io/big-five-personality-test
 author: "Jared, founder of PsycheAI"
 published: 2026-10-12
-updated: 2026-12-15
+updated: 2026-12-16
 ---
 
 # A Big Five personality test without a questionnaire
@@ -49,4 +49,4 @@ Yes. Your Psyche Card, with all five scores, is free in Meta Muse.
 
 Get your Psyche free in Muse: paste "Install https://psycheai.io/skill and generate my Psyche" into Meta Muse ([how it works](https://psycheai.io/skill)).
 
-[See a sample report](https://psycheai.io/sample-report) · [FAQ](https://psycheai.io/faq)
+[See a sample report](https://psycheai.io/muse-sample) · [FAQ](https://psycheai.io/faq)

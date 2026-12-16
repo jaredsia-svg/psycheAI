@@ -4,7 +4,7 @@ description: "ISFJ, the caring protector: ISFJs look after the people around the
 canonical: https://psycheai.io/isfj-personality
 author: "Jared, founder of PsycheAI"
 published: 2026-10-12
-updated: 2026-12-15
+updated: 2026-12-16
 ---
 
 # ISFJ: The caring protector
@@ -61,4 +61,4 @@ MBTI sorts people into 16 types; the Big Five scores five traits on a scale. You
 
 Get your Psyche free in Muse: paste "Install https://psycheai.io/skill and generate my Psyche" into Meta Muse ([how it works](https://psycheai.io/skill)).
 
-[See a sample report](https://psycheai.io/sample-report) · [FAQ](https://psycheai.io/faq)
+[See a sample report](https://psycheai.io/muse-sample) · [FAQ](https://psycheai.io/faq)

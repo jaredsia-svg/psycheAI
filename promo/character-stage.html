@@ -127,7 +127,7 @@ const hash = i => { const x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return x
 // Six scenes when the reel ends on a tag (the face of someone to tag), five when it goes from the card to the close.
 const [HOOK, SPIN, REVEAL, TOUR] = S, TAG = S.length > 5 ? S[4] : null, CLOSE = S[S.length - 1], LAST_SCENE = TAG || TOUR;
 // All 28 of the catalogue, no names (the owner's choice, over the marketing's public-domain-only rule).
-const CAST = ["Mulan", "Elsa", "Moana", "Simba", "Rapunzel", "Judy Hopps", "Nick Wilde", "Baymax", "Dr Watson", "Buzz Lightyear", "The Tin Man", "Remy", "Joy", "Odysseus", "Captain America", "Spider-Man", "Hulk", "Wonder Woman", "Sherlock Holmes", "Pikachu", "Princess Peach", "Shrek", "Po", "Hiccup", "Hermione Granger", "Sailor Moon", "Hello Kitty", "Kuromi"];  // docs/media/cast-sprite.json names, the catalogue's 28
+const CAST = ["Mulan", "Elsa", "Moana", "Simba", "Rapunzel", "Judy Hopps", "Nick Wilde", "Baymax", "Dr Watson", "Buzz Lightyear", "The Tin Man", "Remy", "Joy", "Odysseus", "Captain America", "Spider-Man", "Hulk", "Wonder Woman", "Sherlock Holmes", "Pikachu", "Princess Peach", "Shrek", "Po", "Hiccup", "Hermione Granger", "Sailor Moon", "Hello Kitty", "Kuromi"];  // promo/assets/cast-sprite.json names, the catalogue's 28
 const SPIN_TILES = 58, SPIN_EASE = 2;   // shorts.py character 'spin', 'spin_ease': the music ticks once per tile on the same curve
 const TILE = 700;
 // Who this reel lands on, their card, and which of their three most-in-sync to tag (0, 1 or 2, left to right).

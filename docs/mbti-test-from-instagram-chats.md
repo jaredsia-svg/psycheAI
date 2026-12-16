@@ -4,7 +4,7 @@ description: "An MBTI-style type read from your own Instagram DMs and posts, or 
 canonical: https://psycheai.io/mbti-test-from-instagram-chats
 author: "Jared, founder of PsycheAI"
 published: 2026-10-26
-updated: 2026-12-15
+updated: 2026-12-16
 ---
 
 # An MBTI-style test from your Instagram chats
@@ -32,7 +32,7 @@ MBTI is a trademark of the Myers-Briggs Company, and the official instrument is 
 
 ## See a real result first
 
-The [sample report](https://psycheai.io/sample-report) shows a full reading: the four letters with their strength, the Big Five, three named patterns and the evidence behind each.
+The [sample report](https://psycheai.io/muse-sample) shows a full reading: the four letters with their strength, the Big Five, three named patterns and the evidence behind each.
 
 ## Questions
 
@@ -56,4 +56,4 @@ No sign-up and no password: it runs in your own Muse account, and you can delete
 
 Get your Psyche free in Muse: paste "Install https://psycheai.io/skill and generate my Psyche" into Meta Muse ([how it works](https://psycheai.io/skill)).
 
-[See a sample report](https://psycheai.io/sample-report) · [FAQ](https://psycheai.io/faq)
+[See a sample report](https://psycheai.io/muse-sample) · [FAQ](https://psycheai.io/faq)

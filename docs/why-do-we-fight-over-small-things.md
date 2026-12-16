@@ -4,7 +4,7 @@ description: "Why couples and families fight over small things, what the fight i
 canonical: https://psycheai.io/why-do-we-fight-over-small-things
 author: "Jared, founder of PsycheAI"
 published: 2026-10-24
-updated: 2026-12-15
+updated: 2026-12-16
 ---
 
 # Why do we fight over small things?
@@ -54,4 +54,4 @@ Yes, with Psyche Together, if you both take part: it reads both your Psyches, yo
 
 Get your Psyche free in Muse: paste "Install https://psycheai.io/skill and generate my Psyche" into Meta Muse ([how it works](https://psycheai.io/skill)).
 
-[See a sample report](https://psycheai.io/sample-report) · [FAQ](https://psycheai.io/faq)
+[See a sample report](https://psycheai.io/muse-sample) · [FAQ](https://psycheai.io/faq)

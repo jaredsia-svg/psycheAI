@@ -3,7 +3,7 @@
 //   node promo/post.mjs
 //
 // The words are the privacy page's own (docs/privacy.html, "How your data flows"), shortened to fit;
-// change both together. The brand mark comes from docs/copy.js, as in the videos.
+// change both together. The brand mark comes from tools/seo/copy.js, as in the videos.
 import { chromium } from 'playwright';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
@@ -14,7 +14,7 @@ const sandbox = { window: {} };
 sandbox.self = sandbox.window;
 sandbox.globalThis = sandbox;
 vm.createContext(sandbox);
-vm.runInContext(readFileSync(dir + '/../docs/copy.js', 'utf8'), sandbox);
+vm.runInContext(readFileSync(dir + '/../tools/seo/copy.js', 'utf8'), sandbox);
 const mark = JSON.stringify((sandbox.PsycheCopy || sandbox.window.PsycheCopy).BRAND_MARK);
 mkdirSync(dir + '/build', { recursive: true });
 mkdirSync(dir + '/out', { recursive: true });

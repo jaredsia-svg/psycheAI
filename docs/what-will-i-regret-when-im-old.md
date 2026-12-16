@@ -4,7 +4,7 @@ description: "The most common regrets at the end of life, from a palliative care
 canonical: https://psycheai.io/what-will-i-regret-when-im-old
 author: "Jared, founder of PsycheAI"
 published: 2026-10-24
-updated: 2026-12-15
+updated: 2026-12-16
 ---
 
 # What will I regret most when I’m old?
@@ -64,4 +64,4 @@ No. It is about how you spend your time. If you are struggling, talk to someone 
 
 Get your Psyche free in Muse: paste "Install https://psycheai.io/skill and generate my Psyche" into Meta Muse ([how it works](https://psycheai.io/skill)).
 
-[See a sample report](https://psycheai.io/sample-report) · [FAQ](https://psycheai.io/faq)
+[See a sample report](https://psycheai.io/muse-sample) · [FAQ](https://psycheai.io/faq)

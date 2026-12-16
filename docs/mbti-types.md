@@ -4,7 +4,7 @@ description: "All 16 MBTI types in plain words, how each shows up in your own da
 canonical: https://psycheai.io/mbti-types
 author: "Jared, founder of PsycheAI"
 published: 2026-10-12
-updated: 2026-10-21
+updated: 2026-12-16
 ---
 
 # The 16 MBTI types
@@ -45,4 +45,4 @@ What each type means, how it shows up in the way people post and message, and ho
 
 Get your Psyche free in Muse: paste "Install https://psycheai.io/skill and generate my Psyche" into Meta Muse ([how it works](https://psycheai.io/skill)).
 
-[See a sample report](https://psycheai.io/sample-report) · [FAQ](https://psycheai.io/faq)
+[See a sample report](https://psycheai.io/muse-sample) · [FAQ](https://psycheai.io/faq)

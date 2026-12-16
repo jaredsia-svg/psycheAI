@@ -4,7 +4,7 @@ description: "ISTP, the hands-on problem solver: ISTPs are practical, calm and g
 canonical: https://psycheai.io/istp-personality
 author: "Jared, founder of PsycheAI"
 published: 2026-10-12
-updated: 2026-10-21
+updated: 2026-12-16
 ---
 
 # ISTP: The hands-on problem solver
@@ -57,4 +57,4 @@ MBTI sorts people into 16 types; the Big Five scores five traits on a scale. You
 
 Get your Psyche free in Muse: paste "Install https://psycheai.io/skill and generate my Psyche" into Meta Muse ([how it works](https://psycheai.io/skill)).
 
-[See a sample report](https://psycheai.io/sample-report) · [FAQ](https://psycheai.io/faq)
+[See a sample report](https://psycheai.io/muse-sample) · [FAQ](https://psycheai.io/faq)

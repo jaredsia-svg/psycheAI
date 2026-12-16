@@ -4,7 +4,7 @@ description: "Psyche Coach is an AI coach in Meta Muse that has read your person
 canonical: https://psycheai.io/ai-personality-coach
 author: "Jared, founder of PsycheAI"
 published: 2026-10-20
-updated: 2026-12-15
+updated: 2026-12-16
 ---
 
 # An AI coach that already knows you
@@ -25,7 +25,7 @@ Your coach answers from your Psyche Card and Psyche Report and the de-identified
 
 ## An example
 
-One of the sample report’s three patterns is *Bursts, then recovery*: posts in clusters around events the reader arranged, then a quiet fortnight. Asked “Why do I go quiet after a busy week?”, the coach would start there: the quiet is recovery, not withdrawal, and the useful move is to plan for it, for example by telling the people who rely on you when a quiet stretch is coming, rather than to fight it. [See the sample report](https://psycheai.io/sample-report).
+One of the sample report’s three patterns is *Bursts, then recovery*: posts in clusters around events the reader arranged, then a quiet fortnight. Asked “Why do I go quiet after a busy week?”, the coach would start there: the quiet is recovery, not withdrawal, and the useful move is to plan for it, for example by telling the people who rely on you when a quiet stretch is coming, rather than to fight it. [See the sample report](https://psycheai.io/muse-sample).
 
 ## How it is different
 
@@ -49,4 +49,4 @@ You ask in your own Muse chat, under Meta’s own terms, and your report stays i
 
 Get your Psyche free in Muse: paste "Install https://psycheai.io/skill and generate my Psyche" into Meta Muse ([how it works](https://psycheai.io/skill)).
 
-[See a sample report](https://psycheai.io/sample-report) · [FAQ](https://psycheai.io/faq)
+[See a sample report](https://psycheai.io/muse-sample) · [FAQ](https://psycheai.io/faq)

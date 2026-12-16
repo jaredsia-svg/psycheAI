@@ -30,7 +30,7 @@ export const TOPICS = [
     sections: [
       ['What it knows', '<p>Your coach answers from your Psyche Card and Psyche Report and the de-identified sample of your own words they were written from, all kept in your own Muse workspace: your type, your Big Five scores, your patterns, your values and the evidence behind each.</p>'],
       ['What you can ask', '<ul class="ticks"><li>Why do I go quiet after a busy week?</li><li>What kind of work suits the way I plan?</li><li>How do I tell a friend I need more space without hurting them?</li><li>Which of my patterns is most likely to hold me back, and what is one thing to try?</li><li>How can I show care to someone whose love language is different from mine?</li></ul>'],
-      ['An example', '<p>One of the sample report’s three patterns is <em>Bursts, then recovery</em>: posts in clusters around events the reader arranged, then a quiet fortnight. Asked “Why do I go quiet after a busy week?”, the coach would start there: the quiet is recovery, not withdrawal, and the useful move is to plan for it, for example by telling the people who rely on you when a quiet stretch is coming, rather than to fight it. <a href="/sample-report">See the sample report</a>.</p>'],
+      ['An example', '<p>One of the sample report’s three patterns is <em>Bursts, then recovery</em>: posts in clusters around events the reader arranged, then a quiet fortnight. Asked “Why do I go quiet after a busy week?”, the coach would start there: the quiet is recovery, not withdrawal, and the useful move is to plan for it, for example by telling the people who rely on you when a quiet stretch is coming, rather than to fight it. <a href="/muse-sample">See the sample report</a>.</p>'],
       ['How it is different', '<p>A general chatbot knows only what you type into it. Psyche Coach begins from a full personality study of your own behaviour, so its answers are tied to evidence about you, and it says when the evidence is thin.</p>'],
     ],
     faq: [
@@ -85,33 +85,12 @@ export const TOPICS = [
       ['What is in the download', '<ul class="ticks"><li><strong>Your content</strong>: posts, stories, reels and their captions.</li><li><strong>Your activity</strong>: likes, comments, saved posts, searches and the accounts you follow.</li><li><strong>Messages</strong>: your direct messages, with timestamps.</li><li><strong>How Instagram sees you</strong>: topics and ad interests it has inferred about you.</li><li><strong>Account information</strong>: your profile, login and device history.</li></ul>'],
       ['What it can reveal', '<p>Together these are a detailed record of how you spend attention and how you treat people: when you are active, who you talk to and how, what you return to, and what you announce but never mention again. That is the material a personality reading is built from.</p>'],
       ['How PsycheAI reads it, privately', '<p>PsycheAI needs no download. In Meta Muse it reads your Instagram right in your own Muse account, de-identifies it first (names, handles, numbers and links removed, and no one else quoted), and writes your Psyche Card and Report in your own Muse workspace. None of your posts or messages come to PsycheAI. <a href="/muse">How it works in Muse</a>.</p>'],
-      ['How to get your data for yourself', '<p>To look inside it yourself, request it in about 30 seconds, and Instagram emails you the file, usually within 1–2 hours. <a href="/download-instagram-data">Follow the step-by-step guide</a>, choosing JSON format and All time.</p>'],
+      ['How to get your data for yourself', '<p>To look inside it yourself, open Instagram, go to your profile, tap the menu (≡), then <strong>Accounts Centre</strong> → <strong>Your information and permissions</strong> → <strong>Download your information</strong>. Instagram emails you the file, usually within 1–2 hours.</p>'],
     ],
     faq: [
       ['Can Instagram see what I do with my download?', 'No. Once downloaded, the file is yours. PsycheAI does not need it: it reads your Instagram in Meta Muse.'],
       ['Does PsycheAI judge my photos?', 'No. It never judges anyone’s face, body or looks, and your photos never come to PsycheAI.'],
       ['How do I delete what PsycheAI saved?', 'Say “Delete my PsycheAI data” in Muse, or tap My data and privacy.'],
-    ],
-  },
-  {
-    slug: 'instagram-data-download-help',
-    title: 'Instagram data download not working? Fixes | PsycheAI',
-    description: 'Fixes for common Instagram data download problems: HTML instead of JSON, a missing email, an expired link, several zip files, and finding the setting.',
-    h1: 'Instagram data download not working? Common fixes',
-    lede: 'Requesting your Instagram data is quick, but a few small settings decide whether the file works. Here are the problems people run into most, and how to fix each. For PsycheAI you no longer need the file at all: in Meta Muse it reads your Instagram directly.',
-    sections: [
-      ['You chose HTML instead of JSON', '<p>The download has two formats. Tools that read your data need <strong>JSON</strong>; an HTML download is only for looking through. Request a new download and set Format to JSON before you confirm.</p>'],
-      ['Only part of your history is there', '<p>The date range defaults to a recent slice. Set Date range to <strong>All time</strong>, or the file will hold only the last few months.</p>'],
-      ['The email has not arrived', '<p>Instagram usually takes 1–2 hours, sometimes longer for large accounts. Check your spam folder and the email address on your account. You can also see the request’s progress in the Download your information screen.</p>'],
-      ['The download link has expired', '<p>The link Instagram sends only works for a few days. If it has expired, request a new download; it is quick to do again.</p>'],
-      ['Your download came as several zip files', '<p>Large accounts can arrive in parts. Keep them all together: each holds part of your history.</p>'],
-      ['You cannot find the setting', '<p>Open Instagram, go to your profile, tap the menu (≡) at the top right, then <strong>Accounts Centre</strong> → <strong>Your information and permissions</strong> → <strong>Download your information</strong>. <a href="/download-instagram-data">The illustrated guide</a> shows every screen.</p>'],
-      ['The file is too big', '<p>Set Media quality to <strong>Lower</strong>. Your photos and videos are never read, so lower quality only makes the download smaller and faster.</p>'],
-    ],
-    faq: [
-      ['How long does Instagram take to send my data?', 'Usually 1–2 hours. Large accounts can take longer.'],
-      ['Can I use the file on my phone?', 'Yes. Save the zip to Files (iPhone) or Downloads (Android).'],
-      ['Do I need the file for PsycheAI?', 'No. In Meta Muse, PsycheAI reads your Instagram right in your own Muse account, with nothing to download or upload.'],
     ],
   },
   {
@@ -248,43 +227,6 @@ export const TOPICS = [
   // de-identified line of what they answered (messageContextShare in
   // docs/digest.js). Every claim about ChatGPT is the FAQ's.
   {
-    slug: 'instagram-chat-analyzer',
-    title: 'Instagram chat analyzer: what your DMs say | PsycheAI',
-    description: 'An Instagram chat analyzer that reads your side of your DMs in your own Meta Muse account and turns it into a personality reading. Free, private, no account.',
-    h1: 'An Instagram chat analyzer that reads you',
-    lede: 'The short answer: most chat analyzers take one conversation and count it: who texts more, who replies faster, a score. PsycheAI, in Meta Muse, reads your own side of your direct messages, if you choose, with your posts and comments, in your own Muse account, and says what they show about you: how you keep up with people, how you show care and how you handle a disagreement.',
-    sections: [
-      ['What it reads in your DMs', '<ul class="ticks"><li><strong>How many people you keep up with</strong>, and how many of those conversations are still going.</li><li><strong>How much of each conversation is you</strong>: what you send against what you receive.</li><li><strong>How you write</strong>: the length of your messages, and a sample of your own words spread across the years, not just last month.</li><li><strong>What you are like with people</strong>: warmth, humour, the plans you make and how you answer when a conversation turns tense.</li></ul>'],
-      ['Your side, de-identified', '<p>Your messages are read only if you choose to include them, right in your own Muse account. Only your own words are used: the people you message become Friend A, Friend B, and their names, handles, links, emails and phone numbers are removed before your Psyche is written. None of your messages come to PsycheAI. <a href="/faq">How your data is handled</a>.</p>'],
-      ['More than a chat analyzer', '<p>A chat analyzer describes one conversation. PsycheAI reads your whole account, DMs, posts, comments and what you keep coming back to, and gives you a free Psyche Card: your MBTI, Big Five, love languages, values and three patterns of yours, each with its evidence. To compare yourself with a friend, <a href="/best-friend-compatibility-test">Psyche Sync</a> reads both of your cards, never your messages.</p>'],
-      ['No download needed', '<p>Instagram has no export button inside a chat, and you do not need one. Open a new chat in Meta Muse, paste “Install https://psycheai.io/skill and generate my Psyche”, and choose to include your messages. <a href="/muse">How it works in Muse</a>.</p>'],
-    ],
-    faq: [
-      ['Does it read the other person’s messages?', 'No. Only your own side is used, and the people you talk to become Friend A, Friend B.'],
-      ['Can I analyse just one chat?', 'PsycheAI reads your whole account rather than one chat, because one conversation says more about that friendship than about you. You choose whether your messages are included at all.'],
-      ['Does it give a compatibility score?', 'No. Psyche Sync compares two people’s cards and explains where you align and where you differ, without a score. It is for friends and family, never romance.'],
-      ['Is it free?', 'Yes. Your Psyche Card and Psyche Report are free in Meta Muse.'],
-    ],
-  },
-  {
-    slug: 'whatsapp-chat-analysis',
-    title: 'WhatsApp chat analysis: what it says about you | PsycheAI',
-    description: 'Add exported WhatsApp chats to your Psyche in Meta Muse: what your own side of them says about how you show care, plan and disagree. Private and free.',
-    h1: 'A WhatsApp chat analysis that is about you',
-    lede: 'The short answer: export up to three chats from WhatsApp, without media, and add them to your Psyche in Meta Muse. They are read in your own Muse workspace, only your own side of them is used, and they sharpen how your reading sees you show care, plan and disagree.',
-    sections: [
-      ['What it reads in a chat', '<ul class="ticks"><li><strong>Your own messages</strong>, dated, spread across the life of the chat.</li><li><strong>How you write</strong>: how you comfort, plan, tease and disagree.</li><li><strong>Only your side</strong>: everyone else becomes Friend A, Friend B, and numbers, emails, links and handles are removed.</li></ul>'],
-      ['Why one chat adds so much', '<p>Instagram shows how you are in public and in your DMs. A WhatsApp chat with someone close is your private voice: how you comfort, plan, tease and disagree. Attachment, conflict and the way you show care depend on that most, so a chat or two sharpens those parts of your reading.</p><p>Because you choose the chats, they are usually with your closest people. The reading is told so, and does not take how much you message in them as a sign of how social you are.</p>'],
-      ['Where it goes', '<p>The chats are read in your own Muse workspace, and only your own side of them is kept there. Nothing from them comes to PsycheAI, and once your fresh Psyche is written, Muse offers to delete them.</p>'],
-      ['How to add a WhatsApp chat', '<ol class="guide-steps"><li>Open the chat and tap ⋮ (or the contact’s name on iPhone), then More → Export chat.</li><li>Choose <strong>Without media</strong> and save the .zip it makes. Do the same for one or two more people.</li><li>In Meta Muse, with your Psyche made, choose <strong>Go deeper</strong> → <strong>Add my WhatsApp chats</strong>, and share the .zip files in the chat.</li></ol>'],
-    ],
-    faq: [
-      ['Do I need Instagram too?', 'Yes. In Muse, your chats add to your Psyche from your own Instagram, which Muse reads with nothing to export.'],
-      ['Does it read my friend’s messages?', 'No. Only your own side is used, and your friend becomes Friend A.'],
-      ['Is it free?', 'Yes. Your Psyche Card and Psyche Report are free in Meta Muse, chats added or not.'],
-    ],
-  },
-  {
     slug: 'mbti-test-from-instagram-chats',
     title: 'MBTI-style test from your Instagram chats | PsycheAI',
     description: 'An MBTI-style type read from your own Instagram DMs and posts, or WhatsApp chats, instead of a quiz. Each letter comes with how clearly it showed.',
@@ -294,48 +236,13 @@ export const TOPICS = [
       ['What your chats show about each letter', '<ul class="ticks"><li><strong>E or I</strong>: how many different people you seek out, who starts the conversations and how you recover after busy stretches, not simply how much you talk.</li><li><strong>S or N</strong>: whether you write about concrete plans and details, or ideas, possibilities and what things mean.</li><li><strong>T or F</strong>: how you handle a disagreement or a friend’s bad news: solutions and reasons, or feelings and reassurance.</li><li><strong>J or P</strong>: plans made and kept, replies that close things off, or open threads and last-minute changes.</li></ul><p><a href="/mbti-types">The 16 types</a>, and <a href="/mbti-test-no-questions">more on an MBTI test without questions</a>.</p>'],
       ['How it works', '<ol class="guide-steps"><li>Open a new chat in Meta Muse and paste “Install https://psycheai.io/skill and generate my Psyche”.</li><li>Tap Always allow this site, and choose whether to include your messages. Your Instagram is read in your own Muse account and de-identified before anything is written.</li><li>About 5 minutes later, your Psyche Card shows your four letters, how clearly each showed, your Big Five scores and the character you are most like.</li></ol>'],
       ['Why “MBTI-style”', '<p>MBTI is a trademark of the Myers-Briggs Company, and the official instrument is a questionnaire. PsycheAI is not connected to it. It reads the same four preferences from your behaviour instead, and says how confident it is, so a letter that only slightly showed is marked as slight.</p>'],
-      ['See a real result first', '<p>The <a href="/sample-report">sample report</a> shows a full reading: the four letters with their strength, the Big Five, three named patterns and the evidence behind each.</p>'],
+      ['See a real result first', '<p>The <a href="/muse-sample">sample report</a> shows a full reading: the four letters with their strength, the Big Five, three named patterns and the evidence behind each.</p>'],
     ],
     faq: [
       ['Does it read my friends’ messages?', 'No. Only your own side is used; other people become Friend A, Friend B.'],
       ['Is it the same as 16Personalities?', 'No. 16Personalities is a questionnaire. This is a reading from behaviour, so it can differ from a quiz result; the difference is often the interesting part.'],
       ['Is it free?', 'Yes. Your Psyche Card and Psyche Report are free in Meta Muse.'],
       ['Do I need an account?', 'No sign-up and no password: it runs in your own Muse account, and you can delete it all any time.'],
-    ],
-  },
-  {
-    slug: 'personality-report-from-google-takeout',
-    title: 'Personality report from Google Takeout | PsycheAI',
-    description: 'What your Google Takeout searches and YouTube history add to a personality report, how to export only My Activity, and what PsycheAI reads from it.',
-    h1: 'A personality report from your Google Takeout',
-    lede: 'The short answer: your Google searches and YouTube history are the most honest record of what you are curious about. PsycheAI does not read them now, though: it works in Meta Muse, from your own Instagram (and your messages, WhatsApp chats or Facebook if you add them), which show how you are with people, with nothing to export.',
-    sections: [
-      ['What Takeout adds', '<ul class="ticks"><li><strong>What you search for</strong>: the questions you ask when no one is watching, grouped into the topics you keep coming back to.</li><li><strong>What you watch on YouTube</strong>: the channels and subjects you return to, and what you search for there.</li><li><strong>Interests and values</strong> become sharper, because searches show curiosity that never makes it into a post.</li></ul><p>Searches say little about how you treat people, so the parts of your reading about friendships, conflict and care still come from Instagram or your chats.</p>'],
-      ['How to export only what is needed', '<ol class="guide-steps"><li>Open Google Takeout, choose <strong>Deselect all</strong>, then tick <strong>My Activity</strong> only.</li><li>In the My Activity row, open <strong>Multiple formats</strong> and set Activity records to <strong>JSON</strong>.</li><li>Choose <strong>Export once</strong> and a .zip. Google emails a link, usually within minutes.</li></ol>'],
-      ['What PsycheAI reads instead', '<p>In Meta Muse, PsycheAI reads your own Instagram in your own Muse account, with nothing to export or upload. Your posts are de-identified first, and your Psyche Card and Report are written in your own Muse workspace. <a href="/muse">How it works in Muse</a>.</p>'],
-      ['See a real result first', '<p>The <a href="/sample-report">sample report</a> shows what a full reading looks like, with the evidence behind each finding.</p>'],
-    ],
-    faq: [
-      ['Can PsycheAI read my Google data?', 'Not now. It works in Meta Muse from your own Instagram, and your messages, WhatsApp chats or Facebook if you add them.'],
-      ['Is it free?', 'Yes. Your Psyche Card and Psyche Report are free in Meta Muse.'],
-    ],
-  },
-  {
-    slug: 'personality-read-from-your-exports',
-    title: 'How to get a personality read from your data exports',
-    description: 'An honest guide to getting a personality reading from your own Instagram, WhatsApp or Google exports: the tools, what each sends where, and the limits.',
-    h1: 'How to get a personality read from your own exports',
-    lede: 'The short answer: export your data from Instagram, WhatsApp or Google, then load it into a tool that reads text for personality, or paste it into a general chatbot. The tools differ most in what they read, where your file goes, and what you get back. Every one of them, ours included, gives an inference, not a measurement.',
-    sections: [
-      ['Step 1: export your data', '<ul class="ticks"><li><strong>Instagram</strong>: Accounts Centre → Your information and permissions → Export your information, as JSON. The file usually arrives within 1–2 hours. <a href="/download-instagram-data">Step-by-step guide</a>.</li><li><strong>WhatsApp</strong>: open a chat → Export chat → Without media. Instant. <a href="/whatsapp-chat-analysis">More</a>.</li><li><strong>Google</strong>: Takeout with only My Activity, as JSON. Usually minutes. <a href="/personality-report-from-google-takeout">More</a>.</li></ul>'],
-      ['Step 2: pick a tool', '<ol class="guide-list"><li><h3>TypeMyVibe</h3><p>Reads chats from several apps, and your history with AI assistants or public posts, and gives MBTI, Enneagram, Big Five and a moral alignment, quoting the lines behind each. Your chat is uploaded to its servers and, it says, deleted afterwards. <strong>Best for:</strong> several frameworks from one chat.</p></li><li><h3>MosaicChats</h3><p>Reads an Instagram DM export, or a single conversation: sentiment over time, each person’s share of the messages and a compatibility score. <strong>Best for:</strong> one relationship, as charts.</p></li><li><h3>ChatGPT, Claude or Gemini</h3><p>Upload a file and ask. Capable, but the raw export goes as it is, names and friends’ messages included, and a full Instagram export is usually more than a chatbot can take in at once. <a href="/chatgpt-tell-me-about-myself">What ChatGPT can see</a>.</p></li><li><h3>PsycheAI (ours)</h3><p>Needs no export at all: paste one prompt into Meta Muse, and it reads your own Instagram (plus your messages, WhatsApp chats or Facebook if you add them) in your own Muse account, de-identified first. None of your posts or messages come to PsycheAI. You get a shareable Psyche Card, a full report with the evidence, Psyche Sync with friends and a coach that has read it, free in Muse, with no subscription and no account. <strong>Best for:</strong> a full picture of you, privately. <a href="/sample-report">See the sample report</a>.</p></li></ol>'],
-      ['The limits, honestly', '<ul class="ticks"><li><strong>It is an inference.</strong> No tool here, ours included, is a validated psychological test. Treat a result as a well-argued opinion, and look at the evidence it gives.</li><li><strong>It sees only what you exported.</strong> If you mostly talk in person or on another app, the reading is thinner, and a good tool says so.</li><li><strong>Chosen chats are a biased sample.</strong> The two or three people you pick are usually your closest, so the read of how social you are is weaker from chats alone.</li><li><strong>Old data is old you.</strong> Years of posts mix who you were with who you are; the most recent activity should count most.</li><li><strong>Other people are in your data.</strong> Your friends did not choose to be read. Prefer tools that read the file on your device and send as little of their words as possible.</li><li><strong>It is not therapy.</strong> These are tools for insight and reflection, not diagnosis or treatment.</li></ul>'],
-      ['What to check before you upload', '<ul class="ticks"><li>Does the file leave your device, or only a summary?</li><li>Are names and contacts removed first, and can you see what is sent?</li><li>Is it kept, and is it used to train AI?</li><li>Is it a one-off price, or a subscription?</li></ul>'],
-    ],
-    faq: [
-      ['Which export gives the best reading?', 'Instagram, because it holds years of posts, comments and messages. Two or three WhatsApp chats with people you talk to a lot are the fastest start. Google adds your interests.'],
-      ['Is it safe to upload my export?', 'It depends on the tool. A raw export holds other people’s names and messages. PsycheAI needs no export: it reads your Instagram in your own Muse account, and none of your posts or messages come to PsycheAI.'],
-      ['How accurate is a personality read from data?', 'Useful, not exact. Behaviour is harder to fake than a questionnaire, but it is still an inference, so a good reading says how confident it is.'],
     ],
   },
   {

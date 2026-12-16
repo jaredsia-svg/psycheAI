@@ -4,7 +4,7 @@ description: "Resourceful, quick-thinking and always finding a way through. What
 canonical: https://psycheai.io/odysseus-personality
 author: "Jared, founder of PsycheAI"
 published: 2026-10-21
-updated: 2026-12-15
+updated: 2026-12-16
 ---
 
 # Most like Odysseus
@@ -65,4 +65,4 @@ People whose card matches Odysseus most often read as ENTP or ENTJ, though your 
 
 Get your Psyche free in Muse: paste "Install https://psycheai.io/skill and generate my Psyche" into Meta Muse ([how it works](https://psycheai.io/skill)).
 
-[See a sample report](https://psycheai.io/sample-report) · [FAQ](https://psycheai.io/faq)
+[See a sample report](https://psycheai.io/muse-sample) · [FAQ](https://psycheai.io/faq)

@@ -4,7 +4,7 @@ description: "Am I in the wrong job, or am I the problem? Signs it is the job, s
 canonical: https://psycheai.io/am-i-in-the-wrong-job
 author: "Jared, founder of PsycheAI"
 published: 2026-10-24
-updated: 2026-12-15
+updated: 2026-12-16
 ---
 
 # Am I in the wrong job?
@@ -53,4 +53,4 @@ It can point to patterns. PsycheAI reads the careers that suit you, and the ones
 
 Get your Psyche free in Muse: paste "Install https://psycheai.io/skill and generate my Psyche" into Meta Muse ([how it works](https://psycheai.io/skill)).
 
-[See a sample report](https://psycheai.io/sample-report) · [FAQ](https://psycheai.io/faq)
+[See a sample report](https://psycheai.io/muse-sample) · [FAQ](https://psycheai.io/faq)

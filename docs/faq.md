@@ -65,25 +65,15 @@ A relationship coach for the two of you. It reads both your Psyches, your chat w
 
 A personal matchmaker that understands you, coming soon. No swiping: a few matches a week, each an 80%+ fit, read from your own Instagram in Muse, with why you two fit.
 
-## Made your Psyche on this website?
+## About PsycheAI
 
-### How do I keep my report?
+### Can I still make a Psyche on this website?
 
-A Psyche made on this website is saved only in this browser. Press Save a backup on My Psyche to keep a copy as a file, and bring it back with Restore it from a backup on the front page.
-
-⚠️ Clearing website data or removing the app deletes your Psyche. Save a backup first.
-
-### What does PsycheAI keep?
-
-Only a few small things that do not name you, such as daily totals of cards made and how many came from a creator’s link. The [privacy policy](https://psycheai.io/privacy) lists every one. Your shared card is locked with a key that lives only in your link. A Sync sent back to you is locked so PsycheAI cannot read it, and deleted once your device has it, or after 30 days.
-
-### What does it cost?
-
-Everything in Muse is free, Psyche Together included. For a Psyche made on this website, Ask PsycheAI answers one question free, then five for US$5.
+No. Every Psyche is made in Meta Muse now, from your own Instagram, with nothing to download or upload.
 
 ### How does PsycheAI make money?
 
-From one-time payments on this website, never from your data. No ads, and nothing about you is sold or shared.
+Never from your data. No ads, and nothing about you is sold or shared.
 
 ### How do I contact PsycheAI?
 
@@ -101,4 +91,4 @@ Founder with a private equity and venture capital background, building AI tools 
 
 Get your Psyche free in Muse: paste "Install https://psycheai.io/skill and generate my Psyche" into Meta Muse ([how it works](https://psycheai.io/skill)).
 
-[See a sample report](https://psycheai.io/sample-report) · [FAQ](https://psycheai.io/faq)
+[See a sample report](https://psycheai.io/muse-sample) · [FAQ](https://psycheai.io/faq)

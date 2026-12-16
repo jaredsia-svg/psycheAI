@@ -1,218 +1,193 @@
 {
   "mulan-personality": {
     "published": "2026-10-12",
-    "modified": "2026-12-15",
-    "hash": "fe597049e3e3d0fc"
+    "modified": "2026-12-16",
+    "hash": "28358e386d7fdd1a"
   },
   "rapunzel-personality": {
     "published": "2026-10-12",
-    "modified": "2026-12-15",
-    "hash": "839c6489597d57dd"
+    "modified": "2026-12-16",
+    "hash": "d21f94e7c010c8ed"
   },
   "dr-watson-personality": {
     "published": "2026-10-21",
-    "modified": "2026-10-21",
-    "hash": "2d57cf4dd5ca215d"
+    "modified": "2026-12-16",
+    "hash": "6a5146b8ff6c39c0"
   },
   "the-tin-man-personality": {
     "published": "2026-10-21",
-    "modified": "2026-12-15",
-    "hash": "311c8e11c148b5c0"
+    "modified": "2026-12-16",
+    "hash": "24ae650bfed4cd9e"
   },
   "odysseus-personality": {
     "published": "2026-10-21",
-    "modified": "2026-12-15",
-    "hash": "1181cff710dbe001"
+    "modified": "2026-12-16",
+    "hash": "07b7757bec2da700"
   },
   "sherlock-holmes-personality": {
     "published": "2026-10-21",
-    "modified": "2026-12-15",
-    "hash": "2c09835b6f3ff622"
+    "modified": "2026-12-16",
+    "hash": "8f8507f3160c308a"
   },
   "characters": {
     "published": "2026-10-12",
-    "modified": "2026-12-15",
-    "hash": "c8847535bde92f39"
+    "modified": "2026-12-16",
+    "hash": "7b12599fcd45f409"
   },
   "intj-personality": {
     "published": "2026-10-12",
-    "modified": "2026-10-21",
-    "hash": "fec014b42909d4f4"
+    "modified": "2026-12-16",
+    "hash": "517a3c2524942d90"
   },
   "intp-personality": {
     "published": "2026-10-12",
-    "modified": "2026-10-21",
-    "hash": "4696bec2b79b75fd"
+    "modified": "2026-12-16",
+    "hash": "fe79c26ecf36bbc9"
   },
   "entj-personality": {
     "published": "2026-10-12",
-    "modified": "2026-10-21",
-    "hash": "269a8091aa7afd3f"
+    "modified": "2026-12-16",
+    "hash": "21e1ea160e9f81d4"
   },
   "entp-personality": {
     "published": "2026-10-12",
-    "modified": "2026-10-21",
-    "hash": "6f92f15777bfef4c"
+    "modified": "2026-12-16",
+    "hash": "f08e16dc5a254a93"
   },
   "infj-personality": {
     "published": "2026-10-12",
-    "modified": "2026-10-21",
-    "hash": "b6e7d593d46a431a"
+    "modified": "2026-12-16",
+    "hash": "435be6b0d3ff1792"
   },
   "infp-personality": {
     "published": "2026-10-12",
-    "modified": "2026-10-21",
-    "hash": "51bc5cc2639faead"
+    "modified": "2026-12-16",
+    "hash": "73c2321900fa398d"
   },
   "enfj-personality": {
     "published": "2026-10-12",
-    "modified": "2026-10-21",
-    "hash": "e887ad42b8d6eea5"
+    "modified": "2026-12-16",
+    "hash": "fe0d3283a0549383"
   },
   "enfp-personality": {
     "published": "2026-10-12",
-    "modified": "2026-10-21",
-    "hash": "825b34732c3f4552"
+    "modified": "2026-12-16",
+    "hash": "dd5ef53c17c3c6d0"
   },
   "istj-personality": {
     "published": "2026-10-12",
-    "modified": "2026-10-21",
-    "hash": "84ef77f2363c9bed"
+    "modified": "2026-12-16",
+    "hash": "8b9ee003502eeb6d"
   },
   "isfj-personality": {
     "published": "2026-10-12",
-    "modified": "2026-12-15",
-    "hash": "57a558d1bc6b0f45"
+    "modified": "2026-12-16",
+    "hash": "fe29fe34ba61c03c"
   },
   "estj-personality": {
     "published": "2026-10-12",
-    "modified": "2026-10-21",
-    "hash": "ce3b8303a8bfc48c"
+    "modified": "2026-12-16",
+    "hash": "b515cdb6effa5bf6"
   },
   "esfj-personality": {
     "published": "2026-10-12",
-    "modified": "2026-12-15",
-    "hash": "194e505bfcc4c33b"
+    "modified": "2026-12-16",
+    "hash": "1ec43109f52647cb"
   },
   "istp-personality": {
     "published": "2026-10-12",
-    "modified": "2026-10-21",
-    "hash": "54b0c52d653fe7a6"
+    "modified": "2026-12-16",
+    "hash": "b349c36344b475b7"
   },
   "isfp-personality": {
     "published": "2026-10-12",
-    "modified": "2026-10-21",
-    "hash": "cf49ea28e9848c12"
+    "modified": "2026-12-16",
+    "hash": "a312fa9650c00d13"
   },
   "estp-personality": {
     "published": "2026-10-12",
-    "modified": "2026-10-21",
-    "hash": "51e571e0fbe639a9"
+    "modified": "2026-12-16",
+    "hash": "3a64c3ee17a3527e"
   },
   "esfp-personality": {
     "published": "2026-10-12",
-    "modified": "2026-10-21",
-    "hash": "0ed751fce6608fda"
+    "modified": "2026-12-16",
+    "hash": "fa18116c0f9b991e"
   },
   "mbti-types": {
     "published": "2026-10-12",
-    "modified": "2026-10-21",
-    "hash": "4cc5c384cff00ea0"
+    "modified": "2026-12-16",
+    "hash": "0dce97260ef3179f"
   },
   "psyche-personality-test": {
     "published": "2026-10-20",
-    "modified": "2026-12-15",
-    "hash": "97a89ceb30f2551d"
+    "modified": "2026-12-16",
+    "hash": "4844e352971edb7d"
   },
   "ai-personality-coach": {
     "published": "2026-10-20",
-    "modified": "2026-12-15",
-    "hash": "dec2bb5701a411ad"
+    "modified": "2026-12-16",
+    "hash": "d6768c8266cac033"
   },
   "love-language-test": {
     "published": "2026-10-12",
-    "modified": "2026-12-15",
-    "hash": "a097e2d9dd7950e6"
+    "modified": "2026-12-16",
+    "hash": "37c220bdad3a57e5"
   },
   "big-five-personality-test": {
     "published": "2026-10-12",
-    "modified": "2026-12-15",
-    "hash": "ad0b239d812371bc"
+    "modified": "2026-12-16",
+    "hash": "10e43ab878f1b719"
   },
   "what-instagram-knows-about-you": {
     "published": "2026-10-12",
-    "modified": "2026-12-15",
-    "hash": "9297d91f292c62ad"
-  },
-  "instagram-data-download-help": {
-    "published": "2026-10-12",
-    "modified": "2026-12-15",
-    "hash": "4177ec81bc085fbd"
+    "modified": "2026-12-16",
+    "hash": "7f765e55d6984a1b"
   },
   "best-friend-compatibility-test": {
     "published": "2026-10-12",
-    "modified": "2026-12-15",
-    "hash": "38ec7893dc0953f4"
+    "modified": "2026-12-16",
+    "hash": "18a5aed48b091f68"
   },
   "best-free-personality-tests": {
     "published": "2026-10-24",
-    "modified": "2026-12-15",
-    "hash": "4b032641ab4f8982"
+    "modified": "2026-12-16",
+    "hash": "cf542706d635b224"
   },
   "best-ai-life-coach-apps": {
     "published": "2026-10-24",
-    "modified": "2026-12-15",
-    "hash": "9be8195ac7ba7a66"
+    "modified": "2026-12-16",
+    "hash": "cac7599d088dc047"
   },
   "best-friendship-compatibility-tests": {
     "published": "2026-10-24",
-    "modified": "2026-12-15",
-    "hash": "446d40a07a7b3143"
+    "modified": "2026-12-16",
+    "hash": "c32afae08ef1c392"
   },
   "am-i-in-the-wrong-job": {
     "published": "2026-10-24",
-    "modified": "2026-12-15",
-    "hash": "09fc0d41545688ec"
+    "modified": "2026-12-16",
+    "hash": "1430979bea95e928"
   },
   "what-will-i-regret-when-im-old": {
     "published": "2026-10-24",
-    "modified": "2026-12-15",
-    "hash": "51571b06c72e64cf"
+    "modified": "2026-12-16",
+    "hash": "bcc27609d71ce124"
   },
   "why-do-we-fight-over-small-things": {
     "published": "2026-10-24",
-    "modified": "2026-12-15",
-    "hash": "656867ae1df2ecf7"
-  },
-  "instagram-chat-analyzer": {
-    "published": "2026-10-25",
-    "modified": "2026-12-15",
-    "hash": "077dfd4751e9f7de"
-  },
-  "whatsapp-chat-analysis": {
-    "published": "2026-10-25",
-    "modified": "2026-12-15",
-    "hash": "ae0d08df3f2f1bad"
+    "modified": "2026-12-16",
+    "hash": "0bc4831ef4b5f763"
   },
   "mbti-test-from-instagram-chats": {
     "published": "2026-10-26",
-    "modified": "2026-12-15",
-    "hash": "939e5bc46373980f"
-  },
-  "personality-report-from-google-takeout": {
-    "published": "2026-10-26",
-    "modified": "2026-12-15",
-    "hash": "77493acd70c68528"
-  },
-  "personality-read-from-your-exports": {
-    "published": "2026-10-26",
-    "modified": "2026-12-15",
-    "hash": "5972df4b95907e5d"
+    "modified": "2026-12-16",
+    "hash": "93aa785fae7828e5"
   },
   "chatgpt-tell-me-about-myself": {
     "published": "2026-10-25",
-    "modified": "2026-12-15",
-    "hash": "883a25139237edf1"
+    "modified": "2026-12-16",
+    "hash": "6458cd0d0dab32bb"
   },
   "party-games-for-adults": {
     "published": "2026-12-14",
@@ -272,17 +247,12 @@
   "faq": {
     "published": "2026-10-12",
     "modified": "2026-12-16",
-    "hash": "fa3252f8a51f1f01"
-  },
-  "sample-report": {
-    "published": "2026-10-12",
-    "modified": "2026-12-15",
-    "hash": "90a99406edd8fce5"
+    "hash": "28d8dd2ced13a07f"
   },
   "instagram-personality-test": {
     "published": "2026-10-08",
-    "modified": "2026-12-15",
-    "hash": "42080190244a7ca6"
+    "modified": "2026-12-16",
+    "hash": "cbed57bd2042bfc1"
   },
   "compatibility-test": {
     "published": "2026-10-08",
@@ -294,24 +264,19 @@
     "modified": "2026-12-15",
     "hash": "ecaf3af73e129654"
   },
-  "download-instagram-data": {
-    "published": "2026-10-08",
-    "modified": "2026-12-15",
-    "hash": "c770271f25c34cd0"
-  },
   "privacy": {
     "published": "2026-10-09",
-    "modified": "2026-11-05",
-    "hash": "8c2f4646ce75ac19"
+    "modified": "2026-12-16",
+    "hash": "ed902d47e084612b"
   },
   "terms": {
     "published": "2026-10-09",
-    "modified": "2026-10-26",
-    "hash": "4e1dfdb27d77f3bd"
+    "modified": "2026-12-16",
+    "hash": "e7757245026f7441"
   },
   "refunds": {
     "published": "2026-10-09",
-    "modified": "2026-10-26",
-    "hash": "de4e258ffc1ea0e5"
+    "modified": "2026-12-16",
+    "hash": "5c14906cdf96bb3d"
   }
 }

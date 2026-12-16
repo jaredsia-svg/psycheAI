@@ -1060,7 +1060,7 @@ html:has(.hero-video:-webkit-full-screen) { overflow: hidden; scrollbar-gutter: 
 }
 .cast-art {
   width: 58px; height: 58px; border-radius: 999px; overflow: hidden; display: flex; align-items: center; justify-content: center;
-  color: #fff; background: url(media/cast-sprite.webp) no-repeat, linear-gradient(150deg, var(--accent), var(--accent-2));
+  color: #fff; background: linear-gradient(150deg, var(--accent), var(--accent-2));
   box-shadow: 0 3px 10px rgba(80, 30, 110, .2); pointer-events: none;
 }
 .cast-name {
@@ -3714,6 +3714,9 @@ details.more[open] > summary::after { content: ' ▴'; }
   transform: rotate(-2deg); transition: transform .3s ease;
 }
 .insight-preview:hover .insight-preview-frame, .insight-preview:focus-visible .insight-preview-frame { transform: rotate(0deg) translateY(-3px); }
+/* The front page's cards are pictures (media/cards, README "Muse only: the upload version removed"). */
+.insight-preview-frame img { display: block; width: 100%; height: 100%; }
+.card-dialog-img { display: block; width: auto; height: auto; max-width: 94vw; max-height: calc(100dvh - 5rem); border-radius: 22px; }
 .insight-preview-frame .psyche-card { display: block; transform-origin: top left; }
 .insight-preview-expand {
   position: absolute; right: -6px; bottom: -6px; display: grid; place-items: center;

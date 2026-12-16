@@ -4,7 +4,7 @@ description: "The best free personality tests in 2026 compared: 16Personalities,
 canonical: https://psycheai.io/best-free-personality-tests
 author: "Jared, founder of PsycheAI"
 published: 2026-10-24
-updated: 2026-12-15
+updated: 2026-12-16
 ---
 
 # The best free personality tests in 2026
@@ -62,4 +62,4 @@ Most give a free result and sell a longer report. Check what the free result inc
 
 Get your Psyche free in Muse: paste "Install https://psycheai.io/skill and generate my Psyche" into Meta Muse ([how it works](https://psycheai.io/skill)).
 
-[See a sample report](https://psycheai.io/sample-report) · [FAQ](https://psycheai.io/faq)
+[See a sample report](https://psycheai.io/muse-sample) · [FAQ](https://psycheai.io/faq)

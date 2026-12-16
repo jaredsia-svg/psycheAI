@@ -1,13 +1,13 @@
 #!/usr/bin/env node
 // The search pages: written into docs/ as plain HTML, so they are readable
 // without JavaScript and served like any other page. Run after changing
-// anything in tools/seo/ or the FAQ in docs/index.html:
+// anything in tools/seo/ (the FAQ is tools/seo/faq.html):
 //
 //   node tools/seo-pages.mjs          write the pages
 //   node tools/seo-pages.mjs --check  exit 1 if a page is out of date (selftest)
 //
 // What it writes:
-//   faq.html, sample-report.html                   from docs/index.html and docs/sample.json
+//   faq.html                                       from tools/seo/faq.html
 //   characters.html, <slug>-personality.html (6)   from tools/seo/characters.mjs (MARKETED)
 //   mbti-types.html, <type>-personality.html (16)  from tools/seo/types.mjs
 //   the topic pages                                 from tools/seo/topics.mjs
@@ -38,8 +38,9 @@ const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const docs = join(root, 'docs');
 const SITE = 'https://psycheai.io';
 const require = createRequire(import.meta.url);
-require(join(docs, 'character-art.js'));
-require(join(docs, 'copy.js'));
+// The character art and the characters' Syncs, kept from the upload version's page for these pages alone.
+require(join(root, 'tools', 'seo', 'character-art.js'));
+require(join(root, 'tools', 'seo', 'copy.js'));
 const Copy = globalThis.PsycheCopy;
 
 const esc = s => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -115,7 +116,7 @@ ${ld({ '@context': 'https://schema.org', '@graph': graph })}
     ${image || ''}
     <h1>${esc(h1)}</h1>
     <p class="lede">${lede}</p>
-${draft ? '' : '    ' + BYLINE + '\n'}    ${party ? '<p class="btn-row"><a class="btn" href="/party">Start a free Psyche Party</a> <a class="btn btn-outline" href="/game-night-ideas">Game night ideas</a></p>' : '<p class="btn-row"><a class="btn" href="/">Get your free Psyche Card</a> <a class="btn btn-outline" href="/sample-report">See a sample report</a></p>'}
+${draft ? '' : '    ' + BYLINE + '\n'}    ${party ? '<p class="btn-row"><a class="btn" href="/party">Start a free Psyche Party</a> <a class="btn btn-outline" href="/game-night-ideas">Game night ideas</a></p>' : '<p class="btn-row"><a class="btn" href="/">Get your free Psyche Card</a> <a class="btn btn-outline" href="/muse-sample">See a sample report</a></p>'}
   </header>
 ${body}
 ${party ? PARTY_CTA : GUIDE_CTA}
@@ -153,7 +154,6 @@ const FOOTER = `<footer class="footer">
     <a href="/mbti-test-no-questions">MBTI test without questions</a> · <a href="/big-five-personality-test">Big Five test</a> ·
     <a href="/love-language-test">Love language test</a> · <a href="/compatibility-test">Friend compatibility test</a> ·
     <a href="/psyche-personality-test">Psyche personality test</a> · <a href="/ai-personality-coach">AI personality coach</a> ·
-    <a href="/instagram-chat-analyzer">Instagram chat analyzer</a> · <a href="/whatsapp-chat-analysis">WhatsApp chat analysis</a> ·
     <a href="/chatgpt-tell-me-about-myself">ChatGPT, tell me about myself</a></p>
   <p><a href="/party">Psyche Party</a> · <a href="/party-games-for-adults">Party games for adults</a> · <a href="/games-like-jackbox">Free games like Jackbox</a> ·
     <a href="/game-night-ideas">Game night ideas</a> · <a href="/how-well-do-you-know-me-game">How well do you know me</a> ·
@@ -161,8 +161,7 @@ const FOOTER = `<footer class="footer">
     <a href="/date-night-games-for-couples">Date night games</a> · <a href="/icebreaker-games-for-work">Icebreakers for work</a> · <a href="/family-game-night-ideas">Family game night</a> ·
     <a href="/christmas-party-games">Christmas party games</a> · <a href="/new-years-eve-party-games">New Year’s Eve party games</a></p>
   <p><a href="/characters">Which character are you?</a> · <a href="/mbti-types">The 16 MBTI types</a> ·
-    <a href="/sample-report">Sample report</a> · <a href="/faq">FAQ</a> ·
-    <a href="/download-instagram-data">Download your Instagram data</a> · <a href="/instagram-data-download-help">Download help</a></p>
+    <a href="/muse-sample">Sample report</a> · <a href="/faq">FAQ</a></p>
   <p><a href="/privacy">Privacy</a> · <a href="/terms">Terms</a> · <a href="/refunds">Refunds</a> ·
     <a href="mailto:admin@psycheai.io">admin@psycheai.io</a> · <a href="https://www.instagram.com/psycheai.io/" target="_blank" rel="noopener noreferrer">Instagram @psycheai.io</a></p>
   <p class="footer-note">PsycheAI is independent and is not affiliated with, endorsed or sponsored by Instagram, Meta or Google. MBTI and Myers-Briggs are trademarks of The Myers-Briggs Company; PsycheAI is not affiliated with it and is not the official assessment.</p>
@@ -278,15 +277,11 @@ for (const t of PARTY) {
 }
 const PARTY_SLUGS = new Set(PARTY.map(t => t.slug));
 
-// ---------- the FAQ, from the app's own ----------
+// ---------- the FAQ, from tools/seo/faq.html ----------
 {
-  const index = readFileSync(join(docs, 'index.html'), 'utf8');
-  const about = index.match(/<section id="view-about"[^>]*>([\s\S]*?)<\/section>/)[1]
+  const source = readFileSync(join(root, 'tools', 'seo', 'faq.html'), 'utf8');
+  const about = source.match(/<section id="view-about"[^>]*>([\s\S]*?)<\/section>/)[1]
     .replace(/<!--[\s\S]*?-->/g, '')
-    .replace(/<header class="page-head">[\s\S]*?<\/header>/, '')
-    .replace(/<p class="fineprint" id="about-status"><\/p>/, '')
-    .replace(/<a href="#" id="faq-guide-open">/, '<a href="/download-instagram-data">')
-    .replace(/\s(id|data-price)="[^"]*"/g, '')
     .replace(/\n\s*\n+/g, '\n');
   const pairs = [...about.matchAll(/<h3>([\s\S]*?)<\/h3>\s*((?:<p>[\s\S]*?<\/p>\s*)+)/g)].map(m => [textOf(m[1]), textOf(m[2])]);
   pages.set('faq', page({
@@ -300,41 +295,11 @@ const PARTY_SLUGS = new Set(PARTY.map(t => t.slug));
   }));
 }
 
-// ---------- the sample report ----------
-{
-  const s = JSON.parse(readFileSync(join(docs, 'sample.json'), 'utf8'));
-  const card = s.card || {};
-  const five = s.bigFive || {};
-  const traitName = { openness: 'Openness', conscientiousness: 'Conscientiousness', extraversion: 'Extraversion', agreeableness: 'Agreeableness', neuroticism: 'Emotional sensitivity' };
-  const bars = Object.keys(traitName).filter(k => five[k]).map(k =>
-    `<li><strong>${traitName[k]} – ${Number(five[k].score)}</strong><br>${esc(five[k].reading || '')}</li>`).join('');
-  const letters = ((s.mbti || {}).letters || []).map(l => `<li><strong>${esc(l.choice)}</strong> (${esc(l.strength)}): ${esc(l.why || '')}</li>`).join('');
-  const patterns = (s.patterns || []).map(p => `<li><strong>${esc(p.name)}</strong>: ${esc(p.line)}</li>`).join('');
-  const list = (items, key) => (items || []).map(i => esc(typeof i === 'string' ? i : i[key])).join(', ');
-  const love = (s.relationship && s.relationship.loveLanguages) || {};
-  const art = Copy.characterArt(s.essence && s.essence.character, 'seo-art');
-  pages.set('sample-report', page({
-    slug: 'sample-report',
-    title: 'Sample PsycheAI report: a full reading | PsycheAI',
-    description: 'A full sample PsycheAI reading for a fictional reader: the character they are most like, Big Five, MBTI, patterns, values and love languages.',
-    h1: 'A sample PsycheAI report',
-    lede: `This is the reading for <strong>${esc(card.name || 'a sample reader')}</strong>, a fictional reader, so you can see what yours looks like. Every finding cites the evidence in the reader’s own data.`,
-    image: art ? `<div class="seo-art-frame" aria-hidden="true">${art}</div>` : '',
-    body: section(`Most like ${esc(s.essence && s.essence.character)}`, `<p><strong>${esc(card.headline || '')}</strong></p><p>${esc(s.cardHighlights || '')}</p><p>${esc((s.essence && s.essence.why) || '')}</p>`) +
-      section('Signature patterns', `<ul class="ticks">${patterns}</ul>`) +
-      section('Big Five', `<ul class="ticks">${bars}</ul>`) +
-      section(`MBTI: ${esc((s.mbti || {}).type || '')}`, `<ul class="ticks">${letters}</ul>`) +
-      section('Values and interests', `<p><strong>Values:</strong> ${list(s.values, 'value')}</p><p><strong>Interests:</strong> ${list(s.interests, 'name')}</p>`) +
-      section('Love languages', `<p><strong>Receives care as:</strong> ${list(love.receiving, 'language')}</p><p><strong>Shows care as:</strong> ${list(love.giving, 'language')}</p>`) +
-      section('The Psyche Report goes further', '<p>The Psyche Report, free in Muse with your Psyche Card, explains every part of the card with evidence, and adds wellbeing, attachment style, ideal partner, career coaching and a development plan. <a href="/">Start with your free card</a>.</p>'),
-  }));
-}
-
 // ---------- the hand-written guides and the policies ----------
 // Their words are their own; what this keeps the same as the generated pages
 // is the structured data (breadcrumb, article and the questions at their
 // foot), the byline, the footer, and for the policies the link-preview tags.
-const HAND = ['instagram-personality-test', 'compatibility-test', 'mbti-test-no-questions', 'download-instagram-data'];
+const HAND = ['instagram-personality-test', 'compatibility-test', 'mbti-test-no-questions'];
 const LEGAL = ['privacy', 'terms', 'refunds'];
 for (const slug of HAND) {
   let html = readFileSync(join(docs, slug + '.html'), 'utf8');
@@ -468,7 +433,7 @@ ${PARTY_SLUGS.has(slug) ? `Play Psyche Party free: [start a party](${SITE}/party
 [Game night ideas](${SITE}/game-night-ideas) · [Party games for adults](${SITE}/party-games-for-adults)
 ` : `Get your Psyche free in Muse: paste "Install https://psycheai.io/skill and generate my Psyche" into Meta Muse ([how it works](${SITE}/skill)).
 
-[See a sample report](${SITE}/sample-report) · [FAQ](${SITE}/faq)
+[See a sample report](${SITE}/muse-sample) · [FAQ](${SITE}/faq)
 `}`);
 }
 
@@ -480,7 +445,7 @@ const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>${SITE}/</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>
   <url><loc>${SITE}/party</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
-${HAND.concat(['faq', 'sample-report', 'characters', 'mbti-types'], PUBLIC_TOPICS, [...PARTY_SLUGS]).map(s => url(s, 'monthly', '0.8')).join('\n')}
+${HAND.concat(['faq', 'characters', 'mbti-types'], PUBLIC_TOPICS, [...PARTY_SLUGS]).map(s => url(s, 'monthly', '0.8')).join('\n')}
 ${CHARACTERS.map(characterSlug).concat(Object.keys(TYPES).map(typeSlug)).map(s => url(s, 'monthly', '0.6')).join('\n')}
 ${LEGAL.map(s => url(s, 'yearly', '0.3')).join('\n')}
 </urlset>
@@ -497,11 +462,10 @@ Every page below is also plain Markdown at the same address with .md on the end.
 - [PsycheAI](${SITE}/): make your free Psyche Card
 - [PsycheAI in Muse](${SITE}/skill): the Muse skill, what it reads and what it shares
 - [FAQ](${SITE}/faq.md): privacy, pricing and how it works
-- [Sample report](${SITE}/sample-report.md): what a reading looks like
-- [Download your Instagram data](${SITE}/download-instagram-data.md): the steps, in JSON format
+- [Sample report](${SITE}/muse-sample): what a Psyche Report looks like
 
 ## Guides
-${HAND.filter(s => s !== 'download-instagram-data').concat(PUBLIC_TOPICS).map(s => `- [${s.replace(/-/g, ' ')}](${SITE}/${s}.md)`).join('\n')}
+${HAND.concat(PUBLIC_TOPICS).map(s => `- [${s.replace(/-/g, ' ')}](${SITE}/${s}.md)`).join('\n')}
 
 ## Psyche Party
 Psyche Party (${SITE}/party) is a free party game about the people playing: everyone joins on their phone with a room code, no app, 2 to 20+ players, and questions about each player can come from their own Instagram through Meta Muse.
