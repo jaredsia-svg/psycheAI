@@ -5941,10 +5941,10 @@ details.more[open] > summary::after { content: ' ▴'; }
 /* On a phone the headline is two lines, one per half, sized to the screen's width (16 Dec 2026, asked by Jared). */
 @media (max-width: 700px) { #view-welcome .hero-top h1 { font-size: min(1.9rem, 6.8vw); } }
 @media (max-width: 380px) { .hero-eyebrow { font-size: .72rem; padding-right: .6rem; } }
-/* The prompt's line wraps rather than ending in "…", with a small Copy beside it. */
+/* On a laptop the prompt is one line, whole, with a small Copy beside it (16 Dec 2026, asked by Jared). */
 @media (min-width: 900px) {
-  #view-welcome #muse-start { padding: 1.1rem 1.15rem; }
-  #view-welcome #muse-start .paste { white-space: pre-wrap; overflow: visible; font-size: .85rem; line-height: 1.35; padding: .45rem .7rem; display: flex; align-items: center; }
+  #view-welcome #muse-start { width: min(100%, 36rem); padding: 1.1rem 1.15rem; }
+  #view-welcome #muse-start .paste { white-space: nowrap; overflow: visible; text-overflow: clip; font-size: .85rem; line-height: 1.35; padding: .55rem .75rem; display: flex; align-items: center; }
   #view-welcome #muse-start .muse-prompt-row { flex-wrap: nowrap; align-items: stretch; }
   #view-welcome #muse-start .muse-prompt-row .btn { flex: none; min-width: 4.8rem; min-height: 0; height: auto; padding: .4rem .95rem; font-size: .9rem; }
 }
@@ -6107,7 +6107,11 @@ html:not(.uploads-off) [data-uploads-off] { display: none !important; }
   background: linear-gradient(140deg, #7b3fa0, #d1477a); box-shadow: 0 10px 24px -12px rgba(123, 63, 160, .8); }
 .pv-mark .line-icon { width: 28px; height: 28px; }
 #view-welcome .muse-data-card h2 { margin-top: .6rem; }
-.card .pv-flow { list-style: none; margin: 1.1rem auto 1.3rem; padding: 0; max-width: 40rem; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+/* Two small labels split the card: how it works (the steps), where your data goes (the cards) (16 Dec 2026). */
+.pv-label { margin: 1.3rem 0 .2rem; font-size: .74rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+.pv-step-text { display: flex; flex-direction: column; gap: .15rem; }
+.pv-step-text span { font-size: .78rem; font-weight: 500; line-height: 1.35; color: var(--ink-soft); }
+.card .pv-flow { list-style: none; margin: .7rem auto 1rem; padding: 0; max-width: 40rem; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .pv-flow li { position: relative; display: flex; flex-direction: column; align-items: center; gap: .4rem; font-size: .8rem; font-weight: 700; color: var(--ink); line-height: 1.25; }
 /* The dashed line between steps, behind the icons. */
 .pv-flow li + li::before { content: ''; position: absolute; top: 22px; right: calc(50% + 26px); width: calc(100% - 52px); border-top: 2px dashed color-mix(in srgb, #7b3fa0 35%, transparent); }
@@ -6123,10 +6127,12 @@ html:not(.uploads-off) [data-uploads-off] { display: none !important; }
 @media (prefers-color-scheme: dark) {
   .pv-step-icon, .pv-icon { color: #c9a3e6; }
 }
-@media (max-width: 480px) {
-  .pv-flow li { font-size: .72rem; }
-  .pv-step-icon { width: 40px; height: 40px; }
-  .pv-flow li + li::before { top: 20px; right: calc(50% + 24px); width: calc(100% - 48px); }
+/* On a phone the steps stack, each icon beside its words, joined by a dashed line down. */
+@media (max-width: 600px) {
+  .card .pv-flow { grid-template-columns: 1fr; gap: .7rem; max-width: 22rem; margin-left: auto; margin-right: auto; text-align: left; }
+  .card .pv-flow li { flex-direction: row; align-items: center; justify-content: flex-start; gap: .8rem; font-size: .86rem; }
+  .card .pv-flow .pv-step-icon { flex: none; }
+  .card .pv-flow li + li::before { top: -.7rem; left: 21px; right: auto; width: 0; height: .7rem; border-top: 0; border-left: 2px dashed color-mix(in srgb, #7b3fa0 35%, transparent); }
 }
 
 /* Dark theme: the products' words and icons in lighter shades of their colours (the filled buttons keep the deep ones,
