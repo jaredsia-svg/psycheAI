@@ -2914,7 +2914,7 @@ try {
           (await guidePage.locator('.muse-prompt button[data-copy="hero-prompt"]').innerText()).trim() === 'Copy' &&
           (await guidePage.locator('#hero-prompt[data-copy-by="hero-copy"]').count()) === 1 &&
           (await guidePage.locator('.muse-prompt-head').textContent()).trim() === 'Start here: paste this into Muse' &&
-          (await guidePage.locator('#muse-start .muse-prompt-note').textContent()).replace(/\s+/g, ' ').trim() === 'Tap Always allow this site · ~5 minutes. Every product then opens from your Muse chat.' &&
+          (await guidePage.locator('#muse-start .muse-prompt-note').textContent()).replace(/\s+/g, ' ').trim() === 'Tap Always allow this site · ~5 minutes' &&
           // The last box says it too: this is where PsycheAI starts, and the products open from the same chat (16 Dec 2026).
           /^This is where PsycheAI starts\. Once your Psyche is ready, Psyche Party, Psyche Together and your coach are a tap away in the same Muse chat\.$/.test(
             (await guidePage.locator('#muse-cta .muse-cta-lede').textContent()).replace(/\s+/g, ' ').trim()) &&
