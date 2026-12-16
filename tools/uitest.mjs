@@ -2915,9 +2915,9 @@ try {
           (await guidePage.locator('#hero-prompt[data-copy-by="hero-copy"]').count()) === 1 &&
           (await guidePage.locator('.muse-prompt-head').textContent()).trim() === 'Start here: paste this into Muse' &&
           (await guidePage.locator('#muse-start .muse-prompt-note').textContent()).replace(/\s+/g, ' ').trim() === 'Tap Always allow this site · ~5 minutes' &&
-          // The last box says it too: this is where PsycheAI starts, and the products open from the same chat (16 Dec 2026).
-          /^This is where PsycheAI starts\. Once your Psyche is ready, Psyche Party, Psyche Together and your coach are a tap away in the same Muse chat\.$/.test(
-            (await guidePage.locator('#muse-cta .muse-cta-lede').textContent()).replace(/\s+/g, ' ').trim()) &&
+          // The last box says it too, in its heading alone, under PsycheAI's own mark (16 Dec 2026).
+          (await guidePage.locator('#muse-cta h2').textContent()).replace(/\s+/g, ' ').trim() === 'Get your Psyche in Muse to get started' &&
+          (await guidePage.locator('#muse-cta .muse-cta-lede, #muse-cta ellipse').count()) === 0 && (await guidePage.locator('#muse-cta .muse-cta-mark path').count()) === 3 &&
           (await guidePage.locator('.hero-have #hero-wa').innerText()).trim() === 'Load your WhatsApp or Instagram files' &&
           /^No Muse\?/.test((await guidePage.locator('.hero-have').innerText()).trim()) &&
           (await guidePage.locator('#hero-start, #hero-load, .hero-actions').count()) === 0 &&
