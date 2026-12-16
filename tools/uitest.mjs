@@ -2937,7 +2937,7 @@ try {
       check('further down, the Muse way again: where the data goes in Muse (the welcome\'s four points) and the prompt with its Copy button before the files',
         await guidePage.evaluate(() => {
           const data = document.querySelector('#muse-data'), cta = document.querySelector('#muse-cta'), files = document.querySelector('#request-data');
-          return !!(data && cta && files) && /Only what you’d share reaches PsycheAI, locked\. Your Instagram never leaves Muse\. Some products send PsycheAI only what’s made to be shared, like your Psyche Card or your questions for a Psyche Party, and it’s kept encrypted\./.test(data.textContent.replace(/\s+/g, ' ')) &&
+          return !!(data && cta && files) && /Only what you share reaches us\. PsycheAI gets only what you choose to send: your card for a Sync, your party questions, or your Psyche Together answers\. It’s kept encrypted\./.test(data.textContent.replace(/\s+/g, ' ')) &&
             cta.querySelector('#cta-prompt').textContent === 'Install https://psycheai.io/skill and generate my Psyche' && !!cta.querySelector('button[data-copy="cta-prompt"]') &&
             (cta.compareDocumentPosition(files) & Node.DOCUMENT_POSITION_FOLLOWING) > 0;
         }));

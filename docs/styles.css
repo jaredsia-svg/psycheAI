@@ -6110,7 +6110,9 @@ html:not(.uploads-off) [data-uploads-off] { display: none !important; }
 /* Two small labels split the card: how it works (the steps), where your data goes (the cards) (16 Dec 2026). */
 .pv-label { margin: 1.3rem 0 .2rem; font-size: .74rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
 .pv-step-text { display: flex; flex-direction: column; gap: .15rem; }
-.pv-step-text span { font-size: .78rem; font-weight: 500; line-height: 1.35; color: var(--ink-soft); }
+.pv-products { display: flex; flex-wrap: wrap; justify-content: center; gap: .25rem; margin-top: .3rem; }
+.pv-step-text .pv-products .pn { font-size: .68rem; }
+.pv-step-text > span:not(.pv-products) { font-size: .78rem; font-weight: 500; line-height: 1.35; color: var(--ink-soft); }
 .card .pv-flow { list-style: none; margin: .7rem auto 1rem; padding: 0; max-width: 40rem; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .pv-flow li { position: relative; display: flex; flex-direction: column; align-items: center; gap: .4rem; font-size: .8rem; font-weight: 700; color: var(--ink); line-height: 1.25; }
 /* The dashed line between steps, behind the icons. */
@@ -6132,6 +6134,7 @@ html:not(.uploads-off) [data-uploads-off] { display: none !important; }
   .card .pv-flow { grid-template-columns: 1fr; gap: .7rem; max-width: 22rem; margin-left: auto; margin-right: auto; text-align: left; }
   .card .pv-flow li { flex-direction: row; align-items: center; justify-content: flex-start; gap: .8rem; font-size: .86rem; }
   .card .pv-flow .pv-step-icon { flex: none; }
+  .pv-products { justify-content: flex-start; }
   .card .pv-flow li + li::before { top: -.7rem; left: 21px; right: auto; width: 0; height: .7rem; border-top: 0; border-left: 2px dashed color-mix(in srgb, #7b3fa0 35%, transparent); }
 }
 
