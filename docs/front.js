@@ -103,3 +103,32 @@
   arrange();
   window.addEventListener('resize', size);
 })();
+
+// The sample reports (Psyche Coach's and Psyche Together's) open in a pop-up over the page rather than a new
+// tab (asked by Jared, 16 Dec 2026). A click outside the report, the cross or Escape closes it. The links keep
+// their address, so without this script, or with a modifier key held, they open in a new tab as before.
+(function () {
+  'use strict';
+  var dialog = document.getElementById('report-dialog');
+  var frame = document.getElementById('report-dialog-frame');
+  var title = document.getElementById('report-dialog-title');
+  if (!dialog || !frame || typeof dialog.showModal !== 'function') return;
+  document.addEventListener('click', function (event) {
+    var link = event.target.closest('a[data-report]');
+    if (link) {
+      if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      var url = link.getAttribute('data-report');
+      var name = link.getAttribute('data-report-title') || 'A sample report';
+      if (frame.getAttribute('src') !== url) frame.setAttribute('src', url);
+      frame.title = name;
+      if (title) title.textContent = name;
+      document.documentElement.classList.add('has-report-open');
+      dialog.showModal();
+      return;
+    }
+    if (event.target === dialog || event.target.closest('#report-dialog-close')) dialog.close();
+  });
+  // While it is open the page behind it stays still.
+  dialog.addEventListener('close', function () { document.documentElement.classList.remove('has-report-open'); });
+})();

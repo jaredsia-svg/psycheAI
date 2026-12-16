@@ -67,6 +67,8 @@ const CSP = [
   "font-src 'self'",
   "connect-src 'self'",
   "media-src 'self'",
+  // The sample reports open in a pop-up on the front page (docs/front.js), framed from the app.
+  "frame-src https://app.psycheai.io",
   "frame-ancestors 'none'",
   "object-src 'none'",
   "base-uri 'self'",

@@ -79,6 +79,22 @@ try {
     await page.keyboard.press('Escape');
     check(name + ': Escape closes it', !(await page.locator('#sample-card-dialog').evaluate(d => d.open)));
 
+    // The sample reports open in a pop-up framed from the app (a stand-in here), and a click outside closes it.
+    await context.route('https://app.psycheai.io/**', r => r.fulfill({ contentType: 'text/html', body: '<!DOCTYPE html><title>stand-in</title><p>A sample report</p>' }));
+    for (const [link, url] of [['#insight-sample', 'https://app.psycheai.io/sample'], ['#p-together a[data-report]', 'https://app.psycheai.io/together/sample']]) {
+      const tabs = context.pages().length;
+      await page.click(link);
+      await sleep(300);
+      const shown = await page.locator('#report-dialog').evaluate(d => d.open);
+      const src = await page.locator('#report-dialog-frame').getAttribute('src');
+      const framed = page.frames().some(f => f.url() === url);
+      if (SHOTS) await page.screenshot({ path: join(here, 'screenshots', 'front-report-' + name + '.png') });
+      await page.mouse.click(4, Math.round(viewport.height / 2));
+      const closed = !(await page.locator('#report-dialog').evaluate(d => d.open));
+      check(name + ': ' + link + ' opens its sample report in a pop-up, not a new tab, and a click outside closes it',
+        shown && src === url && framed && context.pages().length === tabs && closed, [shown, src, framed, closed].join());
+    }
+
     await page.click('#hero-copy');
     const copied = await page.evaluate(() => navigator.clipboard.readText());
     check(name + ': the copy button copies the prompt for Muse', copied.trim() === 'Install https://psycheai.io/skill and generate my Psyche', copied);

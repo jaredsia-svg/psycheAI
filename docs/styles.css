@@ -483,6 +483,16 @@ ul.ticks li::before { content: "\2713"; position: absolute; left: 0; color: var(
   display: block; margin: 0; padding: .25rem .75rem; border-radius: 999px;
   background: rgba(20, 10, 40, .5); color: rgba(255, 255, 255, .9); font-size: .85rem; font-weight: 700;
 }
+/* A sample report in a pop-up (front.js): the report in a frame, a click on the dim area around it closes. */
+.report-dialog { width: 100vw; max-width: 100vw; height: 100dvh; max-height: 100dvh; margin: 0; padding: 0; border: 0; background: transparent; overflow: hidden; }
+.report-dialog[open] { display: grid; place-items: center; }
+.report-dialog::backdrop { background: rgba(20, 14, 28, .8); }
+.report-dialog-box { display: flex; flex-direction: column; width: min(820px, calc(100vw - 24px)); height: calc(100dvh - 88px); margin-top: 32px; border-radius: 18px; overflow: hidden; background: #faf7fb; box-shadow: 0 24px 80px rgba(0, 0, 0, .45); }
+.report-dialog-title { margin: 0; padding: .55rem 1rem; font-size: .8rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: #7b3fa0; background: #f1e6f7; }
+.report-dialog-frame { flex: 1; width: 100%; border: 0; background: #faf7fb; }
+html.has-report-open { overflow: hidden; }
+@media (max-width: 600px) { .report-dialog-box { width: calc(100vw - 16px); height: calc(100dvh - 72px); margin-top: 48px; border-radius: 14px; } }
+
 /* Four tints of the one results colour, darkest to lightest around the
    circle — not green, amber or red, which mean something else here. */
 :root {
@@ -995,7 +1005,12 @@ html:not(.uploads-off) [data-uploads-off] { display: none !important; }
 /* The line that says what the Psyche is: a detailed personality test with no questions asked (16 Dec 2026). */
 .coach-lede { margin: 1rem 0 0; padding: .7rem .9rem; border-radius: 12px; background: var(--accent-soft); font-size: .92rem; line-height: 1.45; color: var(--ink-soft); }
 .coach-lede b { display: block; color: var(--ink); font-size: 1rem; }
-.prod-coach .insight-free.coach-body { margin-top: 1.1rem; }
+.prod-coach .insight-free.coach-body { margin-top: 0; }
+/* The test's two results hang from it: each label is a pill in the same shade, joined to the box by a stem. */
+.prod-coach .coach-label { position: relative; align-self: flex-start; width: fit-content; margin: 1.25rem 0 .7rem; padding: .3rem .75rem; border-radius: 999px; background: var(--accent-soft); }
+.prod-coach .coach-label::before { content: ""; position: absolute; left: 1.1rem; bottom: 100%; width: 3px; height: 1.25rem; border-radius: 2px; background: color-mix(in srgb, var(--accent) 30%, transparent); }
+@media (max-width: 759px) { .prod-coach .coach-report .coach-label::before { display: none; } }
+.coach-label small { font-size: inherit; font-weight: 700; color: var(--ink-soft); letter-spacing: .04em; text-transform: none; }
 .prod-coach .coach-also { margin: .45rem 0 0; }
 /* Together: the triangle and the chapters, the chapters as one list rather than five boxes. */
 .prod-together .it-body { margin-top: 1.05rem; }

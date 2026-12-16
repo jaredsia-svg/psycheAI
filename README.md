@@ -10469,6 +10469,12 @@ Jared asked for the Coach section to say plainly what the Psyche is. A line unde
 
 The prompt to paste stays one prompt that makes the Psyche first. Every product builds on the Psyche (Party's questions, Together's two reads, Pair's matching), and the skill offers the products as buttons right after the card. A menu first would add a message before anything of value, against the app's four-message first visit.
 
+### The sample reports in a pop-up, and the test joined to its two results (16 Dec 2026)
+
+Asked by Jared. "See a sample report" (Psyche Coach and Psyche Together) opens the sample in a pop-up over the page rather than a new tab: a `<dialog>` with the app's sample page in a frame (`front.js`, `#report-dialog`). A click on the dim area around it, the cross or Escape closes it. The links keep their address, so without JavaScript, or with a modifier key held, they open in a new tab as before. The site's policy gains one line for it, `frame-src https://app.psycheai.io`, and the selftest pins that frames come from the app only; the browser suite opens and closes both, with a stand-in for the app.
+
+The Coach line now leads into what the test gives: "You get two things:", and the "Psyche Card · to share" and "Psyche Report · just for you, 5 parts" labels are pills in the line's own shade, each joined to it by a short stem (on a phone only the card's, the report being further down).
+
 ### The stylesheet, cut to what the pages use (16 Dec 2026)
 
 `docs/styles.css` went from 386 KB to 70 KB: most of it styled the upload app. A rule was kept when its selector, with

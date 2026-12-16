@@ -105,9 +105,9 @@ try {
 
   const front = await get('/');
   const csp = front.headers['content-security-policy'] || '';
-  check('the site\'s policy allows its own scripts and styles only: no Stripe, no inline anything',
+  check('the site\'s policy allows its own scripts and styles only: no Stripe, no inline anything, frames only from the app (the sample reports)',
     /script-src 'self'(;|$)/.test(csp) && /style-src 'self'(;|$)/.test(csp) && !/stripe|unsafe-inline|unsafe-eval|blob:/.test(csp) &&
-    /frame-ancestors 'none'/.test(csp), csp);
+    /frame-ancestors 'none'/.test(csp) && /frame-src https:\/\/app\.psycheai\.io(;|$)/.test(csp), csp);
   check('and the other security headers', front.headers['x-content-type-options'] === 'nosniff' && front.headers['x-frame-options'] === 'DENY' &&
     /geolocation=\(\)/.test(front.headers['permissions-policy']) && /payment=\(\)/.test(front.headers['permissions-policy']) &&
     !front.headers['strict-transport-security'], JSON.stringify(front.headers));
