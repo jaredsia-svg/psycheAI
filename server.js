@@ -2230,6 +2230,10 @@ function partyProxy(request, response, url) {
     for (const h of PARTY_BACK) if (upstream.headers[h]) back[h] = upstream.headers[h];
     if (back.location) back.location = String(back.location).replace(PARTY_APP, '');      // its own redirects stay here
     if (pairPath) {
+      // Psyche Pair's "Use my location" (16 Dec 2026, asked by Jared): only /pair's own page may ask the phone where it
+      // is, and only when they tap; every other page here still refuses.
+      const pp = response.getHeader('permissions-policy');
+      if (pp) response.setHeader('Permissions-Policy', String(pp).replace('geolocation=()', 'geolocation=(self)'));
       const set = [].concat(upstream.headers['set-cookie'] || []).filter(c => /^pp_pair=/.test(c));
       if (set.length) back['set-cookie'] = set;
       if (upstream.headers['x-robots-tag']) back['x-robots-tag'] = upstream.headers['x-robots-tag'];
