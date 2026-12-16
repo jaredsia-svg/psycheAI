@@ -992,6 +992,9 @@ html:not(.uploads-off) [data-uploads-off] { display: none !important; }
 .prod-foot .prod-cta { margin-top: 0; }
 .prod-note { margin: 0; font-size: .78rem; color: var(--ink-soft); }
 /* Coach: the card and the report under the same opening. */
+/* The line that says what the Psyche is: a detailed personality test with no questions asked (16 Dec 2026). */
+.coach-lede { margin: 1rem 0 0; padding: .7rem .9rem; border-radius: 12px; background: var(--accent-soft); font-size: .92rem; line-height: 1.45; color: var(--ink-soft); }
+.coach-lede b { display: block; color: var(--ink); font-size: 1rem; }
 .prod-coach .insight-free.coach-body { margin-top: 1.1rem; }
 .prod-coach .coach-also { margin: .45rem 0 0; }
 /* Together: the triangle and the chapters, the chapters as one list rather than five boxes. */

@@ -10463,6 +10463,12 @@ straight away, with no notice period, and to send its search pages to the front 
   styles, canonical, sitemap, no therapy claims, no upload wording), and the front page in a browser.
 - **No longer used on Render:** `PSYCHEAI_IMPORT_SECRET`, the model keys, `STRIPE_*`, `PSYCHEAI_PROMO_CODES`.
 
+### Psyche Coach: a personality test with no questions (16 Dec 2026)
+
+Jared asked for the Coach section to say plainly what the Psyche is. A line under its heading (`.coach-lede`) now reads "A detailed personality test, with no questions asked": MBTI, Big Five, attachment style, love languages and more, read from their own Instagram instead of a quiz. Every trait it names is in the report. Two small tidies came with it: the Coach button says "See a sample report" like the others, and "Why PsycheAI stands out" lost its question mark.
+
+The prompt to paste stays one prompt that makes the Psyche first. Every product builds on the Psyche (Party's questions, Together's two reads, Pair's matching), and the skill offers the products as buttons right after the card. A menu first would add a message before anything of value, against the app's four-message first visit.
+
 ### The stylesheet, cut to what the pages use (16 Dec 2026)
 
 `docs/styles.css` went from 386 KB to 70 KB: most of it styled the upload app. A rule was kept when its selector, with
