@@ -10462,3 +10462,10 @@ straight away, with no notice period, and to send its search pages to the front 
   against a stand-in for the app (every address, header, redirect and pass-through), every page (links, inline
   styles, canonical, sitemap, no therapy claims, no upload wording), and the front page in a browser.
 - **No longer used on Render:** `PSYCHEAI_IMPORT_SECRET`, the model keys, `STRIPE_*`, `PSYCHEAI_PROMO_CODES`.
+
+### The stylesheet, cut to what the pages use (16 Dec 2026)
+
+`docs/styles.css` went from 386 KB to 70 KB: most of it styled the upload app. A rule was kept when its selector, with
+states and pseudo-elements set aside (hover, focus, `::before`, dark mode), matched something on any page, on a laptop
+and a phone, with the front page's card dialog open and closed. All 64 pages were screenshotted before and after, on
+a laptop and a phone, light and dark, the dialog included: 256 pictures, every one identical to the pixel.

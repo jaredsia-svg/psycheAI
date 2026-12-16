@@ -245,6 +245,8 @@ check('the server logged no error', !/unhandled|Error/.test(log), log.slice(0, 4
   const listed = [...sitemap.matchAll(/<loc>https:\/\/psycheai\.io\/([^<]*)<\/loc>/g)].map(m => m[1]);
   const notThere = listed.filter(s => s && s !== 'party' && !existsSync(join(docs, s + '.html')));
   check('the sitemap lists only pages that exist', listed.length > 50 && !notThere.length, notThere.join(', '));
+  const cssBytes = readFileSync(join(docs, 'styles.css')).length;
+  check('the stylesheet holds only what the pages use (README "The stylesheet, cut to what the pages use")', cssBytes < 100000, String(cssBytes));
   check('llms.txt names no removed page', !/sample-report|download-instagram-data|instagram-chat-analyzer|whatsapp-chat-analysis/.test(read('docs/llms.txt')));
 }
 
