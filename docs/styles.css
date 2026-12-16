@@ -5811,12 +5811,13 @@ details.more[open] > summary::after { content: ' ▴'; }
 .files-summary-q { color: var(--ink-soft); font-weight: 500; }
 #view-welcome.is-returning .files-more { display: none; }
 .muse-prompt-row .paste[data-copy-by] { cursor: pointer; }
-/* On a phone the Copy button sits beside the prompt, which is a little smaller (5 Nov 2026). */
+/* On a phone the Copy button sits beside the prompt, which is a little smaller (5 Nov 2026), and sized to the
+   screen so it is two lines, "Install https://psycheai.io/skill" and the rest, from a 360px phone up (16 Dec 2026). */
 @media (max-width: 560px) {
   .muse-prompt { padding: .75rem .8rem; }
   .muse-prompt-row { flex-wrap: nowrap; gap: .45rem; }
-  .muse-prompt-row .paste { flex: 1 1 auto; font-size: .86rem; padding: .55rem .65rem; line-height: 1.35; }
-  .muse-prompt-row .btn { flex: 0 0 auto; padding-left: .9rem; padding-right: .9rem; min-width: 4.6rem; }
+  .muse-prompt-row .paste { flex: 1 1 auto; font-size: min(.84rem, 3.25vw); padding: .55rem .5rem; line-height: 1.35; }
+  .muse-prompt-row .btn { flex: 0 0 auto; padding-left: .6rem; padding-right: .6rem; min-width: 3.5rem; }
 }
 
 /* On a wider screen the prompt fits on one line beside a compact Copy button (16 Nov 2026). */
@@ -6130,3 +6131,4 @@ html:not(.uploads-off) [data-uploads-off] { display: none !important; }
   .prod-pair { --prod-ink: #8fd6b2; }
   .prod-badge-free { color: #86efac; background: color-mix(in srgb, #22c55e 18%, var(--bg-alt)); }
 }
+.nowrap { white-space: nowrap; }
