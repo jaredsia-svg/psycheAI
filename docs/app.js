@@ -3040,7 +3040,7 @@
     '</div>')(I.party) +
     // Psyche Together (README "Psyche Together on the front page"): what it reads, and the five chapters it writes.
     ((T) => '<div class="prod prod-together insight-together" id="p-together">' +
-      prodIntro('together', T, '<span class="prod-badge prod-badge-price">' + esc(T.price(Prices.label(CURRENCY, 'unlock'))) + '</span><span class="prod-badge prod-badge-new">' + esc(T.badge) + '</span>') +
+      prodIntro('together', T, '<span class="prod-badge prod-badge-free">' + esc(T.free) + '</span><span class="prod-badge prod-badge-new">' + esc(T.badge) + '</span>') +
       '<div class="it-body">' +
         // The three things it reads, at a triangle's corners; what their agreeing means in its middle.
         '<div class="it-tri" role="group" aria-label="' + esc(T.sources.map(x => x[1]).join(', ')) + '">' +

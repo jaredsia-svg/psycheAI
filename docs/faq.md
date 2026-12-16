@@ -4,7 +4,7 @@ description: "Answers about PsycheAI: what it is, its four products, what happen
 canonical: https://psycheai.io/faq
 author: "Jared, founder of PsycheAI"
 published: 2026-10-12
-updated: 2026-12-15
+updated: 2026-12-16
 ---
 
 # Frequently asked questions
@@ -27,7 +27,7 @@ About 5 minutes.
 
 ### Is it free?
 
-Yes. Your Psyche, fresh reads, Syncs and Psyche Party cost nothing. Psyche Together is US$5 for both of you, paid once on this website.
+Yes. Your Psyche, fresh reads, Syncs, Psyche Party and Psyche Together cost nothing.
 
 ### What does it read?
 
@@ -79,7 +79,7 @@ Only a few small things that do not name you, such as daily totals of cards made
 
 ### What does it cost?
 
-Everything in Muse is free. On this website, Psyche Together is US$5 for both of you, and for a Psyche made here, Ask PsycheAI answers one question free, then five for US$5.
+Everything in Muse is free, Psyche Together included. For a Psyche made on this website, Ask PsycheAI answers one question free, then five for US$5.
 
 ### How does PsycheAI make money?
 

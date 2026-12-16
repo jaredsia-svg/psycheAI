@@ -1389,9 +1389,9 @@
       // Psyche Together, under Ask PsycheAI (16 Nov 2026, README "Psyche Together on the front page"): the reel's points, short.
       together: {
         title: 'Psyche Together',
-        // US$5 for both (18 Nov 2026, README "Psyche Together's price"): the reader's own currency, from docs/prices.js
-        // (the same amounts as the report), bought on PsycheAI's own page, never inside Muse.
-        price: p => p + ' for both',
+        // Free (16 Dec 2026, asked by Jared: PSYCHE_TOGETHER_PAID is 0 on app.psycheai.io). It was US$5 for both
+        // (README "Psyche Together's price"); bring back a price badge here if payment is switched on again.
+        free: 'Free',
         badge: 'New',
         tagline: 'A relationship coach for the two of you.',
         hook: 'Couples who stay together turn towards each other\u2019s small bids 86% of the time. Couples who split: 33% (Gottman). What\u2019s your number?',

@@ -3959,7 +3959,7 @@ try {
       products.every(p => p.logo && p.logoFill === 'none' && p.tag && p.lede === 0 && p.facts === 0), JSON.stringify(products));
   check('Coach is "Your personal coach that already knows you.", Free in Muse; Pair is the matchmaker, coming soon',
     products[0].tag === 'Your personal coach that already knows you.' && products[0].badges.join() === 'Free in Muse' &&
-      products[1].badges.join() === 'Free,New' && products[2].tag === 'A relationship coach for the two of you.' &&
+      products[1].badges.join() === 'Free,New' && products[2].badges.join() === 'Free,New' && products[2].tag === 'A relationship coach for the two of you.' &&
       products[3].tag === 'Your personal matchmaker that understands you.' && products[3].badges.join() === 'Coming soon', JSON.stringify(products));
   const coach = await page.evaluate(() => {
     const box = document.querySelector('#p-coach');
@@ -4200,7 +4200,7 @@ try {
     }, selectors);
   };
   // The products' filled badges (15 Dec 2026): the green Free in Muse, and Together's price.
-  const accentFilled = ['#p-coach .prod-badge-free', '#p-together .prod-badge-price'];
+  const accentFilled = ['#p-coach .prod-badge-free', '#p-together .prod-badge-free'];
   const selectors = accentFilled;
   const darkContrast = await contrastOn('dark');
   const lightContrast = await contrastOn('light');
@@ -10503,9 +10503,9 @@ try {
     !/no database/i.test(about) && /What does PsycheAI keep\?/.test(about) &&
     /Your shared card is locked with a key\s+that lives only in your link/.test(about) &&
     /privacy policy<\/a> lists every one|privacy policy lists every one/.test(about));
-  check('the prices are named with what each buys — everything in Muse free, Psyche Together US$5 for both, Ask five for US$5',
-    /Your Psyche, fresh reads, Syncs and Psyche Party cost nothing/.test(about) && /Everything in Muse is free/.test(about) &&
-      /Psyche Together is\s+US\$5 for both/.test(about) && /then five for\s+US\$5/.test(about) && !/US\$2\b/.test(about) &&
+  check('the prices are named with what each buys — everything in Muse free, Psyche Together free (16 Dec 2026), Ask five for US$5',
+    /Everything in Muse is free/.test(about) &&
+      /Psyche Party and Psyche Together cost nothing/.test(about) && /Everything in Muse is free, Psyche Together included/.test(about) && !/Psyche Together is\s+US\$/.test(about) && /then five for\s+US\$5/.test(about) && !/US\$2\b/.test(about) &&
       !/re-run/i.test(about) && !/once 1 connection opens your|person who opens your link/.test(about));
   check('the limits are stated rather than implied',
     /not a test\s+and not a diagnosis/i.test(about));
