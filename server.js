@@ -2215,12 +2215,25 @@ function partyProxy(request, response, url) {
     headers['x-psyche-edge'] = edge;
     headers['x-psyche-client-ip'] = rateLimit.clientKey(request);
   }
+  // Psyche Pair signs in with its own cookie, pp_pair, set by the app for Path=/pair (16 Dec 2026: sign-in looped back
+  // to the start on psycheai.io/pair because no cookie passed either way). Only that cookie, and only for /pair: none of
+  // this site's own cookies reach the app, and Party still carries none.
+  const pairPath = /^\/pair(?:\/|$)/i.test(url.pathname);
+  if (pairPath) {
+    const mine = String(request.headers.cookie || '').split(/;\s*/).filter(c => /^pp_pair=/.test(c));
+    if (mine.length) headers.cookie = mine.join('; ');
+  }
   const lib = target.protocol === 'http:' ? http : require('node:https');
   if (!partyAgent) partyAgent = new lib.Agent({ keepAlive: true, keepAliveMsecs: 15000, maxSockets: 64, maxFreeSockets: 16 });
   const up = lib.request(target, { method: request.method, headers, timeout: 20000, agent: partyAgent }, upstream => {
     const back = {};
     for (const h of PARTY_BACK) if (upstream.headers[h]) back[h] = upstream.headers[h];
     if (back.location) back.location = String(back.location).replace(PARTY_APP, '');      // its own redirects stay here
+    if (pairPath) {
+      const set = [].concat(upstream.headers['set-cookie'] || []).filter(c => /^pp_pair=/.test(c));
+      if (set.length) back['set-cookie'] = set;
+      if (upstream.headers['x-robots-tag']) back['x-robots-tag'] = upstream.headers['x-robots-tag'];
+    }
     // The game's page carries its own policy (inline styles and script, its own fetches): this site's is taken off.
     response.removeHeader('Content-Security-Policy');
     response.writeHead(upstream.statusCode || 502, back);
