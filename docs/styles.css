@@ -852,7 +852,7 @@ html.has-report-open { overflow: hidden; }
 .prod-logo-svg { display: block; width: 100%; height: 100%; overflow: visible; }
 .pl-orbits { stroke: var(--logo); }
 .pl-core { fill: var(--logo); }
-.pl-heart { stroke: var(--logo); stroke-width: 3; stroke-linejoin: round; }
+.pl-heart { stroke: var(--logo); stroke-width: 2; stroke-linejoin: round; }
 .pl-mark { fill: var(--logo-2); }
 .pl-rays { stroke: var(--logo-2); fill: none; }
 .prod-logo-coach { --logo: #7b3fa0; }
