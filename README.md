@@ -10520,3 +10520,7 @@ IDs. The FAQ's "How does Psyche Sync work?" describes the quiz each way.
 ## Psyche Together's mark: a heart at the centre (17 Dec 2026, asked by Jared)
 
 "Can we change psyche together logo to be a heart shape in the psycheai logo? Same colour", then "Heart inside the logo instead of the dot. It needs to look different from psyche pair." On the front page, Psyche Together's mark is the PsycheAI orbits with a heart at the centre in place of the dot (`pl-heart`), in the same red as the orbits (#b42c4f, #f08aa0 in dark mode). The two linked rings at its top right are gone. Psyche Pair's heart sits outside the orbits at the top right, in pink, so the two marks stay distinct.
+
+## Psyche Sync's blurb matches the product (17 Dec 2026, asked by Jared)
+
+The front page's Psyche Sync box said Muse writes the questions "from your Psyche" and that you get "how you two click". Since 17 Dec a Sync's questions are written from their Instagram, as a party's are, and its section is "How you two sync". The blurb now says both. The button stays "Get PsycheAI in Muse": a Sync starts in Muse (it needs a Psyche, and Muse writes the questions), so there is no Sync page to start from on the site; a friend's invite opens the Sync's own page.
