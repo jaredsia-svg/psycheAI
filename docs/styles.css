@@ -858,11 +858,14 @@ html.has-report-open { overflow: hidden; }
 .prod-logo-party { --logo: #ea580c; --logo-2: #f59e0b; }
 .prod-logo-together { --logo: #b42c4f; --logo-2: #e0566b; }
 .prod-logo-pair { --logo: #2f6f53; --logo-2: #e5577a; }
+.prod-logo-sync { --logo: #2d5fa8; --logo-2: #6b8fd6; }
+.pl-ring { stroke: var(--logo); } .pl-ring-2 { stroke: var(--logo-2); }
 @media (prefers-color-scheme: dark) {
   .prod-logo-coach { --logo: #c79bec; }
   .prod-logo-party { --logo: #fb923c; --logo-2: #fcd34d; }
   .prod-logo-together { --logo: #f08aa0; --logo-2: #f6a3b4; }
   .prod-logo-pair { --logo: #7fd1a8; --logo-2: #f08cb0; }
+  .prod-logo-sync { --logo: #8fb0ee; --logo-2: #b9cdf5; }
 }
 
 /* The header, centred (16 Dec 2026, asked by Jared, option C): a panel as wide as the boxes below, a small pill,
@@ -896,7 +899,7 @@ html.has-report-open { overflow: hidden; }
 .pillar-body { display: flex; flex-direction: column; align-items: center; gap: .12rem; min-width: 0; }
 .pillar b { font-family: var(--font-head); font-weight: 700; font-size: 1.02rem; line-height: 1.3; color: var(--ink); }
 /* Psyche Party and Psyche Together on one row at every width. */
-.pillar-products { display: flex; flex-wrap: nowrap; justify-content: center; align-items: center; gap: .3rem; margin-top: .3rem; }
+.pillar-products { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: .3rem; margin-top: .3rem; }
 .pn { white-space: nowrap; padding: .12rem .55rem; border-radius: 999px; font-size: .72rem; font-weight: 750; letter-spacing: .01em; text-decoration: none;
   background: color-mix(in srgb, currentColor 10%, var(--bg-alt)); }
 .pn:hover { text-decoration: underline; text-underline-offset: 3px; }
@@ -904,8 +907,9 @@ html.has-report-open { overflow: hidden; }
 .pn-party { color: #c2410c; }
 .pn-together { color: #b42c4f; }
 .pn-pair { color: #2f6f53; }
+.pn-sync { color: #2d5fa8; }
 @media (prefers-color-scheme: dark) {
-  .pn-coach { color: #c79bec; } .pn-party { color: #fb923c; } .pn-together { color: #f08aa0; } .pn-pair { color: #7fd1a8; }
+  .pn-coach { color: #c79bec; } .pn-party { color: #fb923c; } .pn-together { color: #f08aa0; } .pn-pair { color: #7fd1a8; } .pn-sync { color: #8fb0ee; }
 }
 .pn-soon { white-space: nowrap; font-size: .72rem; font-weight: 600; color: var(--ink-soft); }
 @media (min-width: 701px) and (max-width: 900px) { .pn { padding: .1rem .42rem; font-size: .68rem; } .pillar { padding-inline: .35rem; } }
@@ -970,6 +974,7 @@ html:not(.uploads-off) [data-uploads-off] { display: none !important; }
 .prod-party { --prod: #e0550b; --prod-2: #f59e0b; }
 .prod-together { --prod: #b42c4f; --prod-2: #e0566b; }
 .prod-pair { --prod: #2f6f53; --prod-2: #4e9a76; }
+.prod-sync { --prod: #2d5fa8; --prod-2: #6b8fd6; }
 .insight-card .prod { position: relative; overflow: hidden; margin-top: .75rem; padding: 1.3rem clamp(1rem, 3vw, 1.5rem) 1.35rem; border-radius: 20px;
   border: 1px solid color-mix(in srgb, var(--prod) 22%, var(--line));
   background: radial-gradient(110% 80% at 100% 0%, color-mix(in srgb, var(--prod-2) 13%, transparent) 0%, transparent 60%),
@@ -1101,6 +1106,7 @@ html:not(.uploads-off) [data-uploads-off] { display: none !important; }
   .prod-party { --prod-ink: #fdba74; }
   .prod-together { --prod-ink: #f4a3b5; }
   .prod-pair { --prod-ink: #8fd6b2; }
+  .prod-sync { --prod-ink: #a9c2f2; }
   .prod-badge-free { color: #86efac; background: color-mix(in srgb, #22c55e 18%, var(--bg-alt)); }
 }
 .nowrap { white-space: nowrap; }

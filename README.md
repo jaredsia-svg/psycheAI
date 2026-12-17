@@ -10491,3 +10491,8 @@ The page also named "the sample report" among the pages passed through: the fron
 ### Psyche Sync's page passed on (17 Dec 2026)
 
 Psyche Sync (psycheai-app README "Psyche Sync: quiz each other") has a page at /sync/room and its calls at /sync/room/<call>/<id>. `PARTY_PROXIED` passes those on to app.psycheai.io, and nothing else under /sync. The privacy page already names Psyche Sync as run by app.psycheai.io.
+
+## Psyche Sync on the front page (17 Dec 2026)
+
+Psyche Sync gets its own box, between Psyche Party and Psyche Together, with its agreed line: "Quiz each other, then see how you two click." (psycheai-app PLAN.md "Psyche Sync"). It is started in Muse ("Sync with a friend"), so its button goes to getting PsycheAI in Muse, and its note says it's for friends and family, up to 20, each a one-to-one Sync, with Psyche Together for couples. Its colour is the blue Muse already uses for Sync. It's also in the "Build stronger bonds" pillar and in "Used in every product". With three names there, the pillar's product names now wrap on a phone, where they had been set never to wrap and ran off the screen.
+
