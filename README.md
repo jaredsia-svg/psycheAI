@@ -10487,3 +10487,7 @@ a laptop and a phone, light and dark, the dialog included: 256 pictures, every o
 From a review of the 16 Dec changes. The privacy page said the stats route keeps "a scrambled code of your IP address, for up to an hour", but its rate limit kept the plain address in memory until the map filled. `lib/ratelimit.js` `take()` now keys each bucket by an HMAC of the address with a salt made fresh each time the process starts (never stored or logged), and drops callers quiet for a whole window (an hour), whose buckets would be full again anyway. `clientKey()` is unchanged, since the proxied pages pass the real address on to app.psycheai.io. The selftest pins both and the page's sentence.
 
 The page also named "the sample report" among the pages passed through: the front page's pop-up loads the samples straight from app.psycheai.io, so it now says so, and names Psyche Sync and the character quizzes, which are passed through too. The front page's structured data no longer says the read comes from "Google" data (the upload version's Takeout): it is Instagram in Meta Muse, with WhatsApp chats and Facebook when added.
+
+### Psyche Sync's page passed on (17 Dec 2026)
+
+Psyche Sync (psycheai-app README "Psyche Sync: quiz each other") has a page at /sync/room and its calls at /sync/room/<call>/<id>. `PARTY_PROXIED` passes those on to app.psycheai.io, and nothing else under /sync. The privacy page already names Psyche Sync as run by app.psycheai.io.

@@ -180,6 +180,9 @@ try {
   check('the app\'s own redirects stay on this address', redirect.status === 302 && redirect.headers.location === '/party/new', redirect.headers.location);
   check('/sync and a character page are passed on too', JSON.parse((await get('/sync')).body).url === '/sync' &&
     JSON.parse((await get('/quiz/character/mulan')).body).url === '/quiz/character/mulan');
+  const syncRoomPost = JSON.parse((await get('/sync/room/data/' + 'a'.repeat(64), { method: 'POST', body: '{}' })).body.toString());
+  check('Psyche Sync\'s page and its calls (/sync/room, /sync/room/<call>/<id>) are passed on, and nothing else under /sync', JSON.parse((await get('/sync/room')).body).url === '/sync/room' &&
+    syncRoomPost.method === 'POST' && syncRoomPost.url === '/sync/room/data/' + 'a'.repeat(64) && (await get('/sync/other/thing')).status === 404, JSON.stringify(syncRoomPost));
 
   // The operator's totals.
   check('the day totals need the token', (await get('/api/stats')).status === 401 &&
