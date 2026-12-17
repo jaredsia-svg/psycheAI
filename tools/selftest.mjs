@@ -303,6 +303,19 @@ check('the server logged no error', !/unhandled|Error/.test(log), log.slice(0, 4
   check('one route is rate limited here, the day totals', JSON.stringify(Object.keys(ratelimit.LIMITS)) === '["stats"]', Object.keys(ratelimit.LIMITS).join());
   const key = ratelimit.clientKey({ headers: { 'x-forwarded-for': '1.2.3.4, 198.51.100.7' }, socket: { remoteAddress: '10.0.0.1' } });
   check('a caller is counted by the address the proxy saw, never the one they claim', !String(key).includes('1.2.3.4'), String(key));
+  // The privacy page: "a scrambled code of your IP address, for up to an hour".
+  ratelimit.reset();
+  ratelimit.take('stats', '198.51.100.7');
+  const kept = ratelimit.keys();
+  const realNow = Date.now;
+  Date.now = () => realNow() + ratelimit.LIMITS.stats.windowMs + 1000;
+  ratelimit.take('stats', '203.0.113.9');
+  const later = ratelimit.keys();
+  Date.now = realNow;
+  ratelimit.reset();
+  check('the rate limit keeps a scrambled code of the address, never the address, and forgets it after a quiet window',
+    kept.length === 1 && !kept[0].includes('198.51.100.7') && later.length === 1 && later[0] !== kept[0]
+    && /A scrambled code of your IP address, for up to an hour/.test(html.privacy), kept.concat(later).join());
   const store = require(join(root, 'lib', 'store.js'));
   const [set, got] = await store.run([['SET', 'k', 'v'], ['GET', 'k']]);
   check('the store works in memory without Upstash', set === 'OK' && got === 'v');

@@ -10481,3 +10481,9 @@ The Coach line now leads into what the test gives: "You get two things:", and th
 states and pseudo-elements set aside (hover, focus, `::before`, dark mode), matched something on any page, on a laptop
 and a phone, with the front page's card dialog open and closed. All 64 pages were screenshotted before and after, on
 a laptop and a phone, light and dark, the dialog included: 256 pictures, every one identical to the pixel.
+
+### The privacy page, held to what the server does (17 Dec 2026)
+
+From a review of the 16 Dec changes. The privacy page said the stats route keeps "a scrambled code of your IP address, for up to an hour", but its rate limit kept the plain address in memory until the map filled. `lib/ratelimit.js` `take()` now keys each bucket by an HMAC of the address with a salt made fresh each time the process starts (never stored or logged), and drops callers quiet for a whole window (an hour), whose buckets would be full again anyway. `clientKey()` is unchanged, since the proxied pages pass the real address on to app.psycheai.io. The selftest pins both and the page's sentence.
+
+The page also named "the sample report" among the pages passed through: the front page's pop-up loads the samples straight from app.psycheai.io, so it now says so, and names Psyche Sync and the character quizzes, which are passed through too. The front page's structured data no longer says the read comes from "Google" data (the upload version's Takeout): it is Instagram in Meta Muse, with WhatsApp chats and Facebook when added.
