@@ -1110,3 +1110,20 @@ html:not(.uploads-off) [data-uploads-off] { display: none !important; }
   .prod-badge-free { color: #86efac; background: color-mix(in srgb, #22c55e 18%, var(--bg-alt)); }
 }
 .nowrap { white-space: nowrap; }
+
+/* Psyche Party and Psyche Sync, the two friends-and-family products, side by side on a laptop (17 Dec 2026, asked by
+   Jared), each with its stats and one short grey paragraph, their buttons lined up at the bottom. */
+.insight-card .prod-duo { display: grid; gap: .75rem; margin-top: .75rem; }
+.insight-card .prod-duo .prod { margin-top: 0; display: flex; flex-direction: column; }
+.insight-card .prod-duo .prod-points { grid-template-columns: minmax(0, 1fr); }
+.insight-card .prod-duo .prod-points li.prod-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .4rem; }
+.insight-card .prod-duo .prod-stat { flex-direction: column; text-align: center; gap: .35rem; }
+.insight-card .prod-duo .prod-stat > span:last-child { font-size: .78rem; }
+.prod-blurb { margin: .85rem 0 0; font-size: .86rem; line-height: 1.5; color: var(--ink-soft); }
+.insight-card .prod-duo .prod > .prod-cta, .insight-card .prod-duo .prod > .prod-foot { margin-top: auto; padding-top: 0; }
+.insight-card .prod-duo .prod-blurb { margin-bottom: 1.15rem; }
+.insight-card .prod-duo .prod-foot { flex-direction: column; align-items: flex-start; }
+.insight-card .prod-duo .prod > .prod-cta { align-self: flex-start; }
+@media (min-width: 900px) { .insight-card .prod-duo { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+.prod-blurb b { color: var(--ink); font-weight: 650; }
