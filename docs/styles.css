@@ -856,14 +856,14 @@ html.has-report-open { overflow: hidden; }
 .pl-rays { stroke: var(--logo-2); fill: none; }
 .prod-logo-coach { --logo: #7b3fa0; }
 .prod-logo-party { --logo: #ea580c; --logo-2: #f59e0b; }
-.prod-logo-together { --logo: #b42c4f; --logo-2: #e0566b; }
+.prod-logo-together { --logo: #b42c4f; --logo-2: #b42c4f; }
 .prod-logo-pair { --logo: #2f6f53; --logo-2: #e5577a; }
 .prod-logo-sync { --logo: #2d5fa8; --logo-2: #6b8fd6; }
 .pl-ring { stroke: var(--logo); } .pl-ring-2 { stroke: var(--logo-2); }
 @media (prefers-color-scheme: dark) {
   .prod-logo-coach { --logo: #c79bec; }
   .prod-logo-party { --logo: #fb923c; --logo-2: #fcd34d; }
-  .prod-logo-together { --logo: #f08aa0; --logo-2: #f6a3b4; }
+  .prod-logo-together { --logo: #f08aa0; --logo-2: #f08aa0; }
   .prod-logo-pair { --logo: #7fd1a8; --logo-2: #f08cb0; }
   .prod-logo-sync { --logo: #8fb0ee; --logo-2: #b9cdf5; }
 }
