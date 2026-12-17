@@ -1,15 +1,15 @@
 ---
 title: "AI personality coach that already knows you | PsycheAI"
-description: "Psyche Coach is an AI coach in Meta Muse that has read your personality report, built from your own Instagram. Ask about your work, friendships and habits."
+description: "PsycheAI is an AI coach in Meta Muse that has read your personality report, built from your own Instagram. Ask about your work, friendships and habits."
 canonical: https://psycheai.io/ai-personality-coach
 author: "Jared, founder of PsycheAI"
 published: 2026-10-20
-updated: 2026-12-16
+updated: 2026-12-17
 ---
 
 # An AI coach that already knows you
 
-A coach is only as good as what they know about you. Psyche Coach starts with your Psyche Report, read from your own Instagram in Meta Muse, so you can skip the background and ask the real question.
+A coach is only as good as what they know about you. PsycheAI starts with your Psyche Report, read from your own Instagram in Meta Muse, so you can skip the background and ask the real question.
 
 ## What it knows
 
@@ -29,7 +29,7 @@ One of the sample report’s three patterns is *Bursts, then recovery*: posts in
 
 ## How it is different
 
-A general chatbot knows only what you type into it. Psyche Coach begins from a full personality study of your own behaviour, so its answers are tied to evidence about you, and it says when the evidence is thin.
+A general chatbot knows only what you type into it. PsycheAI begins from a full personality study of your own behaviour, so its answers are tied to evidence about you, and it says when the evidence is thin.
 
 ## Questions
 

@@ -4,7 +4,7 @@ description: "What ChatGPT knows when you ask it to tell you about yourself, wha
 canonical: https://psycheai.io/chatgpt-tell-me-about-myself
 author: "Jared, founder of PsycheAI"
 published: 2026-10-25
-updated: 2026-12-16
+updated: 2026-12-17
 ---
 
 # “ChatGPT, tell me about myself”
@@ -43,7 +43,7 @@ It can only be as accurate as what you have told it. It has no view of how you b
 
 ### Can I use both?
 
-Yes. ChatGPT is good for working through a problem; PsycheAI reads how you actually behave, and your Psyche Coach answers your questions about it.
+Yes. ChatGPT is good for working through a problem; PsycheAI reads how you actually behave, and PsycheAI answers your questions about it.
 
 ### Does PsycheAI use ChatGPT?
 

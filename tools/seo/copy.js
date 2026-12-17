@@ -1293,7 +1293,7 @@
       // One brand, four products (15 Dec 2026, asked by Jared; README "One brand, four products"): the welcome page's
       // products section, one box each, in this order, each with its own logo and colour.
       coach: {
-        title: 'Psyche Coach',
+        title: 'PsycheAI',
         tagline: 'Your personal coach that already knows you.',
         // Every box has the same shape (15 Dec 2026, asked by Jared): title and tagline, one big line, then its own part.
         // Laid out as the Instagram post "Your Card & Report" (7 Nov 2026; asked by Jared, 15 Dec 2026): the card
@@ -1315,12 +1315,12 @@
       pair: {
         title: 'Psyche Pair',
         badge: 'Coming soon',
-        tagline: 'Your personal matchmaker that understands you.',
+        tagline: 'Your personal matchmaker that understands your needs.',
         // Its edge (15 Dec 2026, asked by Jared): no swiping, about 3 minutes, from your own Instagram, matched by AI.
         // As psycheai-app builds it: weekly drops, up to two picks, 80%+ fit only (lib/weekly.js THRESHOLD).
         points: [
           ['🌱', 'No swiping. No burnout.', 'A few matches a week, each an 80%+ fit.'],
-          ['⏱', 'Ready in about 3 minutes.', 'One paste in Muse. No questionnaire, no interview.'],
+          ['⏱', 'Ready in about 3 minutes.', 'One paste in Muse, then a few quick questions.'],
           ['💘', 'Smart matching by AI.', 'Matched on how you really live, and told why you two fit.'],
         ],
       },
@@ -1372,7 +1372,6 @@
       // Psyche Party, above Psyche Together (9 Dec 2026, README "Psyche Party on the front page"): the game, in three lines.
       party: {
         title: 'Psyche Party',
-        badge: 'New',
         free: 'Free',
         // 9 Dec 2026 (asked by Jared): the tagline under the title, and the question names family too.
         tagline: 'The party game that\u2019s about you',
@@ -1392,7 +1391,6 @@
         // Free (16 Dec 2026, asked by Jared: PSYCHE_TOGETHER_PAID is 0 on app.psycheai.io). It was US$5 for both
         // (README "Psyche Together's price"); bring back a price badge here if payment is switched on again.
         free: 'Free',
-        badge: 'New',
         tagline: 'A relationship coach for the two of you.',
         hook: 'Couples who stay together turn towards each other\u2019s small bids 86% of the time. Couples who split: 33% (Gottman). What\u2019s your number?',
         // The triangle (16 Nov 2026): the three things it reads, at its corners.

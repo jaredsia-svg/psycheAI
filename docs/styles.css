@@ -1123,7 +1123,8 @@ html:not(.uploads-off) [data-uploads-off] { display: none !important; }
 .insight-card .prod-duo .prod > .prod-cta, .insight-card .prod-duo .prod > .prod-foot { margin-top: auto; padding-top: 0; }
 .insight-card .prod-duo .prod-blurb { margin-bottom: 1.15rem; }
 .insight-card .prod-duo .prod-foot { flex-direction: column; align-items: flex-start; }
-.insight-card .prod-duo .prod > .prod-cta { align-self: flex-start; }
+.insight-card .prod-duo .prod > .prod-cta { align-self: stretch; justify-content: center; padding: .72rem 1.25rem;
+  box-shadow: 0 6px 16px -10px color-mix(in srgb, var(--prod) 70%, transparent); }
 @media (min-width: 900px) { .insight-card .prod-duo { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
 .prod-blurb b { color: var(--ink); font-weight: 650; }

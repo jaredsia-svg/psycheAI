@@ -104,7 +104,7 @@
   window.addEventListener('resize', size);
 })();
 
-// The sample reports (Psyche Coach's and Psyche Together's) open in a pop-up over the page rather than a new
+// The sample reports (PsycheAI's and Psyche Together's) open in a pop-up over the page rather than a new
 // tab (asked by Jared, 16 Dec 2026). A click outside the report, the cross or Escape closes it. The links keep
 // their address, so without this script, or with a modifier key held, they open in a new tab as before.
 (function () {

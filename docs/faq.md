@@ -15,7 +15,7 @@ What PsycheAI is, what happens to your data, and what it costs.
 
 ### What is PsycheAI?
 
-A personal AI coach that already knows you, made from your own Instagram in Meta Muse. It has four products: Psyche Coach, your Psyche Card and Report, to understand yourself better; Psyche Party, a party game about you and your friends; Psyche Together, a relationship coach for the two of you; and Psyche Pair, a personal matchmaker, coming soon. No quiz: it is not a test and not a diagnosis.
+A personal AI coach that already knows you, made from your own Instagram in Meta Muse. It has four products: PsycheAI, your Psyche Card and Report, to understand yourself better; Psyche Party, a party game about you and your friends; Psyche Together, a relationship coach for the two of you; and Psyche Pair, a personal matchmaker, coming soon. No quiz: it is not a test and not a diagnosis.
 
 ### How do I start?
 

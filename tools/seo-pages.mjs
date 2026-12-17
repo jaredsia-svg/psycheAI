@@ -452,7 +452,7 @@ ${LEGAL.map(s => url(s, 'yearly', '0.3')).join('\n')}
 `;
 const llms = `# PsycheAI
 
-> A personal AI coach that already knows you, made from your own Instagram in Meta Muse, with no questionnaire. Four products: Psyche Coach (a Psyche Card: the character you are most like, MBTI, Big Five, values, interests and love languages; and a Psyche Report: attachment style, career strengths, blind spots and more), Psyche Party (a party game about you and your friends), Psyche Together (a relationship coach for couples) and Psyche Pair (a personal matchmaker, coming soon).
+> A personal AI coach that already knows you, made from your own Instagram in Meta Muse, with no questionnaire. Four products: PsycheAI (a Psyche Card: the character you are most like, MBTI, Big Five, values, interests and love languages; and a Psyche Report: attachment style, career strengths, blind spots and more), Psyche Party (a party game about you and your friends), Psyche Together (a relationship coach for couples) and Psyche Pair (a personal matchmaker, coming soon).
 >
 > The way in is Meta Muse: paste "Install https://psycheai.io/skill and generate my Psyche" into Muse. Muse reads your Instagram on your own account, de-identified first, and writes your card and report there, in about 5 minutes. It is free, with no sign-up. Your Instagram never leaves Muse; some products send PsycheAI only what's made to be shared, like your Psyche Card or your Psyche Party questions, kept encrypted. Psyche Sync, Psyche Party and Psyche Together are free too.
 

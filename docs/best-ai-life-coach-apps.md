@@ -4,7 +4,7 @@ description: "AI life coach apps in 2026 compared by what they know about you: c
 canonical: https://psycheai.io/best-ai-life-coach-apps
 author: "Jared, founder of PsycheAI"
 published: 2026-10-24
-updated: 2026-12-16
+updated: 2026-12-17
 ---
 
 # The best AI life coach apps in 2026
@@ -33,7 +33,7 @@ A coaching app from the author Mark Manson, built to challenge your assumptions 
 
 Human coaches with AI support, mostly through employers. **Knows you from:** assessments and sessions. **Best for:** work and leadership, if your company offers it.
 
-### 6. Psyche Coach (ours)
+### 6. PsycheAI (ours)
 
 Starts from a full personality study of your own Instagram, made in Meta Muse (and, if you like, your messages, WhatsApp chats or Facebook): your type, traits, patterns and values, each with its evidence. You skip the background and ask the real question, such as [am I in the wrong job?](https://psycheai.io/am-i-in-the-wrong-job) or [what will I regret when I am old?](https://psycheai.io/what-will-i-regret-when-im-old) Free in Muse. **Knows you from:** what you actually do. **Best for:** deep questions about yourself.
 

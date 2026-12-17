@@ -10507,3 +10507,12 @@ had synced), which stopped being true, so both now say what Psyche Sync sends an
 lines, locked under keys that travel only after the # in the Sync's links; picks as option numbers; an invite open for 7 days;
 the result on its page for 24 hours and the locked copy until both Muse workspaces have kept it or 30 days pass; no account
 IDs. The FAQ's "How does Psyche Sync work?" describes the quiz each way.
+
+## Front page: PsycheAI, not Psyche Coach, and the products' boxes tidied (17 Dec 2026, asked by Jared)
+
+- *PsycheAI, not Psyche Coach.* The first product is labelled PsycheAI everywhere a reader sees it: the front page's box and its pillar, the FAQ, llms.txt and the guides (from `tools/seo/`). Entries above that say Psyche Coach are history.
+- *No "New" pills.* Psyche Party, Psyche Sync and Psyche Together lose the New badge (the page and `tools/seo/copy.js`).
+- *Psyche Party says it's played live.* Its paragraph opens "A party game you play live, together: everyone answers on their own phone as the hot seat goes round the table.", so it isn't mistaken for something done apart, as Psyche Sync is.
+- *Psyche Sync's stats.* "Anytime, no need to be together" became "~5 minutes" (one quiz of 10 questions), with a timer icon; "10 questions each" got a question-mark icon. Its button, "Get PsycheAI in Muse", goes to the bottom card, "Get your Psyche in Muse to get started" (`#muse-cta`), where the install line and the steps are.
+- *The two buttons.* In the Party and Sync row both buttons span their box, centred, with a lighter shadow, so they line up at the foot of each box instead of sitting at different widths on the left.
+- *Psyche Pair.* The pillar reads "Meet your most compatible match" (was "Find the love of your life"); the box's tagline is "Your personal matchmaker that understands your needs."; and "No questionnaire, no interview" became "One paste in Muse, then a few quick questions", because Pair asks a few questions that can't be read (stated-only answers such as religion and drinking).
