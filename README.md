@@ -10517,6 +10517,6 @@ IDs. The FAQ's "How does Psyche Sync work?" describes the quiz each way.
 - *The two buttons.* In the Party and Sync row both buttons span their box, centred, with a lighter shadow, so they line up at the foot of each box instead of sitting at different widths on the left.
 - *Psyche Pair.* The pillar reads "Meet your most compatible match" (was "Find the love of your life"); the box's tagline is "Your personal matchmaker that understands your needs."; and "No questionnaire, no interview" became "One paste in Muse, then a few quick questions", because Pair asks a few questions that can't be read (stated-only answers such as religion and drinking).
 
-## Psyche Together's mark: a heart (17 Dec 2026, asked by Jared)
+## Psyche Together's mark: a heart at the centre (17 Dec 2026, asked by Jared)
 
-"Can we change psyche together logo to be a heart shape in the psycheai logo? Same colour … same colour red per the main page." On the front page, Psyche Together's mark kept the PsycheAI orbits with two linked rings at its top right. The rings are now a heart, the same shape as Psyche Pair's (`pl-mark`), in the same red as the orbits: `--logo-2` for `.prod-logo-together` is now `--logo` (#b42c4f, and #f08aa0 in dark mode).
+"Can we change psyche together logo to be a heart shape in the psycheai logo? Same colour", then "Heart inside the logo instead of the dot. It needs to look different from psyche pair." On the front page, Psyche Together's mark is the PsycheAI orbits with a heart at the centre in place of the dot (`pl-heart`), in the same red as the orbits (#b42c4f, #f08aa0 in dark mode). The two linked rings at its top right are gone. Psyche Pair's heart sits outside the orbits at the top right, in pink, so the two marks stay distinct.
