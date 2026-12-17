@@ -10498,3 +10498,12 @@ Psyche Sync gets its own box, between Psyche Party and Psyche Together, with its
 
 
 **Side by side with Psyche Party (17 Dec 2026, asked by Jared).** On a laptop, Psyche Party and Psyche Sync share a row (`.prod-duo`), Party on the left: they're the two friends-and-family products. Each box keeps its stats, and its two points became one short grey paragraph, so the half-width boxes stay short; the buttons line up at the bottom. Sync's "tap Sync with a friend" note moved into its paragraph for that. On a phone they stack, as before.
+
+## The old Sync removed: the Muse pages (17 Dec 2026)
+
+app.psycheai.io removed the old Sync (its README "The old Sync removed"): Psyche Sync is the only Sync. The Muse privacy page and
+the Muse docs described the old one (a card kept under your Sync link's code until you made a new link, and which account IDs
+had synced), which stopped being true, so both now say what Psyche Sync sends and keeps: your quiz, first name and card's few
+lines, locked under keys that travel only after the # in the Sync's links; picks as option numbers; an invite open for 7 days;
+the result on its page for 24 hours and the locked copy until both Muse workspaces have kept it or 30 days pass; no account
+IDs. The FAQ's "How does Psyche Sync work?" describes the quiz each way.

@@ -4,7 +4,7 @@ description: "Answers about PsycheAI: what it is, its four products, what happen
 canonical: https://psycheai.io/faq
 author: "Jared, founder of PsycheAI"
 published: 2026-10-12
-updated: 2026-12-16
+updated: 2026-12-17
 ---
 
 # Frequently asked questions
@@ -51,7 +51,7 @@ It is AI reading patterns in your own words over years, not a lab test. Adding y
 
 ### How does Psyche Sync work?
 
-Send a connection your Sync link. They paste it into their own Muse, and you both see what clicks between you, where you differ and how to get on better. For friends, family or anyone close, never romance.
+Start one in Muse and send a friend the invite. You each take a 10-question quiz about the other, then see how well you know each other and how you two sync: what clicks, where you differ and how to get on better. For friends, family or anyone close, never romance.
 
 ### Can PsycheAI see my Psyche Party questions?
 
