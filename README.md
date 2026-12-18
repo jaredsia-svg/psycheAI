@@ -10524,3 +10524,6 @@ IDs. The FAQ's "How does Psyche Sync work?" describes the quiz each way.
 ## Psyche Sync's blurb matches the product (17 Dec 2026, asked by Jared)
 
 The front page's Psyche Sync box said Muse writes the questions "from your Psyche" and that you get "how you two click". Since 17 Dec a Sync's questions are written from their Instagram, as a party's are, and its section is "How you two sync". The blurb now says both. The button stays "Get PsycheAI in Muse": a Sync starts in Muse (it needs a Psyche, and Muse writes the questions), so there is no Sync page to start from on the site; a friend's invite opens the Sync's own page.
+
+## Psyche Sync described as how in sync you are (18 Dec 2026, asked by Jared)
+The front page's Psyche Sync box and the FAQ describe it as how in sync two people are, where they align, where they differ and how to grow closer, with a quick round on how well they know each other, not as a quiz about each other. The stat "10 questions each" became "20 friends an invite", and the button named is "Start Psyche Sync with a friend", as the Muse menu now has it first.
