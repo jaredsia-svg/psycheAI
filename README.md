@@ -10527,3 +10527,6 @@ The front page's Psyche Sync box said Muse writes the questions "from your Psych
 
 ## Psyche Sync described as how in sync you are (18 Dec 2026, asked by Jared)
 The front page's Psyche Sync box and the FAQ describe it as how in sync two people are, where they align, where they differ and how to grow closer, with a quick round on how well they know each other, not as a quiz about each other. The stat "10 questions each" became "20 friends an invite", and the button named is "Start Psyche Sync with a friend", as the Muse menu now has it first.
+
+## Muse privacy: a Sync stays on its page (18 Dec 2026)
+The app now keeps a finished Psyche Sync on its page, locked so only the two people can open it, until either removes it, or a year after either last opened it (it used to close after 24 hours). `docs/muse-privacy.html` says so; a Sync not finished still goes after 30 days.
