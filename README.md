@@ -10530,3 +10530,6 @@ The front page's Psyche Sync box and the FAQ describe it as how in sync two peop
 
 ## Muse privacy: a Sync stays on its page (18 Dec 2026)
 The app now keeps a finished Psyche Sync on its page, locked so only the two people can open it, until either removes it, or a year after either last opened it (it used to close after 24 hours). `docs/muse-privacy.html` says so; a Sync not finished still goes after 30 days.
+
+## Muse privacy: the Sync in Muse (19 Dec 2026)
+app.psycheai.io release 465 (its README "The Sync in Muse") locks what Muse writes for a Sync so only the two Muses can open it, and the Sync's page shows only the quiz and both scores. The Muse privacy page now says so: the full Sync opens only in your two Muses, under My Syncs, never on its page; the server still holds it locked until either removes it, or a year after either last opened it. It also says that anyone with a Sync invite link can open that person's quiz and card, that a Sync written before 19 December 2026 still shows in full on its page, and that a read keeps a longer list of 15 to 30 interests, never shown in the report, which goes only into a Sync, locked. This supersedes "Muse privacy: a Sync stays on its page".
