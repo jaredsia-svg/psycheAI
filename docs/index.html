@@ -1,131 +1,213 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Kindred — compatibility, decoded</title>
-  <link rel="stylesheet" href="styles.css">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💞</text></svg>">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PsycheAI – Psyche personality test and AI coach</title>
+<meta name="description" content="The Psyche AI personality test reads your Instagram in Meta Muse, no quiz: MBTI, attachment style, career strengths and blind spots. Free.">
+<!-- One address for everything: psycheai.io, whichever host served the page. -->
+<link rel="canonical" href="https://psycheai.io/">
+<meta name="theme-color" content="#7b3fa0">
+<!-- What a pasted link shows in WhatsApp, iMessage, Instagram DMs, X, LinkedIn
+     and Slack — including the compatibility links people send each other.
+     Drawn by promo/og.mjs. -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="PsycheAI">
+<meta property="og:url" content="https://psycheai.io/">
+<meta property="og:title" content="PsycheAI – Your personal AI coach that already knows you">
+<meta property="og:description" content="A full personality study from your Instagram, made in Meta Muse. No questions asked: MBTI, attachment style, career strengths and blind spots. Free.">
+<meta property="og:image" content="https://psycheai.io/media/og-card.jpg?v=4">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Your personal AI coach that already knows you. A sample Psyche Card: most like Mulan, with MBTI, Big Five, values, interests and love languages">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="PsycheAI – Your personal AI coach that already knows you">
+<meta name="twitter:description" content="Your personal AI coach that already knows you, built from your Instagram in Meta Muse. Free.">
+<meta name="twitter:image" content="https://psycheai.io/media/og-card.jpg?v=4">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="media/apple-touch-icon.png">
+<!-- Structured data for search: what the site is, what it costs, and the FAQ.
+     A data block, never executed, so the page's script-src policy does not apply. -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "PsycheAI",
+      "alternateName": ["Psyche AI", "Psyche personality test"],
+      "url": "https://psycheai.io/",
+      "applicationCategory": "LifestyleApplication",
+      "operatingSystem": "Any (web browser)",
+      "description": "A personality analysis read from your own Instagram in Meta Muse (with WhatsApp chats and Facebook if you add them), with no questionnaire: MBTI, Big Five, love languages, values, interests and the character you are most like, plus Psyche Sync: how in sync you are with your friends, and Ask PsycheAI: an AI coach that answers from your own report.",
+      "offers": [
+        { "@type": "Offer", "name": "Psyche Card and Psyche Report, in Meta Muse", "price": "0", "priceCurrency": "USD" }
+      ]
+    },
+    {
+      "@type": "Organization",
+      "name": "PsycheAI",
+      "url": "https://psycheai.io/",
+      "logo": "https://psycheai.io/media/icon-512.png",
+      "sameAs": ["https://www.instagram.com/psycheai.io/"]
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="styles.css">
+<!-- favicon.ico (16, 32 and 48px) for crawlers, search results and browsers
+     without SVG icons, which also ask for /favicon.ico on their own; the SVG
+     below wins wherever it is supported. -->
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 140 140' fill='none' stroke='%237b3fa0' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'><path d='M12 70C12 56.745 37.967 46 70 46C102.033 46 128 56.745 128 70C128 83.255 102.033 94 70 94C37.967 94 12 83.255 12 70Z'/><path d='M46 70C46 37.967 56.745 12 70 12C83.255 12 94 37.967 94 70C94 102.033 83.255 128 70 128C56.745 128 46 102.033 46 70Z'/><path d='M41 19.771C52.479 13.143 74.768 30.259 90.785 58C106.801 85.741 110.479 113.602 99 120.229C87.521 126.857 65.232 109.741 49.215 82C33.199 54.259 29.521 26.398 41 19.771Z'/><circle cx='70' cy='70' r='11' fill='%237b3fa0' stroke='none'/></svg>">
 </head>
 <body>
+
+<!-- The front page, static (16 Dec 2026, README "Muse only: the upload version removed"): everything is made in
+     Meta Muse, so the page is plain HTML. copybutton.js copies the prompt; front.js steps the deck of sample cards. -->
 <nav class="nav">
-  <a class="brand" href="#" data-nav="home">💞 Kindred</a>
+  <a class="brand" href="/">
+    <svg class="brand-mark" viewBox="0 0 140 140" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M12 70C12 56.745 37.967 46 70 46C102.033 46 128 56.745 128 70C128 83.255 102.033 94 70 94C37.967 94 12 83.255 12 70Z"></path>
+      <path d="M46 70C46 37.967 56.745 12 70 12C83.255 12 94 37.967 94 70C94 102.033 83.255 128 70 128C56.745 128 46 102.033 46 70Z"></path>
+      <path d="M41 19.771C52.479 13.143 74.768 30.259 90.785 58C106.801 85.741 110.479 113.602 99 120.229C87.521 126.857 65.232 109.741 49.215 82C33.199 54.259 29.521 26.398 41 19.771Z"></path>
+      <circle cx="70" cy="70" r="11" fill="currentColor" stroke="none"></circle>
+    </svg>
+    <span>PsycheAI</span>
+  </a>
   <div class="nav-links">
-    <a href="#" data-nav="dashboard">My profile</a>
-    <a href="#" data-nav="scan">Scan a match</a>
+    <a href="/faq" id="nav-about">FAQ</a>
   </div>
 </nav>
 <main class="container">
-
-  <!-- Welcome -->
-  <section id="view-welcome" class="view" hidden>
-    <div class="hero">
-      <h1>Know your chemistry <span class="accent">before the first date</span></h1>
-      <p class="lede">
-        Kindred builds a rich personality profile from your online presence and a science-informed
-        questionnaire — then turns it into a personal QR code. Scan someone else's code and get an
-        instant, honest read on your romantic compatibility, with practical advice on how to be
-        great together. Everything runs in your browser: your answers never leave your device.
-      </p>
-      <div class="cta-row">
-        <button class="btn btn-lg" data-nav="edit">Create my profile</button>
+<section id="view-welcome" class="view">
+  <header class="hero">
+    <svg class="hero-mark" viewBox="0 0 140 140" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+      <defs>
+        <linearGradient id="hero-mark-gradient" x1="0" y1="0" x2="1" y2="1">
+          <stop class="hero-mark-from" offset="0"></stop>
+          <stop class="hero-mark-to" offset="1"></stop>
+        </linearGradient>
+      </defs>
+      <path d="M12 70C12 56.745 37.967 46 70 46C102.033 46 128 56.745 128 70C128 83.255 102.033 94 70 94C37.967 94 12 83.255 12 70Z"></path>
+      <path d="M46 70C46 37.967 56.745 12 70 12C83.255 12 94 37.967 94 70C94 102.033 83.255 128 70 128C56.745 128 46 102.033 46 70Z"></path>
+      <path d="M41 19.771C52.479 13.143 74.768 30.259 90.785 58C106.801 85.741 110.479 113.602 99 120.229C87.521 126.857 65.232 109.741 49.215 82C33.199 54.259 29.521 26.398 41 19.771Z"></path>
+      <circle cx="70" cy="70" r="11" stroke="none"></circle>
+    </svg>
+    <div class="hero-top">
+      <p class="hero-eyebrow"><b>Free</b> In Meta Muse · from your own Instagram</p>
+      <h1>Your personal AI coach<br><span class="accent">that already knows you.</span></h1>
+      <div class="muse-prompt" id="muse-start">
+        <p class="muse-prompt-head">Start here: paste this into Muse</p>
+        <div class="muse-prompt-row">
+          <pre class="paste" id="hero-prompt" data-copy-by="hero-copy" title="Tap to copy">Install https://psycheai.io/skill and generate my Psyche</pre>
+          <button class="btn" type="button" id="hero-copy" data-copy="hero-prompt" data-done="Copied ✓">Copy</button>
+        </div>
+        <p class="muse-prompt-note">Tap <b>Always allow this site</b> · ~5 minutes</p>
+      </div>
+      <ol class="pillars">
+        <li class="pillar"><span class="pillar-num" aria-hidden="true">01</span><span class="pillar-body"><b>Understand yourself better</b>
+          <span class="pillar-products"><a class="pn pn-coach" href="#p-coach">PsycheAI</a></span></span></li>
+        <li class="pillar"><span class="pillar-num" aria-hidden="true">02</span><span class="pillar-body"><b>Build stronger bonds with loved ones</b>
+          <span class="pillar-products"><a class="pn pn-party" href="#p-party">Psyche Party</a><a class="pn pn-sync" href="#p-sync">Psyche Sync</a><a class="pn pn-together" href="#p-together">Psyche Together</a></span></span></li>
+        <li class="pillar"><span class="pillar-num" aria-hidden="true">03</span><span class="pillar-body"><b>Meet your most compatible match</b>
+          <span class="pillar-products"><a class="pn pn-pair" href="#p-pair">Psyche Pair</a><span class="pn-soon">Coming soon</span></span></span></li>
+      </ol>
+    </div>
+  </header>
+  <div class="card insight-card">
+    <div class="insight-card-head">
+      <h2>What PsycheAI does for you</h2>
+    </div>
+    <div data-insights=""><div class="prod prod-coach" id="p-coach"><div class="prod-head"><span class="prod-logo"><svg class="prod-logo-svg prod-logo-coach" viewBox="0 0 140 140" aria-hidden="true" focusable="false"><g transform="translate(7 7) scale(.9)"><g class="pl-orbits" fill="none" stroke-width="7" stroke-linecap="round"><path d="M12 70C12 56.745 37.967 46 70 46C102.033 46 128 56.745 128 70C128 83.255 102.033 94 70 94C37.967 94 12 83.255 12 70Z"></path><path d="M46 70C46 37.967 56.745 12 70 12C83.255 12 94 37.967 94 70C94 102.033 83.255 128 70 128C56.745 128 46 102.033 46 70Z"></path><path d="M41 19.771C52.479 13.143 74.768 30.259 90.785 58C106.801 85.741 110.479 113.602 99 120.229C87.521 126.857 65.232 109.741 49.215 82C33.199 54.259 29.521 26.398 41 19.771Z"></path></g><circle class="pl-core" cx="70" cy="70" r="12"></circle></g></svg></span><div><h3>PsycheAI <span class="prod-badge prod-badge-free">Free in Muse</span></h3><p class="prod-tag">Your personal coach that already knows you.</p></div></div><p class="coach-lede"><b>A detailed personality test, with no questions asked.</b> Your MBTI, Big Five, attachment style, love languages and more, read from years of your own Instagram instead of a quiz you answer. You get two things:</p><div class="insight-free coach-body"><div class="insight-deck-wrap"><p class="coach-label">Psyche Card <small>· to share</small></p><div class="insight-deck" id="insight-deck" role="group" aria-roledescription="carousel" aria-label="Sample Psyche Cards"><button type="button" class="insight-preview is-front" data-card="0" data-pos="0" tabindex="0" aria-hidden="false" aria-label="Open Emily Carter’s sample Psyche Card full screen"><span class="insight-preview-frame"><img src="media/cards/emily-carter.webp" alt="Emily Carter’s sample Psyche Card" width="1080" height="1920" decoding="async"></span><span class="insight-preview-expand" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"></path></svg></span></button><button type="button" class="insight-preview" data-card="1" data-pos="1" tabindex="-1" aria-hidden="true" aria-label="Open Lucas Moreau’s sample Psyche Card full screen"><span class="insight-preview-frame"><img src="media/cards/lucas-moreau.webp" alt="Lucas Moreau’s sample Psyche Card" width="1080" height="1920" decoding="async"></span><span class="insight-preview-expand" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"></path></svg></span></button><button type="button" class="insight-preview" data-card="2" data-pos="rest" tabindex="-1" aria-hidden="true" aria-label="Open Sofia Reyes’s sample Psyche Card full screen"><span class="insight-preview-frame"><img src="media/cards/sofia-reyes.webp" alt="Sofia Reyes’s sample Psyche Card" width="1080" height="1920" loading="lazy" decoding="async"></span><span class="insight-preview-expand" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"></path></svg></span></button><button type="button" class="insight-preview" data-card="3" data-pos="rest" tabindex="-1" aria-hidden="true" aria-label="Open Daniel Okafor’s sample Psyche Card full screen"><span class="insight-preview-frame"><img src="media/cards/daniel-okafor.webp" alt="Daniel Okafor’s sample Psyche Card" width="1080" height="1920" loading="lazy" decoding="async"></span><span class="insight-preview-expand" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"></path></svg></span></button><button type="button" class="insight-preview" data-card="4" data-pos="prev" tabindex="-1" aria-hidden="true" aria-label="Open Maya Ibrahim’s sample Psyche Card full screen"><span class="insight-preview-frame"><img src="media/cards/maya-ibrahim.webp" alt="Maya Ibrahim’s sample Psyche Card" width="1080" height="1920" decoding="async"></span><span class="insight-preview-expand" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"></path></svg></span></button></div><div class="insight-deck-nav"><button type="button" class="insight-deck-step" data-deck-step="-1" aria-label="Previous card"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></button><span class="insight-deck-dots" id="insight-deck-dots" aria-hidden="true"><i class="is-on"></i><i></i><i></i><i></i><i></i></span><button type="button" class="insight-deck-step" data-deck-step="1" aria-label="Next card"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg></button></div></div><div class="coach-report"><p class="coach-label">Psyche Report <small>· just for you, 5 parts</small></p><ol class="coach-parts"><li><span class="coach-num" aria-hidden="true">1</span><span><b>Who you are</b><span>Patterns · MBTI &amp; Big Five · Wellbeing</span></span></li><li><span class="coach-num" aria-hidden="true">2</span><span><b>What drives you</b><span>Motivators · Interests · Values</span></span></li><li><span class="coach-num" aria-hidden="true">3</span><span><b>How you connect</b><span>Love languages · Attachment · Who suits you</span></span></li><li><span class="coach-num" aria-hidden="true">4</span><span><b>How you work</b><span>Work style · Career fit · Next moves</span></span></li><li><span class="coach-num" aria-hidden="true">5</span><span><b>Putting it together</b><span>Your plan to grow</span></span></li></ol><ul class="coach-purpose"><li><b>Psyche Card</b> is made to share. Post it or send it to friends.</li><li><b>Psyche Report</b> is just for you. The full read, with the evidence behind every finding.</li></ul><p class="coach-also">Then ask your coach anything about yourself, or sync with a friend.</p><a class="prod-cta" id="insight-sample" href="/muse-sample" target="_blank" rel="noopener" data-report="https://app.psycheai.io/sample" data-report-title="A sample Psyche Report">See a sample report →</a></div></div></div><div class="prod-duo"><div class="prod prod-party" id="p-party"><div class="prod-head"><span class="prod-logo"><svg class="prod-logo-svg prod-logo-party" viewBox="0 0 140 140" aria-hidden="true" focusable="false"><g transform="translate(4 22) scale(.8)"><g class="pl-orbits" fill="none" stroke-width="7" stroke-linecap="round"><path d="M12 70C12 56.745 37.967 46 70 46C102.033 46 128 56.745 128 70C128 83.255 102.033 94 70 94C37.967 94 12 83.255 12 70Z"></path><path d="M46 70C46 37.967 56.745 12 70 12C83.255 12 94 37.967 94 70C94 102.033 83.255 128 70 128C56.745 128 46 102.033 46 70Z"></path><path d="M41 19.771C52.479 13.143 74.768 30.259 90.785 58C106.801 85.741 110.479 113.602 99 120.229C87.521 126.857 65.232 109.741 49.215 82C33.199 54.259 29.521 26.398 41 19.771Z"></path></g><circle class="pl-core" cx="70" cy="70" r="12"></circle></g><g class="pl-rays" stroke-width="9" stroke-linecap="round"><path d="M108 36L119 22"></path><path d="M116 48L133 43"></path><path d="M97 27L98 10"></path></g></svg></span><div><h3>Psyche Party <span class="prod-badge prod-badge-free">Free</span></h3><p class="prod-tag">The party game that’s about you</p></div></div><ul class="prod-points"><li class="prod-stats"><span class="prod-stat"><span class="prod-icon" aria-hidden="true"><svg class="line-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="9" cy="8" r="3.5"></circle><path d="M2 20c0-3.5 3-5.5 7-5.5s7 2 7 5.5M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.8c2.4.7 4 2.5 4 5.2"></path></svg></span><span><b>2–20+</b> players</span></span><span class="prod-stat"><span class="prod-icon" aria-hidden="true"><svg class="line-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="13" r="8"></circle><path d="M12 9v4l2.5 2M10 2h4"></path></svg></span><span><b>~30</b> minutes</span></span><span class="prod-stat"><span class="prod-icon" aria-hidden="true"><svg class="line-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="8" width="18" height="4" rx="1"></rect><path d="M5 12v9h14v-9M12 8v13M12 8C10 4 6 4 6 6.5S10 8 12 8zM12 8c2-4 6-4 6-1.5S14 8 12 8z"></path></svg></span><span><b>Free</b> best with Muse &amp; IG</span></span></li></ul><p class="prod-blurb">A party game you play live, together: everyone answers on their own phone as the hot seat goes round the table. Every question comes from your own Instagram, so you see who really knows you, and learn what you never knew about your friends and family.</p><a class="prod-cta" href="https://psycheai.io/party" target="_blank" rel="noopener">Start a Psyche Party →</a></div><div class="prod prod-sync" id="p-sync"><div class="prod-head"><span class="prod-logo"><svg class="prod-logo-svg prod-logo-sync" viewBox="0 0 140 140" aria-hidden="true" focusable="false"><g fill="none" stroke-width="9"><circle class="pl-ring" cx="52" cy="70" r="34"></circle><circle class="pl-ring-2" cx="88" cy="70" r="34"></circle></g><circle class="pl-core" cx="70" cy="70" r="9"></circle></svg></span><div><h3>Psyche Sync <span class="prod-badge prod-badge-free">Free</span></h3><p class="prod-tag">How in sync you two are, and how to grow closer.</p></div></div><ul class="prod-points"><li class="prod-stats"><span class="prod-stat"><span class="prod-icon" aria-hidden="true"><svg class="line-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="9" cy="8" r="3.5"></circle><path d="M2 20c0-3.5 3-5.5 7-5.5s7 2 7 5.5M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.8c2.4.7 4 2.5 4 5.2"></path></svg></span><span><b>2</b> people</span></span><span class="prod-stat"><span class="prod-icon" aria-hidden="true"><svg class="line-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="9" cy="8" r="3.5"></circle><path d="M2 20c0-3.5 3-5.5 7-5.5s7 2 7 5.5M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.8c2.4.7 4 2.5 4 5.2"></path></svg></span><span><b>20</b> friends an invite</span></span><span class="prod-stat"><span class="prod-icon" aria-hidden="true"><svg class="line-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="13" r="8"></circle><path d="M12 9v4l2.5 2M10 2h4"></path></svg></span><span><b>~5</b> minutes</span></span></li></ul><p class="prod-blurb">See how in sync you are with a friend: where you align, where you differ, and how to grow closer, from both your Instagrams. A quick round on how well you know each other adds to your Sync score. In PsycheAI, tap <b>Start Psyche Sync with a friend</b> to invite up to 20 people.</p><a class="prod-cta" href="#muse-cta">Get PsycheAI in Muse →</a></div></div><div class="prod prod-together insight-together" id="p-together"><div class="prod-head"><span class="prod-logo"><svg class="prod-logo-svg prod-logo-together" viewBox="0 0 140 140" aria-hidden="true" focusable="false"><g transform="translate(4 22) scale(.8)"><g class="pl-orbits" fill="none" stroke-width="7" stroke-linecap="round"><path d="M12 70C12 56.745 37.967 46 70 46C102.033 46 128 56.745 128 70C128 83.255 102.033 94 70 94C37.967 94 12 83.255 12 70Z"></path><path d="M46 70C46 37.967 56.745 12 70 12C83.255 12 94 37.967 94 70C94 102.033 83.255 128 70 128C56.745 128 46 102.033 46 70Z"></path><path d="M41 19.771C52.479 13.143 74.768 30.259 90.785 58C106.801 85.741 110.479 113.602 99 120.229C87.521 126.857 65.232 109.741 49.215 82C33.199 54.259 29.521 26.398 41 19.771Z"></path></g><path class="pl-core pl-heart" d="M70 78.3L60.6 68.9A5.9 5.9 0 0 1 70 61.7A5.9 5.9 0 0 1 79.4 68.9Z"></path></g></svg></span><div><h3>Psyche Together <span class="prod-badge prod-badge-free">Free</span></h3><p class="prod-tag">A relationship coach for the two of you.</p></div></div><div class="it-body"><div class="it-tri" role="group" aria-label="Both Psyches, Your chat, Questions"><svg class="it-tri-lines" viewBox="0 0 280 250" aria-hidden="true" focusable="false"><polygon points="140,52 52,198 228,198"></polygon></svg><div class="it-node it-node-0"><span class="it-dot" aria-hidden="true"><svg class="line-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5zM5 19.5A1.5 1.5 0 0 0 6.5 21H19v-3"></path></svg></span><b>Both Psyches</b><span>who you are</span></div><div class="it-node it-node-1"><span class="it-dot" aria-hidden="true"><svg class="line-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 12a8 8 0 0 1-11.6 7.1L3 21l1.9-6.4A8 8 0 1 1 21 12z"></path></svg></span><b>Your chat</b><span>what you say</span></div><div class="it-node it-node-2"><span class="it-dot" aria-hidden="true"><svg class="line-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="5" y="3" width="14" height="18" rx="2"></rect><path d="M9 3v18M12 8h4M12 12h4"></path></svg></span><b>Questions</b><span>how it feels</span></div><p class="it-mid"><span>Agree: a strength</span><span>Differ: a blind spot</span></p></div><div class="it-chapters"><p class="it-chapters-title">Your read, in five chapters</p><ol><li><span class="it-num" aria-hidden="true">01</span><div><b>Care &amp; Connection</b><span>Appreciation, love languages, everyday bids, closeness</span></div></li><li><span class="it-num" aria-hidden="true">02</span><div><b>Living together</b><span>Fairness, daily rhythm, shared interests</span></div></li><li><span class="it-num" aria-hidden="true">03</span><div><b>Shared meaning</b><span>Values, big decisions, the future you each hope for</span></div></li><li><span class="it-num" aria-hidden="true">04</span><div><b>Attachment &amp; Commitment</b><span>How each of you attaches, and how secure you feel</span></div></li><li><span class="it-num" aria-hidden="true">05</span><div><b>Conflict &amp; Repair</b><span>What you disagree about, your cycle, how you repair</span></div></li></ol></div></div><div class="prod-foot"><a class="prod-cta" href="https://app.psycheai.io/together/sample" target="_blank" rel="noopener" data-report="https://app.psycheai.io/together/sample" data-report-title="A sample Psyche Together report">See a sample report →</a><p class="prod-note">Backed by research, with a 28-day plan and a check-in 4 weeks later. About 2 minutes each, in your own Muse. Coaching, not counselling.</p></div></div><div class="prod prod-pair" id="p-pair"><div class="prod-head"><span class="prod-logo"><svg class="prod-logo-svg prod-logo-pair" viewBox="0 0 140 140" aria-hidden="true" focusable="false"><g transform="translate(4 22) scale(.8)"><g class="pl-orbits" fill="none" stroke-width="7" stroke-linecap="round"><path d="M12 70C12 56.745 37.967 46 70 46C102.033 46 128 56.745 128 70C128 83.255 102.033 94 70 94C37.967 94 12 83.255 12 70Z"></path><path d="M46 70C46 37.967 56.745 12 70 12C83.255 12 94 37.967 94 70C94 102.033 83.255 128 70 128C56.745 128 46 102.033 46 70Z"></path><path d="M41 19.771C52.479 13.143 74.768 30.259 90.785 58C106.801 85.741 110.479 113.602 99 120.229C87.521 126.857 65.232 109.741 49.215 82C33.199 54.259 29.521 26.398 41 19.771Z"></path></g><circle class="pl-core" cx="70" cy="70" r="12"></circle></g><path class="pl-mark" d="M117 44C100 34 97 20 106 14C111 11 116 13 117 18C118 13 123 11 128 14C137 20 134 34 117 44Z"></path></svg></span><div><h3>Psyche Pair <span class="prod-badge prod-badge-soon">Coming soon</span></h3><p class="prod-tag">Your personal matchmaker that understands your needs.</p></div></div><ul class="prod-points"><li><span class="prod-icon" aria-hidden="true"><svg class="line-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 21v-8M12 13C12 9 9 6 4 6c0 4 3 7 8 7zM12 11c0-3 2-6 7-6 0 3-2 6-7 6z"></path></svg></span><span><b>No swiping. No burnout.</b> A few matches a week, each an 80%+ fit.</span></li><li><span class="prod-icon" aria-hidden="true"><svg class="line-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="13" r="8"></circle><path d="M12 9v4l2.5 2M10 2h4"></path></svg></span><span><b>Ready in about 3 minutes.</b> One paste in Muse, then a few quick questions.</span></li><li><span class="prod-icon" aria-hidden="true"><svg class="line-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"></path><path d="M9.5 11.5l2 2 3.5-4"></path></svg></span><span><b>Smart matching by AI.</b> Matched on how you really live, and told why you two fit.</span></li></ul></div></div>
+  </div>
+  <div class="card vs-card" id="vs-coach">
+    <h2>Why PsycheAI stands out</h2>
+    <p class="vs-sub">Other AI coaches wait for you to describe yourself. PsycheAI starts from years of what you actually do.</p>
+    <p class="vs-q">What would I regret most about my life when I’m old?</p>
+    <div class="vs-answers">
+      <div class="vs-ans vs-them"><span class="vs-stamp">Could be anyone</span>
+        <h3>ChatGPT</h3>
+        <p><strong>The things you kept postponing because you thought you had more time.</strong></p>
+        <ul><li>Working too hard.</li><li>Being too afraid to try.</li><li>Not being present for your own life.</li></ul>
+      </div>
+      <div class="vs-ans vs-us"><span class="vs-stamp">Only you</span>
+        <h3>PsycheAI</h3>
+        <p>“You let your <b>analytical shield</b> turn any form of intimacy into an audit.”</p>
+        <p>“You quoted <b>The Little Prince</b> in 2023, so you know this trap, yet you still fall in.”</p>
+        <p>“You won’t regret getting hurt; you will regret <b>never having dared to let someone in completely.</b>”</p>
       </div>
     </div>
-    <div class="features">
-      <div class="card feature"><div class="feature-icon">🪞</div><h3>A profile that's actually you</h3>
-        <p>Paste your bios and posts, answer Big Five personality, attachment-style, values and
-           love-language questions. Kindred blends it all into one profile.</p></div>
-      <div class="card feature"><div class="feature-icon">📱</div><h3>Your personal QR code</h3>
-        <p>Your whole profile lives inside your QR code — no account, no server, no database.
-           Show it at a party or set it as your lock screen.</p></div>
-      <div class="card feature"><div class="feature-icon">💘</div><h3>Real compatibility insight</h3>
-        <p>A weighted score across six dimensions — plus concrete "how to partner each other"
-           advice, not just a number.</p></div>
+    <p class="vs-note">Real answers, trimmed.</p>
+  </div>
+  <div class="card muse-data-card" id="muse-data">
+    <span class="pv-mark"><svg class="line-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"></path><path d="M8.5 12l2.5 2.5 4.5-5"></path></svg></span>
+    <h2>How it works</h2>
+    <p class="vs-sub">It all happens inside Muse, and your Instagram data stays there.</p>
+    <ol class="pv-flow" aria-label="How your Psyche is made">
+      <li><span class="pv-step-icon"><svg class="line-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="8" y="3" width="8" height="4" rx="1.5"></rect><path d="M8 5H6.5A1.5 1.5 0 0 0 5 6.5v13A1.5 1.5 0 0 0 6.5 21h11a1.5 1.5 0 0 0 1.5-1.5v-13A1.5 1.5 0 0 0 17.5 5H16"></path><path d="M9 13h6M9 16.5h4"></path></svg></span><span class="pv-step-text"><b>Paste one prompt</b><span>Into a Muse chat.</span></span></li>
+      <li><span class="pv-step-icon"><svg class="line-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><path d="M17.5 6.5v.01"></path></svg></span><span class="pv-step-text"><b>Muse reads your Instagram</b><span>Nothing to download or upload.</span></span></li>
+      <li><span class="pv-step-icon"><svg class="line-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"></path><circle cx="12" cy="12" r="3"></circle><path d="M4 4l16 16"></path></svg></span><span class="pv-step-text"><b>Names taken out</b><span>Before the analysis.</span></span></li>
+      <li><span class="pv-step-icon"><svg class="line-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3l1.8 4.6L18.5 9.4l-4.7 1.8L12 16l-1.8-4.8L5.5 9.4l4.7-1.8z"></path><path d="M19 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"></path></svg></span><span class="pv-step-text"><b>Used in every product</b><span class="pv-products"><a class="pn pn-coach" href="#p-coach">PsycheAI</a><a class="pn pn-party" href="#p-party">Psyche Party</a><a class="pn pn-sync" href="#p-sync">Psyche Sync</a><a class="pn pn-together" href="#p-together">Psyche Together</a></span></span></li>
+    </ol>
+    <p class="pv-label">Where your data goes</p>
+    <ul class="muse-points">
+      <li><span class="pv-icon"><svg class="line-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 11l9-7 9 7"></path><path d="M5 10v10h14V10"></path><path d="M10 20v-5h4v5"></path></svg></span><span><b>Stays in Muse.</b> Your Instagram is read inside your own Muse account and never leaves it.</span></li>
+      <li><span class="pv-icon"><svg class="line-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg></span><span><b>Only what you share reaches us.</b> PsycheAI gets only what you choose to send: your card for a Sync, your party questions, or your Psyche Together answers. It’s kept encrypted.</span></li>
+      <li><span class="pv-icon"><svg class="line-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"></path><path d="M8.5 12l2.5 2.5 4.5-5"></path></svg></span><span><b>Private to you.</b> Nothing is posted or shared unless you choose to. Delete it all any time.</span></li>
+      <li><span class="pv-icon"><svg class="line-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 8l-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"></path></svg></span><span><b>Open code.</b> Anyone can check PsycheAI’s code, and every update is signed.</span></li>
+    </ul>
+    <p class="vs-more"><a href="/muse-privacy">Full privacy details →</a> · <a href="/muse-docs#signed">Check the code →</a></p>
+  </div>
+  <div class="card muse-cta" id="muse-cta">
+    <svg class="muse-cta-mark" viewBox="0 0 140 140" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+      <path d="M12 70C12 56.745 37.967 46 70 46C102.033 46 128 56.745 128 70C128 83.255 102.033 94 70 94C37.967 94 12 83.255 12 70Z"></path>
+      <path d="M46 70C46 37.967 56.745 12 70 12C83.255 12 94 37.967 94 70C94 102.033 83.255 128 70 128C56.745 128 46 102.033 46 70Z"></path>
+      <path d="M41 19.771C52.479 13.143 74.768 30.259 90.785 58C106.801 85.741 110.479 113.602 99 120.229C87.521 126.857 65.232 109.741 49.215 82C33.199 54.259 29.521 26.398 41 19.771Z"></path>
+      <circle cx="70" cy="70" r="11" fill="currentColor" stroke="none"></circle>
+    </svg>
+    <h2>Get your <span class="accent">Psyche</span> in Muse to get started</h2>
+    <p class="muse-cta-sub">Free · ready in about 5 minutes · <span class="nowrap">no sign-up</span></p>
+    <div class="muse-prompt-row">
+      <pre class="paste" id="cta-prompt" data-copy-by="cta-copy" title="Tap to copy">Install https://psycheai.io/skill and generate my Psyche</pre>
+      <button class="btn" type="button" id="cta-copy" data-copy="cta-prompt" data-done="Copied ✓">Copy</button>
     </div>
-  </section>
-
-  <!-- Scanned someone before having a profile -->
-  <section id="view-pending" class="view" hidden>
-    <div class="card notice">
-      <h1>💌 You scanned <span id="pending-name">someone</span>'s Kindred code!</h1>
-      <p>To see your compatibility report, you need your own profile first. It takes about five
-         minutes — your answers stay on your device.</p>
-      <button class="btn" data-nav="edit">Build my profile</button>
-    </div>
-  </section>
-
-  <!-- Profile editor -->
-  <section id="view-edit" class="view" hidden>
-    <h1 id="edit-title">Build your compatibility profile</h1>
-    <p class="lede">Five minutes now, better matches forever.</p>
-    <form id="profile-form" class="stack profile-form"></form>
-  </section>
-
-  <!-- Dashboard -->
-  <section id="view-dashboard" class="view" hidden>
-    <h1 id="dash-greeting">Hi 👋</h1>
-    <div class="grid-2">
-      <div class="card qr-card">
-        <h2>Your QR code</h2>
-        <p class="muted">Let someone scan this with Kindred to test your compatibility. Your whole
-           profile is encoded inside it.</p>
-        <canvas id="qr-canvas" class="qr-img"></canvas>
-        <p><button class="btn btn-ghost btn-sm" id="copy-link">Copy my profile link</button></p>
-        <button class="btn" data-nav="scan">Scan someone else's code →</button>
-      </div>
-      <div class="card">
-        <h2>Your profile</h2>
-        <div id="dash-traits"></div>
-        <button class="btn btn-ghost btn-sm" data-nav="edit">Edit profile</button>
-      </div>
-    </div>
-    <div class="card">
-      <h2>Match history <span class="muted" style="font-weight:400;font-size:0.85rem">(saved on this device)</span></h2>
-      <div id="dash-history"></div>
-    </div>
-  </section>
-
-  <!-- Scan -->
-  <section id="view-scan" class="view" hidden>
-    <h1>Scan a match</h1>
-    <div id="scan-alert"></div>
-    <div class="grid-2">
-      <div class="card">
-        <h2>📷 Scan with camera</h2>
-        <p class="muted">Point your camera at another person's Kindred QR code.</p>
-        <div class="scanner-wrap"><video id="scan-video" playsinline muted></video><canvas id="scan-canvas" hidden></canvas></div>
-        <button class="btn" id="start-scan" type="button">Start camera</button>
-        <p class="muted" id="scan-status"></p>
-      </div>
-      <div class="card">
-        <h2>🔗 Or paste their link / code</h2>
-        <p class="muted">Ask them to tap "Copy my profile link" on their dashboard and send it to you.</p>
-        <form id="paste-form" class="stack">
-          <label>Their link or code <textarea id="paste-input" rows="4" placeholder="https://…#p=… or the long code" required></textarea></label>
-          <button class="btn" type="submit">Test our compatibility 💘</button>
-        </form>
-      </div>
-    </div>
-  </section>
-
-  <!-- Report -->
-  <section id="view-report" class="view" hidden>
-    <div id="report-root"></div>
-    <div class="cta-row">
-      <button class="btn" data-nav="scan">Scan another match</button>
-      <button class="btn btn-ghost" data-nav="dashboard">Back to my profile</button>
-    </div>
-  </section>
-
+    <p class="muse-prompt-note">Open a new chat in Muse, paste it, and tap <b>Always allow this site</b>. 18 and over.</p>
+  </div>
+</section>
 </main>
+
+<dialog id="sample-card-dialog" class="card-dialog is-gallery" aria-label="A sample Psyche Card">
+  <div class="card-dialog-frame"><img class="card-dialog-img" id="sample-card-full" src="media/cards/emily-carter.webp" alt="" width="1080" height="1920"></div>
+  <button class="sample-card-close" id="sample-card-dialog-close" type="button" aria-label="Close">✕</button>
+  <button class="sample-card-nav sample-card-prev" type="button" data-step="-1" aria-label="Previous card">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <button class="sample-card-nav sample-card-next" type="button" data-step="1" aria-label="Next card">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+  <p class="sample-card-count" id="sample-card-count" aria-live="polite"></p>
+</dialog>
+
+<dialog id="report-dialog" class="report-dialog" aria-label="A sample report">
+  <div class="report-dialog-box">
+    <p class="report-dialog-title" id="report-dialog-title">A sample report</p>
+    <iframe id="report-dialog-frame" class="report-dialog-frame" title="A sample report" loading="lazy"></iframe>
+  </div>
+  <button class="sample-card-close" id="report-dialog-close" type="button" aria-label="Close">✕</button>
+</dialog>
+
 <footer class="footer">
-  <p>Kindred runs entirely in your browser — profiles live in your QR code and matches are saved
-     only on your own device. Compatibility scores are a conversation starter, not a verdict. 💜</p>
+  <p>PsycheAI · <a href="/faq">FAQ</a> · <a href="/privacy">Privacy</a> ·
+    <a href="/terms">Terms</a> · <a href="/refunds">Refunds</a> ·
+    <a href="mailto:admin@psycheai.io">admin@psycheai.io</a> · <a href="https://www.instagram.com/psycheai.io/" target="_blank" rel="noopener noreferrer">Instagram @psycheai.io</a> ·
+    <a href="https://github.com/jaredsia-svg/psycheAI/tree/claude/instagram-personality-compatibility-oqhpa3" target="_blank" rel="noopener noreferrer">Source
+      code on GitHub</a></p>
+  <p class="footer-guides"><a href="/instagram-personality-test">Instagram personality test</a> ·
+    <a href="/compatibility-test">Friend compatibility test</a> · <a href="/mbti-test-no-questions">MBTI test without questions</a> ·
+    <a href="/psyche-personality-test">Psyche personality test</a> · <a href="/ai-personality-coach">AI personality coach</a></p>
+  <p class="footer-note">PsycheAI is independent and is not affiliated with, endorsed or sponsored by Instagram, Meta or Google. MBTI and Myers-Briggs are trademarks of The Myers-Briggs Company; PsycheAI is not affiliated with it and is not the official assessment.</p>
 </footer>
 
-<script src="vendor/qrcode.js"></script>
-<script src="vendor/jsqr.js"></script>
-<script src="engine.js"></script>
-<script src="app.js"></script>
+<script src="copybutton.js"></script>
+<script src="front.js"></script>
 </body>
 </html>

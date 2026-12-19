@@ -1,0 +1,94 @@
+---
+title: "PsycheAI FAQ: privacy, pricing and how it works"
+description: "Answers about PsycheAI: what it is, its four products, what happens to your data, what it costs and how Psyche Sync works."
+canonical: https://psycheai.io/faq
+author: "Jared, founder of PsycheAI"
+published: 2026-10-12
+updated: 2026-12-18
+---
+
+# Frequently asked questions
+
+What PsycheAI is, what happens to your data, and what it costs.
+
+## PsycheAI in Muse
+
+### What is PsycheAI?
+
+A personal AI coach that already knows you, made from your own Instagram in Meta Muse. It has four products: PsycheAI, your Psyche Card and Report, to understand yourself better; Psyche Party, a party game about you and your friends; Psyche Together, a relationship coach for the two of you; and Psyche Pair, a personal matchmaker, coming soon. No quiz: it is not a test and not a diagnosis.
+
+### How do I start?
+
+Open a new chat in Meta Muse and paste “Install https://psycheai.io/skill and generate my Psyche”. When Muse asks, tap Always allow this site. No sign-up, no password, no upload.
+
+### How long does it take?
+
+About 5 minutes.
+
+### Is it free?
+
+Yes. Your Psyche, fresh reads, Syncs, Psyche Party and Psyche Together cost nothing.
+
+### What does it read?
+
+Your Instagram posts, stories and comments, and your messages if you choose. WhatsApp, Facebook or Messenger only if you add them.
+
+### Does PsycheAI get my data?
+
+Only what you’d share, locked. Your Instagram never leaves Muse: it is de-identified first, and your report and Psyche Card are made right in your Muse account. Some products send PsycheAI only what’s made to be shared, like your Psyche Card or your questions for a Psyche Party, and it’s kept encrypted.
+
+### Can I delete it?
+
+Yes, any time. Say “Delete my PsycheAI data” in Muse, or tap My data and privacy.
+
+### How do I know it is safe?
+
+The code is public, every update is signed, and you can check your copy against the public release list. [Here is how](https://psycheai.io/muse-docs#signed).
+
+### How accurate is it?
+
+It is AI reading patterns in your own words over years, not a lab test. Adding your messages, WhatsApp or Facebook makes it sharper.
+
+### How does Psyche Sync work?
+
+Start one in Muse and send a friend the invite. You see how in sync you two are: where you align, where you differ and how to grow closer, with a quick round on how well you know each other. For friends, family or anyone close, never romance.
+
+### Can PsycheAI see my Psyche Party questions?
+
+No. Names, questions, options and characters are locked on your phone before they’re sent, and the key is in your party link, which is never sent to PsycheAI. Only phones in your party can read them. PsycheAI never sees your Instagram posts or messages, and the party is deleted about 12 hours after it starts. Share the link only with your friends.
+
+### What is Psyche Together?
+
+A relationship coach for the two of you. It reads both your Psyches, your chat with each other and a few private questions each, about 2 minutes each in your own Muse, and gives you five chapters, a 28-day plan and a check-in 4 weeks later. Coaching, not counselling.
+
+### What is Psyche Pair?
+
+A personal matchmaker that understands you, coming soon. No swiping: a few matches a week, each an 80%+ fit, read from your own Instagram in Muse, with why you two fit.
+
+## About PsycheAI
+
+### Can I still make a Psyche on this website?
+
+No. Every Psyche is made in Meta Muse now, from your own Instagram, with nothing to download or upload.
+
+### How does PsycheAI make money?
+
+Never from your data. No ads, and nothing about you is sold or shared.
+
+### How do I contact PsycheAI?
+
+Email [admin@psycheai.io](mailto:admin@psycheai.io). The [privacy policy](https://psycheai.io/privacy), [Muse privacy](https://psycheai.io/muse-privacy), [terms](https://psycheai.io/terms) and [refund policy](https://psycheai.io/refunds) are each a page.
+
+About the founder
+
+Jared, Founder · PsycheAI, founded 2026
+
+Founder with a private equity and venture capital background, building AI tools focused on psychology-based personality analysis and life coaching across relationships and career.
+
+[LinkedIn](https://www.linkedin.com/in/jared-sia-cfa/)
+
+---
+
+Get your Psyche free in Muse: paste "Install https://psycheai.io/skill and generate my Psyche" into Meta Muse ([how it works](https://psycheai.io/skill)).
+
+[See a sample report](https://psycheai.io/muse-sample) · [FAQ](https://psycheai.io/faq)

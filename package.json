@@ -1,25 +1,22 @@
 {
-  "name": "kindred",
-  "version": "1.0.0",
-  "description": "Kindred — social-profile-powered romantic compatibility app with QR code matching",
-  "main": "server.js",
+  "name": "psycheai",
+  "version": "3.0.0",
+  "description": "PsycheAI's website, psycheai.io: the front page, guides and policies for PsycheAI in Meta Muse, with Muse's addresses passed on to app.psycheai.io",
+  "private": true,
   "scripts": {
     "start": "node server.js",
-    "dev": "node --watch server.js"
+    "test": "node tools/selftest.mjs",
+    "test:ui": "node tools/uitest.mjs",
+    "indexnow": "node tools/indexnow.mjs",
+    "promo": "bash promo/build.sh",
+    "promo:privacy": "bash promo/privacy.sh",
+    "promo:shorts": "bash promo/shorts.sh",
+    "promo:howto": "bash promo/howto.sh"
   },
   "engines": {
     "node": ">=18"
   },
-  "dependencies": {
-    "bcryptjs": "^2.4.3",
-    "better-sqlite3": "^12.11.1",
-    "ejs": "^3.1.10",
-    "express": "^4.19.2",
-    "express-session": "^1.18.0",
-    "jsqr": "^1.4.0",
-    "qrcode": "^1.5.4"
-  },
   "devDependencies": {
-    "esbuild": "^0.28.1"
+    "playwright": "1.56"
   }
 }

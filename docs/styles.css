@@ -1,166 +1,1131 @@
+/* PsycheAI — a warm, readable, single-column app shell. */
+
 :root {
-  --bg: #faf7fc;
-  --card: #ffffff;
-  --ink: #2b1b3d;
-  --muted: #7a6b8a;
-  --accent: #8b3df5;
-  --accent-2: #e0457b;
-  --accent-soft: #f1e7fd;
-  --good: #eafaf0;
-  --good-ink: #1c7a44;
-  --warn: #fdf3e7;
-  --warn-ink: #a05a1c;
-  --radius: 14px;
-  --shadow: 0 2px 12px rgba(70, 30, 120, 0.08);
+  --bg: #faf7fb;
+  --bg-alt: #ffffff;
+  --ink: #241a2e;
+  --ink-soft: #6b6076;
+  --line: #e7dfec;
+  --accent: #7b3fa0;
+  --accent-2: #d1477a;
+  --accent-soft: #f3e9f8;
+  --good: #2f7d5b;
+  --good-soft: #e8f6ef;
+  --warn: #9a5b12;
+  --warn-soft: #fdf1e2;
+  --danger: #b3261e;
+  --radius: 16px;
+  --shadow: 0 1px 2px rgba(36, 26, 46, .06), 0 8px 28px rgba(36, 26, 46, .07);
+  /* The reading column. A little wider, and its text a step larger, on a
+     laptop or desktop, where 820px at 16px read as a small page in the middle
+     of a large screen. */
+  --page-w: 820px;
+  --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #16121b;
+    --bg-alt: #1f1926;
+    --ink: #f1ebf5;
+    --ink-soft: #a99fb4;
+    --line: #322a3c;
+    --accent: #c79bec;
+    --accent-2: #f08cb0;
+    --accent-soft: #2a2033;
+    --good: #7fd6ab;
+    --good-soft: #1c2b25;
+    --warn: #e8b475;
+    --warn-soft: #2e2419;
+    --danger: #f2988f;
+    --shadow: 0 1px 2px rgba(0, 0, 0, .4), 0 8px 28px rgba(0, 0, 0, .35);
+  }
+}
+
+@media (min-width: 1200px) {
+  :root { --page-w: 940px; font-size: 106.25%; }
+  body { font-size: 17px; }
+  /* The full report shares the screen with its menu down the left, so it
+     takes a little more of what is left beside it. */
+  body:has(#view-profile:not([hidden]) #profile-body .part-nav) { --page-w: 1000px; }
 }
 
 * { box-sizing: border-box; }
+
 body {
   margin: 0;
-  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   background: var(--bg);
   color: var(--ink);
-  line-height: 1.55;
+  font-family: var(--font);
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
 }
+/* Ask PsycheAI's panel is not a popout over the page but beside it: the page keeps scrolling. */
+body:has(dialog[open]:not(.ask-dialog)) { overflow: hidden; }
+@media (min-width: 560px) {
+  html { scrollbar-gutter: stable; }
+}
+
+/* The front page's headline and its three promises in Plus Jakarta Sans (16 Dec 2026, asked by Jared); every other
+   heading stays the system font. Self-hosted, one variable file, Latin only. */
+@font-face { font-family: "Plus Jakarta Sans"; src: url("fonts/plus-jakarta-sans.woff2") format("woff2");
+  font-weight: 200 800; font-style: normal; font-display: swap; }
+:root { --font-head: "Plus Jakarta Sans", var(--font); }
+h1, h2, h3 { line-height: 1.25; margin: 0 0 .5em; font-weight: 650; letter-spacing: -.015em; }
+/* .h1: a view's title styled as a heading 1 without being an <h1> — the
+   front page keeps the document's only one (see index.html). */
+h1 { font-size: clamp(1.7rem, 4vw, 2.6rem); }
+h2 { font-size: 1.28rem; }
+h3 { font-size: 1.02rem; margin-top: 1.4em; }
+p { margin: 0 0 1em; }
+a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 2px; }
+.fineprint { color: var(--ink-soft); font-size: .84rem; line-height: 1.5; }
+.accent { background: linear-gradient(100deg, var(--accent), var(--accent-2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+/* ---------- layout ---------- */
 
 .nav {
-  display: flex; justify-content: space-between; align-items: center;
-  padding: 0.8rem 1.4rem; background: var(--card); box-shadow: var(--shadow);
-  position: sticky; top: 0; z-index: 10;
+  position: sticky; top: 0; z-index: 20;
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+  padding: .7rem clamp(1rem, 4vw, 2rem);
+  background: color-mix(in srgb, var(--bg) 88%, transparent);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--line);
 }
-.brand { font-weight: 800; font-size: 1.2rem; text-decoration: none; color: var(--ink); }
-.nav-links { display: flex; gap: 1rem; align-items: center; }
-.nav-links a { color: var(--ink); text-decoration: none; font-weight: 500; }
-.inline { display: inline; }
-.linklike { background: none; border: none; color: var(--ink); font: inherit; font-weight: 500; cursor: pointer; padding: 0; }
+.brand { display: inline-flex; align-items: center; gap: .45rem; font-weight: 700; text-decoration: none; color: var(--ink); font-size: 1.05rem; }
+/* The mark inherits the accent through currentColor, so it follows the theme
+   rather than needing a second copy for dark mode. */
+.brand-mark { width: 1.5em; height: 1.5em; flex: none; color: var(--accent); }
+.nav-links { display: flex; gap: clamp(.6rem, 2vw, 1.4rem); flex-wrap: wrap; }
+.nav-links a { color: var(--ink-soft); text-decoration: none; font-size: .92rem; white-space: nowrap; }
+.nav-links a:hover { color: var(--accent); }
 
-.container { max-width: 900px; margin: 0 auto; padding: 1.5rem 1rem 4rem; }
+/* Keep the three links on one row beside the wordmark on a phone. At .92rem
+   they wrap below about 410px, which is most of them. The steps down are
+   measured against 412 / 390 / 375 / 360 / 320px viewports rather than
+   guessed, and the measurement has been redone twice as the labels changed.
+
+   The longer "My Personality" and "My Compatibility" overflowed by 14px at
+   375 and 32px at 320, and shrinking the links to absorb that would have put
+   them under the 11px the suite holds them to — so the wordmark came off on
+   every phone. Shortening "How it works" to "FAQ" gave back more than it
+   cost: re-measured at all five widths the nav now sits on one row with no
+   horizontal scroll and nothing below 11.5px, so the wordmark is back. */
+@media (max-width: 430px) {
+  .nav { padding: .6rem 1rem; gap: .6rem; }
+  .nav-links { gap: .7rem; flex-wrap: nowrap; }
+  .nav-links a { font-size: .78rem; }
+  .brand { font-size: .98rem; gap: .35rem; }
+  .brand-mark { width: 1.35em; height: 1.35em; }
+}
+@media (max-width: 360px) {
+  .nav { padding: .55rem .7rem; }
+  .nav-links { gap: .55rem; }
+  .nav-links a { font-size: .72rem; }
+  .brand { font-size: .9rem; }
+  .brand-mark { width: 1.25em; height: 1.25em; }
+}
+/* Narrower than any ordinary phone — a folded Galaxy, say. Shrinking the
+   links further would be unreadable, so the wordmark drops and the brain
+   mark carries the brand on its own. */
+@media (max-width: 319px) {
+  .brand span { display: none; }
+}
+
+.container { max-width: var(--page-w); margin: 0 auto; padding: clamp(1.2rem, 4vw, 2.5rem) clamp(1rem, 4vw, 2rem) 4rem; }
+/* A returning reader's front page, until app.js has chosen what to show (early.js). */
+html.view-pending #view-welcome { display: none; }
+.footer { border-top: 1px solid var(--line); padding: 1.5rem; text-align: center; color: var(--ink-soft); font-size: .78rem; }
+/* Every page: PsycheAI is independent of the platforms it reads exports from. */
+.footer-note { margin: .4rem auto 0; max-width: 40rem; font-size: .72rem; opacity: .8; }
+/* The hero sits on its own warmth rather than the page's flat --bg: two soft
+   accent washes, one behind the headline and one under the mark.
+   The negative margins pull it out to the container's padding edges and up to
+   meet the nav, so it reads as a band rather than a floating card — and
+   because they move the box rather than spilling content out of it, they add
+   no width to the page.
+   `overflow: clip` is what lets the mark bleed off the right without doing
+   that either: it was escaping by 24px at phone widths and taking the whole
+   document sideways with it. Clip rather than hidden so no scroll container is
+   created; the wash is painted here rather than on a bleeding pseudo-element
+   because a pseudo-element would be clipped by this same rule. Sized off the
+   container rather than 100vw throughout — vw counts the scrollbar. */
+.hero {
+  position: relative; isolation: isolate; overflow: clip;
+  margin: calc(-1 * clamp(1.2rem, 4vw, 2.5rem)) calc(-1 * clamp(1rem, 4vw, 2rem)) 2rem;
+  padding: clamp(1.8rem, 5vw, 3rem) clamp(1rem, 4vw, 2rem) clamp(1.1rem, 2.2vw, 1.6rem);
+  border-radius: 0 0 28px 28px;
+  background:
+    radial-gradient(66% 130% at 84% 34%, color-mix(in srgb, var(--accent-2) 18%, transparent), transparent 70%),
+    radial-gradient(66% 120% at 10% 18%, color-mix(in srgb, var(--accent) 17%, transparent), transparent 68%);
+}
+
+.hero-top { margin-bottom: 0; }
+.hero-top h1 { margin-bottom: .6rem; }
+
+/* Backdrop, not an object in the layout: large, faint, bled off the right so
+   it reads as texture behind the words rather than a logo sitting beside them.
+   pointer-events off because it now covers the buttons underneath it.
+
+   Shared with `.profile-hero-mark` below for the properties that do not
+   depend on how big the band is — position, fade, colour. A separate class
+   from `.hero-mark` rather than a second copy of it, so the "one shared
+   mark" check that counts every `.hero-mark` node in the document is not
+   thrown off by a fifth instance in it. */
+.hero-mark {
+  position: absolute; z-index: -1; pointer-events: none;
+  top: 50%; transform: translateY(-50%); height: auto;
+  opacity: .14; color: var(--accent);
+}
+.hero-mark {
+  right: clamp(-5rem, -4vw, -1.5rem);
+  width: clamp(230px, 34vw, 420px);
+  stroke: url(#hero-mark-gradient) currentColor;
+}
+.hero-mark circle { fill: url(#hero-mark-gradient) currentColor; }
+/* With the video on the hero's right, the mark moves to a corner: the top
+   right of the header on a phone, the top left beside the headline from 720px
+   up, mostly off the edge and fainter there so the headline reads over it. */
+@media (max-width: 719px) {
+  #view-welcome .hero-mark { top: -3.6rem; right: -3.4rem; transform: none; width: 165px; opacity: .1; }
+}
+@media (min-width: 720px) {
+  #view-welcome .hero-mark { top: -6.6rem; left: -5.6rem; right: auto; transform: none; width: 260px; opacity: .09; }
+}
+/* Stops set from CSS rather than as SVG attributes so they follow the theme:
+   both ends are the same pair the headline's own gradient uses. Reused by
+   the profile page's gradient defs too, since a CSS class applies wherever
+   it is written regardless of which <linearGradient> it lives inside. */
+.hero-mark-from { stop-color: var(--accent); }
+.hero-mark-to { stop-color: var(--accent-2); }
+
+/* The profile page's own top band. `.hero` supplies the bleed, the rounded
+   foot and the gradient wash; this only overrides what has to differ because
+   there is one line of text and one button here rather than a headline, a
+   lede and two — reusing `.hero`'s own padding would leave a band far taller
+   than its content needs, which reads as an empty page rather than a full
+   one. */
+.profile-hero { padding: clamp(1.3rem, 3.5vw, 1.9rem) clamp(1rem, 4vw, 2rem) clamp(1.2rem, 2.5vw, 1.6rem); }
+/* Nothing follows the title in this header any more — the download button moved
+   to the foot of the page — so the margin under it and the hero's own bottom
+   margin were holding open an empty row between the title and the first card.
+   Same fix, and same reason, as the welcome hero's button row a few lines down. */
+.profile-hero h1 { margin: 0; }
+.profile-hero { margin-bottom: 1.1rem; }
+
+.hero .lede { margin: 0 0 1.1rem; max-width: 46ch; }
+/* On a phone the player expands over the page instead of using the browser's
+   full screen (see initHeroVideo): the same look, fixed over the window, the
+   hero lifted above the sticky nav, and the page under it held still. */
+html.hero-video-open, html.hero-video-open body { overflow: hidden; }
+/* The page's own scrollbar, and the gutter kept for it (scrollbar-gutter above), would otherwise
+   stay beside the player as a strip down the right. */
+html:has(.hero-video:fullscreen) { overflow: hidden; scrollbar-gutter: auto; }
+html:has(.hero-video:-webkit-full-screen) { overflow: hidden; scrollbar-gutter: auto; }
+@media (min-width: 720px) {
+  .hero { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 2rem; align-items: center; }
+  /* No taller than the video beside it. */
+  #view-welcome .hero { padding-top: 1.1rem; padding-bottom: 1.1rem; }
+}
+/* The privacy promise as a lead line and four short points. */
+.privacy-points li { margin: 0 0 .15rem; }
+/* The data flow in four icons, joined by a dotted line (the full diagram is
+   on the privacy page). */
+.lede { font-size: 1.06rem; color: var(--ink-soft); max-width: 62ch; }
+
+/* ---------- cards ---------- */
 
 .card {
-  background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow);
-  padding: 1.4rem 1.6rem; margin: 1rem 0;
+  background: var(--bg-alt);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: clamp(1.1rem, 3vw, 1.6rem);
+  margin-bottom: 1.2rem;
 }
+/* See illustration is the button on a laptop; on a phone a link under the
+   steps takes its place. */
 
-.hero { text-align: center; padding: 3rem 1rem 1.5rem; }
-.hero h1 { font-size: 2.4rem; margin: 0 0 0.5rem; line-height: 1.15; }
-.accent { color: var(--accent); }
-.lede { color: var(--muted); font-size: 1.08rem; max-width: 46rem; margin: 0.5rem auto 1rem; }
+.guide-steps { list-style: none; margin: 0; padding: 0; }
+/* The guide's last word used to be "upload it at the bottom of this page" —
+   true, but the reader still has to go find that page and scroll it
+   themselves. A button that does the finding removes the one step the guide
+   could not otherwise shorten. */
+.guide-cta { margin: 1.6rem 0 0; padding-top: 1rem; border-top: 1px solid var(--line); }
 
-.cta-row { display: flex; gap: 0.8rem; justify-content: center; flex-wrap: wrap; margin: 1.4rem 0; }
+/* ---------- buttons ---------- */
 
 .btn {
-  display: inline-block; background: linear-gradient(120deg, var(--accent), var(--accent-2));
-  color: #fff; border: none; border-radius: 999px; padding: 0.65rem 1.5rem;
-  font-weight: 700; font-size: 1rem; text-decoration: none; cursor: pointer;
-  transition: transform 0.12s ease, box-shadow 0.12s ease;
+  appearance: none; cursor: pointer; font: inherit; font-weight: 600;
+  border: 1px solid transparent; border-radius: 10px;
+  padding: .62rem 1.1rem;
+  background: linear-gradient(100deg, var(--accent), var(--accent-2));
+  color: #fff;
+  transition: transform .12s ease, filter .12s ease;
 }
-.btn:hover { transform: translateY(-1px); box-shadow: 0 4px 14px rgba(139, 61, 245, 0.35); }
-.btn-lg { padding: 0.85rem 2rem; font-size: 1.1rem; }
-.btn-sm { padding: 0.4rem 1rem; font-size: 0.9rem; }
-.btn-ghost { background: var(--accent-soft); color: var(--accent); }
-
-.features { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 1rem; }
-.feature { text-align: center; }
-.feature-icon { font-size: 2.2rem; }
-
-.steps { padding-left: 1.2rem; }
-.steps li { margin: 0.5rem 0; }
-
-.auth-card { max-width: 26rem; margin: 2.5rem auto; }
-.stack { display: flex; flex-direction: column; gap: 0.9rem; }
-label { display: flex; flex-direction: column; gap: 0.3rem; font-weight: 600; font-size: 0.95rem; }
-input, textarea, select {
-  font: inherit; padding: 0.55rem 0.7rem; border: 1.5px solid #ddd0ee;
-  border-radius: 8px; background: #fdfbff; color: var(--ink);
+.btn:hover { filter: brightness(1.06); }
+.btn:active { transform: translateY(1px); }
+/* A disabled button has to look disabled. There was no rule for this at all,
+   so a button the app had genuinely switched off — the payment sheet's Cancel
+   once a charge clears, the promo Apply beside it, the sample report's inert
+   Unlock — sat there at full strength, took a click, and did nothing. That
+   reads as broken rather than as deliberate. Greyscale plus a flat opacity
+   rather than a hand-picked grey, so it lands the same way on the filled
+   gradient, the ghost and the outline without three separate rules; the
+   hover/active feedback is withdrawn with it, since a button that cannot be
+   pressed must not answer the pointer as though it can. */
+.btn:disabled { cursor: not-allowed; opacity: .45; filter: grayscale(1); }
+.btn:disabled:hover { filter: grayscale(1); }
+.btn:disabled:active { transform: none; }
+.btn-outline:disabled:hover { background: transparent; }
+/* --accent is a deep purple in the light theme and a pale one in the dark, so
+   white holds on one and washes out on the other: measured, filled buttons ran
+   at 2.25:1 against their own background in dark mode. --bg flips with the
+   theme and stays at the far end of it. Scoped to dark rather than applied to
+   both, because in the light theme white is the better of the two — it is the
+   pink end of the gradient that is tightest there, and --bg would narrow it. */
+@media (prefers-color-scheme: dark) {
+  .btn { color: var(--bg); }
 }
-input:focus, textarea:focus { outline: 2px solid var(--accent); border-color: transparent; }
-
-.alert { background: #fdeaea; color: #a12626; border-radius: 8px; padding: 0.7rem 1rem; margin: 0.8rem 0; }
-.notice { border-left: 4px solid var(--accent); }
-.muted { color: var(--muted); font-weight: 400; }
-
-.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
-.grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 0.8rem; }
-@media (max-width: 700px) { .grid-2 { grid-template-columns: 1fr; } }
-
-.qr-card { text-align: center; }
-.qr-img { width: 240px; max-width: 100%; border-radius: 10px; border: 6px solid var(--accent-soft); }
-.qr-code-text code { background: var(--accent-soft); padding: 0.2rem 0.6rem; border-radius: 6px; }
-
-.trait-bars { margin: 0.8rem 0; }
-.trait-row { display: grid; grid-template-columns: 200px 1fr 2.4rem; align-items: center; gap: 0.7rem; margin: 0.45rem 0; }
-@media (max-width: 600px) { .trait-row { grid-template-columns: 130px 1fr 2.2rem; } }
-.trait-label { font-size: 0.9rem; font-weight: 600; }
-.bar { height: 10px; background: var(--accent-soft); border-radius: 999px; overflow: hidden; }
-.bar-fill { height: 100%; background: linear-gradient(90deg, var(--accent), var(--accent-2)); border-radius: 999px; }
-.trait-num { font-size: 0.85rem; color: var(--muted); text-align: right; }
-
-.pill {
-  display: inline-block; background: var(--accent-soft); color: var(--accent);
-  border-radius: 999px; padding: 0.15rem 0.7rem; font-weight: 700; font-size: 0.85rem;
-  margin-right: 0.3rem; text-transform: capitalize;
+/* Three button styles, and only three: filled (.btn) for the one main action
+   on a screen, outline (.btn-outline) for every secondary one, Back and Cancel
+   included, and plain (.link-btn) for a quiet text action. There used to be
+   two more, a hairline "ghost" and a tinted "soft", each a near miss of the
+   outline; both are this now.
+   Outlined in the accent, and at 2px so it holds its own beside a filled button. The padding gives back the pixel
+   the thicker border takes, so the button occupies the same box as a filled
+   one. Its neighbour in the row would otherwise be stretched to match it and
+   the whole row would grow — 47px to 49 — for a border nobody asked to be
+   taller. */
+.btn-outline {
+  background: transparent; color: var(--accent);
+  border: 2px solid var(--accent); padding: calc(.62rem - 1px) calc(1.1rem - 1px);
 }
-.tag-row { display: flex; flex-wrap: wrap; gap: 0.35rem; align-items: center; }
-.tag { background: #f4eefd; border: 1px solid #e2d4f8; border-radius: 999px; padding: 0.12rem 0.6rem; font-size: 0.82rem; }
+.btn-outline:hover { background: var(--accent-soft); }
+.btn-row { display: flex; flex-wrap: wrap; gap: .6rem; margin: .8rem 0; }
+/* The guessing game on the waiting screen (app.js, openGuessGame): every
+   character a card can name as a round tile, one picked and locked in. */
 
-.match-table { width: 100%; border-collapse: collapse; }
-.match-table th, .match-table td { text-align: left; padding: 0.5rem 0.6rem; border-bottom: 1px solid #f0e8fa; }
-.score-pill { display: inline-block; border-radius: 999px; padding: 0.1rem 0.7rem; font-weight: 800; color: #fff; background: #b9a8d0; }
-.score-pill.s3 { background: #e8a13c; }
-.score-pill.s4, .score-pill.s5 { background: linear-gradient(120deg, var(--accent), var(--accent-2)); }
+/* ---------- tags, pills, themes ---------- */
+code { font-size: .9em; background: var(--accent-soft); padding: .1rem .35rem; border-radius: 4px; }
 
-/* Questionnaire */
-.profile-form .card h2 { margin-top: 0; }
-fieldset.likert { border: none; padding: 0.6rem 0; margin: 0; border-bottom: 1px solid #f3ecfb; }
-fieldset.likert legend { font-weight: 600; padding: 0; margin-bottom: 0.4rem; }
-.likert-opts { display: flex; gap: 0.5rem; }
-.likert-opt { flex-direction: row; align-items: center; }
-.likert-opt input { position: absolute; opacity: 0; }
-.likert-opt span {
-  display: inline-flex; width: 2.2rem; height: 2.2rem; align-items: center; justify-content: center;
-  border-radius: 50%; border: 2px solid #ddd0ee; font-weight: 700; cursor: pointer; user-select: none;
+/* ---------- forms ---------- */
+.chip {
+  display: inline-flex; align-items: center; gap: .35rem; cursor: pointer;
+  border: 1px solid var(--line); border-radius: 999px; padding: .32rem .8rem;
+  font-size: .9rem; background: var(--bg-alt); transition: all .12s ease; user-select: none;
 }
-.likert-opt input:checked + span { background: var(--accent); border-color: var(--accent); color: #fff; }
-.likert-opt input:focus-visible + span { outline: 2px solid var(--accent-2); }
-.likert-ends { display: flex; justify-content: space-between; font-size: 0.75rem; color: var(--muted); max-width: 14rem; }
+.chip:hover { border-color: var(--accent); }
 
-.check-grid { display: flex; flex-wrap: wrap; gap: 0.45rem; }
-.choice-row { display: flex; flex-wrap: wrap; gap: 0.45rem; }
-.check-tag input { position: absolute; opacity: 0; }
-.check-tag span {
-  display: inline-block; padding: 0.35rem 0.9rem; border-radius: 999px;
-  border: 1.5px solid #ddd0ee; cursor: pointer; font-weight: 500; user-select: none;
+/* Sending this person's compatibility link: in the profile page's popout and
+   on the compatibility page. */
+.note { margin: .5rem 0 0; padding: .5rem .9rem; border-left: 3px solid var(--line); color: var(--ink-soft); font-size: .92rem; }
+/* The actions, as the paid report's card tools: icon above a short label. */
+.card ul { padding-left: 1.15rem; }
+.card li { margin-bottom: .5rem; }
+/* Let the wrapper scroll rather than letting narrow screens squeeze a column
+   down to a single wrapped character. */
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; }
 }
-.check-tag input:checked + span { background: var(--accent); border-color: var(--accent); color: #fff; }
-.check-tag input:disabled + span { opacity: 0.45; cursor: not-allowed; }
-.check-tag input:focus-visible + span { outline: 2px solid var(--accent-2); }
 
-/* Scanner */
-.scanner-wrap { background: #14101c; border-radius: 10px; overflow: hidden; margin-bottom: 0.8rem; min-height: 120px; }
-#scan-video { width: 100%; display: block; }
-
-/* Match report */
-.match-hero { text-align: center; padding-top: 2rem; }
-.score-ring {
-  --pct: 0;
-  width: 160px; height: 160px; border-radius: 50%; margin: 1.2rem auto;
-  background: conic-gradient(var(--accent) calc(var(--pct) * 1%), var(--accent-soft) 0);
-  display: flex; align-items: center; justify-content: center;
+/* Opening a section scrolls its heading to the top of the screen (see the
+   accordion handler in app.js). The nav is sticky and would sit over that
+   heading, so the scroll stops this far short of it — measured against a nav
+   that is 45px on a phone and 50px on a laptop, leaving a small gap at both.
+   Kept here rather than as a pixel figure in the JS so the offset moves with
+   the nav if the nav ever changes height. */
+.section-card { position: relative; overflow: hidden; scroll-margin-top: 4rem; }
+/* Inside the sample dialog the scrolling box is the dialog body, whose own
+   head sits outside it and overlaps nothing — so the same scroll only needs
+   enough margin to not look flush against the top edge. */
+.section-card::before {
+  content: ""; position: absolute; inset: 0 0 auto 0; height: 3px;
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  opacity: .8;
 }
-.score-inner {
-  width: 128px; height: 128px; border-radius: 50%; background: var(--card);
-  display: flex; flex-direction: column; align-items: center; justify-content: center;
+
+.card-head { display: flex; gap: .8rem; align-items: flex-start; margin-bottom: 1.1rem; }
+.card-head h2 { margin: 0; }
+/* The text block beside the glyph, so the chevron below can push to the far
+   edge of the card rather than sitting against the end of the title. */
+.card-head > div { flex: 1; min-width: 0; }
+
+/*
+ * Collapsible sections.
+ *
+ * The report opens with every section shut, so the whole of it is a short list
+ * of headings a reader can scan and pick from rather than one long scroll they
+ * have to travel. See collapseSections() in app.js for the state, and the
+ * delegated handler beside it for the toggle.
+ *
+ * Hiding works by sibling rather than by wrapping the body in a container:
+ * every section is already `.card-head` followed by its content, so "everything
+ * that is not the head" names the body exactly, and no builder had to be
+ * restructured to introduce a wrapper element around it.
+ *
+ * Screen only. In print there is no one to click anything, and a report that
+ * printed as ten headings and nothing else would be worthless — so the collapse
+ * simply does not exist there, and the chevrons go with the other controls.
+ */
+.card-icon {
+  flex: none; display: grid; place-items: center; width: 2.3rem; height: 2.3rem;
+  border-radius: 12px; background: var(--accent-soft); font-size: 1.15rem; line-height: 1;
 }
-.score-big { font-size: 2.6rem; font-weight: 800; line-height: 1; color: var(--accent); }
-.score-sub { color: var(--muted); font-size: 0.9rem; }
-.band { font-size: 1.15rem; }
-.summary { max-width: 40rem; margin: 0.6rem auto; }
+/* The interface's line icons (Copy.lineIcon), one set in place of emoji:
+   sized to the text they sit in and drawn in the accent. */
+.line-icon { width: 1.15em; height: 1.15em; flex: none; vertical-align: -.2em; }
+.card-icon { color: var(--accent); }
+/* How they handle disagreement, under the attachment read. */
 
-.card.good { background: var(--good); }
-.card.good h2 { color: var(--good-ink); }
-.card.warn { background: var(--warn); }
-.card.warn h2 { color: var(--warn-ink); }
-.card.advice { border-left: 4px solid var(--accent); }
-.report-list li { margin: 0.55rem 0; }
+ul.ticks { list-style: none; padding-left: 0; margin: .4rem 0 0; }
+ul.ticks li { position: relative; padding-left: 1.5rem; margin-bottom: .4rem; }
+ul.ticks li::before { content: "\2713"; position: absolute; left: 0; color: var(--accent); font-weight: 700; }
+/* What's included: one list, least personal first, a scale down its left edge. */
+/*
+ * Export is the browser's own print-to-PDF, so this stylesheet *is* the PDF.
+ * Two things drive every rule below.
+ *
+ * Backgrounds do not print unless the reader ticks a box, so nothing may
+ * depend on a fill: every accent is a text colour or a border, both of which
+ * always print. And a section split across a page break is the thing that
+ * makes a report look thrown together, so cards are unbreakable and the
+ * typography is tightened until they fit inside one page.
+ */
 
-.footer { text-align: center; color: var(--muted); font-size: 0.85rem; padding: 1.5rem 1rem 2.5rem; }
+@media print {
+  .nav, .footer, .btn, .btn-row { display: none !important; }
+
+  :root {
+    --bg: #fff; --bg-alt: #fff; --ink: #14101a; --ink-soft: #4a4453; --line: #cfc7d6;
+    --accent: #5b2d78; --accent-2: #5b2d78; --accent-soft: #fff;
+    --shadow: none;
+  }
+
+  body { background: #fff; color: var(--ink); font-size: 9.6pt; line-height: 1.4; }
+  .container { max-width: none; padding: 0; }
+  a { color: inherit; text-decoration: none; }
+  a[href]::after { content: ""; }
+
+  /*
+   * Sections flow and pack: two short ones share a page rather than each
+   * taking a sheet of its own. Only the items inside them are unbreakable
+   * (further down), so a break lands in a gap rather than through a thought.
+   */
+  .card {
+    box-shadow: none; border: 0; border-top: 1.5pt solid var(--accent);
+    border-radius: 0; padding: 3.5mm 0 5mm; margin: 0 0 4mm;
+  }
+  .card:last-of-type { border-bottom: 0; }
+  .section-card::before { display: none; }
+
+  .card-head { gap: .5rem; margin-bottom: 3mm; align-items: center; }
+  /* The glyph is an emoji on a tinted tile. The tint is what showed up as a
+     pale marking at the top left of every heading whenever the reader had
+     "Background graphics" ticked, and the emoji itself is a colour bitmap
+     that smears at this size. The heading carries the section on paper. */
+  .card-icon { display: none; }
+  .card-head h2 { color: var(--accent); letter-spacing: -.01em; }
+
+  h1, h2, h3, .card-head { break-after: avoid; page-break-after: avoid; }
+  /* Hierarchy comes from weight, case and colour rather than from size, so
+     the body of the document is set at one size throughout. */
+  h3 { text-transform: uppercase; letter-spacing: .09em; color: var(--ink-soft); margin-top: 4mm; }
+  p, li, dd { orphans: 3; widows: 3; }
+
+  /* ---- components ---- */
+  .accent { -webkit-text-fill-color: currentColor; color: var(--accent); background: none; }
+
+}
+
+/* A4 with a generous outer margin, so the letterhead has room to breathe and
+   nothing sits against the trim. */
+@page { size: A4; margin: 16mm 15mm 14mm; }
+
+/* Full screen. The dialog is the backdrop, so a click landing on it rather
+   than on the card counts as a click outside and closes. */
+.card-dialog {
+  width: 100vw; max-width: 100vw; height: 100dvh; max-height: 100dvh;
+  padding: 0; border: 0; background: rgba(20, 14, 28, .92);
+  display: none; place-items: center; overflow: hidden;
+}
+/* Two rows: the card centred in whatever is left, and the bar in normal flow
+   beneath it. The bar used to be position:fixed, which floated it over the
+   card's last row — reserving height for it does not help while the card is
+   centred in the whole viewport. */
+.card-dialog[open] { display: grid; grid-template-rows: 1fr auto; }
+.card-dialog::backdrop { background: rgba(20, 14, 28, .92); }
+.card-dialog-frame { overflow: hidden; place-self: center; position: relative; }
+/* The sample card's full screen view has no bar, so its cross sits in the
+   screen's own top right corner, faint until it is pointed at. */
+.sample-card-close {
+  position: fixed; top: max(12px, env(safe-area-inset-top)); right: max(12px, env(safe-area-inset-right)); z-index: 3;
+  width: 40px; height: 40px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, .28);
+  background: rgba(255, 255, 255, .1); color: rgba(255, 255, 255, .78); font-size: 1rem; line-height: 1; cursor: pointer;
+}
+.sample-card-close:hover, .sample-card-close:focus-visible { background: rgba(255, 255, 255, .24); color: #fff; outline: none; }
+/* Opened from the front page's gallery: arrows either side and a count at
+   the top, and each card slides in from the side it was stepped towards. */
+.sample-card-nav, .sample-card-count { display: none; }
+.sample-card-nav svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.card-dialog.is-gallery .sample-card-nav {
+  position: fixed; top: 50%; z-index: 3; transform: translateY(-50%);
+  display: grid; place-items: center; width: 48px; height: 48px; padding: 0; cursor: pointer;
+  border-radius: 50%; border: 1px solid rgba(255, 255, 255, .3); background: rgba(20, 10, 40, .5); color: #fff;
+}
+.card-dialog.is-gallery .sample-card-nav:hover, .card-dialog.is-gallery .sample-card-nav:focus-visible { background: rgba(255, 255, 255, .24); outline: none; }
+.sample-card-prev { left: max(10px, env(safe-area-inset-left)); }
+.sample-card-next { right: max(10px, env(safe-area-inset-right)); }
+.card-dialog.is-gallery .sample-card-count {
+  position: fixed; top: max(16px, env(safe-area-inset-top)); left: 50%; z-index: 3; transform: translateX(-50%);
+  display: block; margin: 0; padding: .25rem .75rem; border-radius: 999px;
+  background: rgba(20, 10, 40, .5); color: rgba(255, 255, 255, .9); font-size: .85rem; font-weight: 700;
+}
+/* A sample report in a pop-up (front.js): the report in a frame, a click on the dim area around it closes. */
+.report-dialog { width: 100vw; max-width: 100vw; height: 100dvh; max-height: 100dvh; margin: 0; padding: 0; border: 0; background: transparent; overflow: hidden; }
+.report-dialog[open] { display: grid; place-items: center; }
+.report-dialog::backdrop { background: rgba(20, 14, 28, .8); }
+.report-dialog-box { display: flex; flex-direction: column; width: min(820px, calc(100vw - 24px)); height: calc(100dvh - 88px); margin-top: 32px; border-radius: 18px; overflow: hidden; background: #faf7fb; box-shadow: 0 24px 80px rgba(0, 0, 0, .45); }
+.report-dialog-title { margin: 0; padding: .55rem 1rem; font-size: .8rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: #7b3fa0; background: #f1e6f7; }
+.report-dialog-frame { flex: 1; width: 100%; border: 0; background: #faf7fb; }
+html.has-report-open { overflow: hidden; }
+@media (max-width: 600px) { .report-dialog-box { width: calc(100vw - 16px); height: calc(100dvh - 72px); margin-top: 48px; border-radius: 14px; } }
+
+/* Four tints of the one results colour, darkest to lightest around the
+   circle — not green, amber or red, which mean something else here. */
+:root {
+  --motive-openness: #b78ad6;
+  --motive-enhancement: #9a5fc2;
+  --motive-conservation: #6a3290;
+  --motive-transcendence: #4a1f68;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --motive-openness: #e2cdf3;
+    --motive-enhancement: #c79bec;
+    --motive-conservation: #a36dd0;
+    --motive-transcendence: #7d48a8;
+  }
+}
+
+/* Each signature pattern has its own colour, carried by everything that
+   comes from it, so the thread through the report is visible. */
+:root { --pat-p1: var(--accent); --pat-p2: var(--accent); --pat-p3: var(--accent); }
+
+/* ---------- what insights will I get? ----------
+   Two tiers, and a note: the free summary card — what is on it, beside a
+   real card drawn from the sample — then the full premium report by its four
+   numbered parts, then compatibility, free. */
+.insight-card-head {
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: .6rem 1rem;
+}
+.insight-card-head h2 { margin: 0; flex: 1 1 auto; }
+
+/* The free tier: what is on the card, and the card. */
+.insight-free {
+  display: grid; gap: 1.2rem; align-items: center;
+  padding: 1.2rem clamp(1rem, 3vw, 1.4rem);
+  background: linear-gradient(140deg, color-mix(in srgb, var(--accent-soft) 70%, var(--bg)), var(--bg));
+  border: 1px solid var(--line);
+}
+/* Beside the list on a laptop, under it on a phone: a deck of sample cards,
+   the front one whole and the next two stacked behind it, tilted and fading,
+   with arrows and dots under it. Nothing scrolls, so there is no scrollbar. */
+@media (min-width: 760px) { .insight-free { grid-template-columns: minmax(0, 1fr) 310px; } }
+.insight-deck-wrap { display: flex; flex-direction: column; align-items: center; gap: .9rem; min-width: 0; }
+/* The stack peeks out either side of the front card; on the narrowest phones
+   it is trimmed at the tier's edge rather than pushing the page sideways.
+   clip, not hidden, so it never becomes a scroll box. */
+.insight-free { overflow-x: clip; }
+.insight-deck {
+  /* Before the cards are fitted, a size that already fits a small phone;
+     drawInsightPreview sets the real one, as large as the column allows. */
+  --peek: 22px; --deck-w: min(300px, calc(100vw - 120px)); --deck-h: calc(var(--deck-w) * 1.7778);
+  position: relative; width: calc(var(--deck-w) + 2 * var(--peek)); height: calc(var(--deck-h) + 24px);
+}
+/* Every card sits centred; the one after the front peeks out on the right,
+   the one before it on the left, smaller, tilted and faded, and the rest
+   wait out of sight behind the middle. */
+.insight-deck .insight-preview {
+  position: absolute; left: var(--peek); top: 12px; margin: 0; transform-origin: 50% 50%;
+  transition: transform .45s cubic-bezier(.2, .8, .2, 1), opacity .45s ease, filter .45s ease;
+}
+.insight-deck .insight-preview-frame { width: var(--deck-w); height: var(--deck-h); transform: none; }
+.insight-deck .insight-preview.is-front:hover .insight-preview-frame,
+.insight-deck .insight-preview.is-front:focus-visible .insight-preview-frame { transform: translateY(-3px); }
+.insight-deck .insight-preview[data-pos="0"] { z-index: 5; }
+.insight-deck .insight-preview[data-pos="1"] {
+  z-index: 4; opacity: .6; filter: saturate(.8);
+  transform: translateX(calc(var(--peek) + var(--deck-w) * .06)) rotate(4deg) scale(.88);
+}
+.insight-deck .insight-preview[data-pos="prev"] {
+  z-index: 4; opacity: .6; filter: saturate(.8);
+  transform: translateX(calc(-1 * (var(--peek) + var(--deck-w) * .06))) rotate(-4deg) scale(.88);
+}
+.insight-deck .insight-preview[data-pos="rest"] { z-index: 1; opacity: 0; transform: scale(.8); }
+.insight-deck .insight-preview:not(.is-front) { pointer-events: none; cursor: default; }
+.insight-deck .insight-preview:not(.is-front) .insight-preview-expand { opacity: 0; }
+.insight-deck .insight-preview:not(.is-front) .insight-preview-frame { transform: none; }
+.insight-preview-expand { transition: opacity .3s ease; }
+.insight-deck-nav { display: flex; align-items: center; gap: .9rem; }
+.insight-deck-step {
+  display: grid; place-items: center; width: 40px; height: 40px; padding: 0; cursor: pointer;
+  border-radius: 50%; border: 1px solid var(--line); background: var(--bg-alt); color: var(--ink);
+  box-shadow: 0 8px 20px -12px rgba(60, 20, 90, .55);
+}
+.insight-deck-step:hover, .insight-deck-step:focus-visible { border-color: var(--accent); color: var(--accent); outline: none; }
+.insight-deck-step svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.insight-deck-dots { display: flex; gap: 6px; }
+.insight-deck-dots i { width: 7px; height: 7px; border-radius: 999px; background: color-mix(in srgb, var(--accent) 28%, transparent); transition: width .3s ease, background .3s ease; }
+.insight-deck-dots i.is-on { width: 20px; background: var(--accent); }
+@media (prefers-reduced-motion: reduce) { .insight-deck .insight-preview { transition: none; } }
+
+/* The card itself: tilted, lifted, and a tap away from full screen. */
+.insight-preview {
+  position: relative; margin: 0 auto; padding: 0; border: 0; background: none; cursor: zoom-in;
+  display: block; width: fit-content; font: inherit; color: inherit; border-radius: 18px;
+}
+.insight-preview-frame {
+  display: block; border-radius: 18px; overflow: hidden; box-shadow: 0 18px 40px -18px rgba(60, 20, 90, .45);
+  transform: rotate(-2deg); transition: transform .3s ease;
+}
+.insight-preview:hover .insight-preview-frame, .insight-preview:focus-visible .insight-preview-frame { transform: rotate(0deg) translateY(-3px); }
+/* The front page's cards are pictures (media/cards, README "Muse only: the upload version removed"). */
+.insight-preview-frame img { display: block; width: 100%; height: 100%; }
+.card-dialog-img { display: block; width: auto; height: auto; max-width: 94vw; max-height: calc(100dvh - 5rem); border-radius: 22px; }
+.insight-preview-expand {
+  position: absolute; right: -6px; bottom: -6px; display: grid; place-items: center;
+  width: 2.2rem; height: 2.2rem; border-radius: 999px; background: var(--accent); color: var(--bg);
+  box-shadow: 0 6px 16px -6px rgba(60, 20, 90, .6);
+}
+.insight-preview-expand svg { width: 1.05rem; height: 1.05rem; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+@media (prefers-reduced-motion: reduce) { .insight-preview-frame { transition: none; } }
+/* Psyche Together under Ask PsycheAI (16 Nov 2026): a card of its own, in the brand's gradient. */
+.insight-together { margin-top: .9rem; padding: 1.05rem 1.1rem 1rem; border-radius: 16px; position: relative; overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--accent) 28%, var(--line));
+  background: radial-gradient(120% 120% at 0% 0%, color-mix(in srgb, var(--accent-2) 10%, var(--bg-alt)) 0%, color-mix(in srgb, var(--accent) 7%, var(--bg-alt)) 50%, var(--bg-alt) 100%); }
+.insight-together h3 { margin: 0; font-size: 1.02rem; display: flex; align-items: center; flex-wrap: wrap; gap: .35rem; }
+/* The three sources as a triangle beside the five chapters, which are the core (16 Nov 2026). */
+.it-body { display: grid; grid-template-columns: 280px minmax(0, 1fr); gap: 1.2rem; align-items: center; }
+/* Fixed in pixels so the lines meet the dots: corners at (140, 52), (52, 198) and (228, 198). */
+.it-tri { position: relative; width: 280px; height: 250px; margin: 0 auto; }
+.it-tri-lines { position: absolute; inset: 0; width: 280px; height: 250px; }
+.it-tri-lines polygon { fill: color-mix(in srgb, var(--accent) 7%, transparent); stroke: color-mix(in srgb, var(--accent) 45%, transparent); stroke-width: 1.6; stroke-dasharray: 4 4; }
+.it-node { position: absolute; width: 104px; display: flex; flex-direction: column; align-items: center; text-align: center; font-size: 11.5px; line-height: 15px; color: var(--ink-soft); }
+.it-node b { font-size: 13px; line-height: 16px; color: var(--ink); }
+.it-node-0 { top: 0; left: 88px; }
+.it-node-0 b { order: 1; }
+.it-node-0 span:not(.it-dot) { order: 2; }
+.it-node-0 .it-dot { order: 3; margin-top: 4px; }
+.it-node-1, .it-node-2 { top: 181px; }
+.it-node-1 { left: 0; }
+.it-node-2 { left: 176px; }
+.it-node-1 .it-dot, .it-node-2 .it-dot { margin-bottom: 4px; }
+.it-dot { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; color: #fff; background: linear-gradient(135deg, var(--accent), var(--accent-2)); box-shadow: 0 0 0 4px var(--bg-alt); }
+.it-dot .line-icon { width: 18px; height: 18px; }
+.it-mid { position: absolute; left: 140px; top: 158px; transform: translate(-50%, -50%); width: 124px; margin: 0; display: flex; flex-direction: column; gap: 3px; text-align: center; font-size: 11px; font-weight: 700; line-height: 14px; color: var(--ink); }
+.it-mid span + span { color: var(--accent); }
+.it-chapters-title { margin: 0 0 .4rem; font-size: .72rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-soft); }
+.insight-together .it-chapters ol { list-style: none; margin: 0; padding: 0; display: grid; gap: .25rem; }
+.it-chapters li { display: flex; gap: .6rem; align-items: baseline; padding: .28rem .65rem; border-radius: 10px; background: var(--bg-alt); border: 1px solid var(--line); }
+.it-num { flex: 0 0 auto; font-size: .78rem; font-weight: 800; color: var(--accent); font-variant-numeric: tabular-nums; }
+.it-chapters li div { display: flex; flex-direction: column; }
+.it-chapters b { font-size: .86rem; color: var(--ink); }
+.it-chapters li span:not(.it-num) { font-size: .78rem; color: var(--ink-soft); }
+/* The sample report, for a made-up couple, on PsycheAI's own app (18 Nov 2026). */
+@media (max-width: 720px) {
+  .it-body { grid-template-columns: 1fr; gap: .9rem; }
+}
+@media (max-width: 560px) {
+  .insight-together { padding: .9rem .9rem .85rem; }
+}
+/* The triangle is drawn in pixels: on the smallest phones it shrinks as a whole, so its lines still meet its dots. */
+@media (max-width: 380px) {
+  .it-tri { zoom: .8; }
+}
+/* On any laptop the nav stands down the left. Where the screen is too narrow
+   to centre the report with the nav beside it, the report moves right
+   to make room rather than the nav giving up its column. */
+@media (min-width: 1000px) {
+  body:has(#view-profile:not([hidden]) #profile-body .part-nav) main.container {
+    margin-left: max(248px, calc((100vw - var(--page-w)) / 2)); margin-right: auto;
+    max-width: min(var(--page-w), calc(100vw - 248px));
+  }
+}
+
+/* The data popout, compact: title, a short line, the sources in a list of
+   their own that scrolls when the screen is short (with a visible bar), and
+   everything else fixed around it. */
+:root[data-theme="dark"] .offline-note { color: #6fd39b; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .offline-note { color: #6fd39b; } }
+/* Where a first upload stands: Instagram, or three chats. */
+:root[data-theme="dark"] .ds-minimum.is-met { color: #6fd39b; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .ds-minimum.is-met { color: #6fd39b; } }
+/* ---- the guides (/instagram-personality-test and its siblings) ----
+   Static pages for search: the site's nav, hero band, cards and buttons, and
+   a closing call to start. */
+.guide-page .container { max-width: 760px; }
+.guide-hero { padding-bottom: 1.6rem; }
+/* The front page's hero is two columns for its video; a guide's is one. */
+@media (min-width: 720px) { .guide-hero { display: block; } }
+.guide .btn { display: inline-flex; text-decoration: none; }
+.guide-hero h1 { margin: 0 0 .6rem; }
+.guide-hero .btn-row { margin: 1rem 0 0; }
+/* The search pages (tools/seo-pages.mjs): a breadcrumb over the hero, a
+   character's scene beside its name, and plain lists of links. */
+.crumbs { font-size: .82rem; color: var(--ink-soft); margin: 0 0 .8rem; }
+.crumbs a { color: var(--ink-soft); }
+.crumbs a:hover { color: var(--accent); }
+.seo-art-frame { float: right; width: 150px; height: 128px; margin: 0 0 .6rem 1rem; border-radius: 20px; overflow: hidden;
+  background: linear-gradient(135deg, var(--accent), var(--accent-2)); }
+.seo-art-frame .seo-art { display: block; width: 100%; height: 100%; }
+.guide-image { display: block; width: 100%; height: auto; margin: .4rem 0 1rem; border-radius: 16px; border: 1px solid var(--line); }
+.seo-links { list-style: none; margin: 0; padding: 0; display: grid; gap: .45rem; }
+.seo-links li { margin: 0; line-height: 1.45; }
+.guide .chip { display: inline-flex; padding: .15rem .6rem; border-radius: 999px; text-decoration: none; font-weight: 700; }
+@media (max-width: 560px) { .seo-art-frame { width: 110px; height: 94px; } }
+.guide .card h2 { margin-top: 0; }
+.card ol.guide-steps { list-style: decimal; padding-left: 1.3rem; line-height: 1.55; }
+.card ol.guide-steps li { margin-bottom: .5rem; padding-left: .2rem; }
+/* Who wrote a guide and when it last changed (tools/seo-pages.mjs). */
+.guide-byline { margin: .2rem 0 1rem; color: var(--ink-soft); font-size: .85rem; }
+.guide-byline a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+/* A ranked list of named entries: a heading and a paragraph for each. */
+.card ol.guide-list { margin: 0; padding-left: 1.4rem; line-height: 1.55; }
+.card ol.guide-list > li { margin-bottom: 1.1rem; padding-left: .2rem; }
+.card ol.guide-list > li::marker { font-weight: 700; color: var(--accent); }
+.card ol.guide-list h3 { margin: 0 0 .3rem; font-size: 1rem; }
+.card ol.guide-list p { margin: 0; color: var(--ink-soft); }
+.guide-faq h3 { margin: 1rem 0 .3rem; font-size: 1rem; }
+.guide-faq p { margin: 0; color: var(--ink-soft); line-height: 1.55; }
+.guide-cta { text-align: center; padding: 1.6rem 1rem 2rem; border-radius: 22px; background: var(--accent-soft); margin: 1.5rem 0 2rem; }
+.guide-cta h2 { margin: 0 0 .4rem; }
+.guide-cta p { margin: .3rem 0; }
+.footer-guides { margin: .4rem 0 0; font-size: .74rem; }
+
+/* The policy pages: plain reading, a dated line under the title. */
+.legal-meta { margin: .4rem 0 0; font-size: .85rem; color: var(--ink-soft); }
+.legal .section-card ul { margin: .3rem 0 0; padding-left: 1.2rem; }
+.legal .section-card li { margin: 0 0 .5rem; }
+.legal .section-card p:last-child { margin-bottom: 0; }
+/* Pink only while pressed (27 October 2026): on a phone :hover stuck after the tap, and focus came
+   back to the row from the file picker, so the row stayed pink, as it did while a file was read.
+   A mouse still gets it on hover; the keyboard gets an outline. */
+@media (hover: hover) {
+}
+/* The two groups' headings, small capitals; "Need one" ticks itself. */
+:root[data-theme="dark"] .ds-group.is-met { color: #6fd39b; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .ds-group.is-met { color: #6fd39b; } }
+/* What is still needed, beside "Required", in amber so it reads as the next step. */
+:root[data-theme="dark"] .ds-group .ds-need { color: #f0b54a; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .ds-group .ds-need { color: #f0b54a; } }
+
+/* The FAQ's foot: who is behind PsycheAI, in small print. */
+.about-founder { margin-top: 2.2rem; padding-top: 1rem; border-top: 1px solid var(--line); color: var(--ink-soft); }
+.about-founder p { margin: 0 0 .25rem; }
+.about-founder .about-founder-head { font-weight: 400; color: var(--ink); }
+.about-founder a { color: var(--accent); }
+/* Stacked, the offline zone first: five steps side by side left each too narrow to read. */
+:root[data-theme="dark"] .flow-steps b { font-size: .97rem; line-height: 1.3; margin-top: .2rem; color: var(--ink); }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .flow-zone .flow-steps li { background: rgba(255, 255, 255, .05); }
+  :root:not([data-theme="light"]) .flow-zone-off { background: rgba(111, 211, 155, .07); border-color: rgba(111, 211, 155, .4); }
+  :root:not([data-theme="light"]) .flow-zone-on { background: rgba(195, 155, 230, .07); border-color: rgba(195, 155, 230, .4); }
+  :root:not([data-theme="light"]) .flow-zone-on .flow-zone-label { background: #3a2a4d; color: #e6d4f7; }
+  :root:not([data-theme="light"]) .flow-zone-off .flow-zone-label { background: #1f3a2b; color: #a6e3c1; }
+}
+:root[data-theme="dark"] .flow-zone .flow-steps li { background: rgba(255, 255, 255, .05); }
+:root[data-theme="dark"] .flow-zone-off { background: rgba(111, 211, 155, .07); border-color: rgba(111, 211, 155, .4); }
+:root[data-theme="dark"] .flow-zone-off .flow-zone-label { background: #1f3a2b; color: #a6e3c1; }
+:root[data-theme="dark"] .flow-zone-on .flow-zone-label { background: #3a2a4d; color: #e6d4f7; }
+:root[data-theme="dark"] .flow-zone-on { background: rgba(195, 155, 230, .07); border-color: rgba(195, 155, 230, .4); }
+
+/* Why PsycheAI, and why not ChatGPT (25 October 2026): the same question to both, their answers side by side, then
+   where the data goes with each, a table on a phone too. Colours from the theme's tokens, so dark mode follows. */
+.vs-card h2 { margin: 0 0 4px; }
+.vs-card .vs-sub { margin: 0 0 16px; color: var(--ink-soft); }
+.vs-q { margin: 0 0 14px auto; width: fit-content; max-width: 92%; padding: 10px 16px; border-radius: 16px 16px 4px 16px; font-weight: 700;
+  color: #fff; background: linear-gradient(90deg, #8a3fd0, #e0457b); }
+.vs-answers { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.vs-ans { position: relative; border-radius: 16px; padding: 14px 16px 16px; font-size: .92rem; line-height: 1.45; }
+.vs-ans h3 { margin: 0 0 8px; font-size: 1rem; }
+.vs-ans p { margin: 0 0 8px; }
+.vs-ans p:last-child { margin-bottom: 0; }
+.vs-ans ul { margin: 0; padding-left: 20px; }
+.vs-ans li { margin: 2px 0; font-weight: 650; }
+.vs-them { background: color-mix(in srgb, var(--ink) 5%, var(--bg-alt)); border: 1px solid var(--line); color: var(--ink-soft); }
+.vs-them h3 { color: var(--ink-soft); }
+.vs-us { background: var(--bg-alt); border: 1.5px solid color-mix(in srgb, var(--accent) 35%, var(--bg-alt)); box-shadow: 0 8px 24px rgba(138, 63, 208, .1); }
+.vs-us h3 { color: var(--accent); }
+.vs-us p { font-style: italic; }
+.vs-us b { font-style: normal; color: #c2407a; }
+.vs-stamp { position: absolute; right: 12px; top: 12px; padding: 2px 10px; border-radius: 999px; font-size: .74rem; font-weight: 800; }
+.vs-them .vs-stamp { color: var(--ink-soft); border: 1.5px solid var(--line); background: var(--bg-alt); }
+.vs-us .vs-stamp { color: #fff; background: linear-gradient(90deg, #e0457b, #8a3fd0); }
+.vs-more { margin: .8rem 0 0; font-size: .86rem; text-align: center; }
+.vs-note { margin: 10px 0 0; font-size: .78rem; color: var(--ink-soft); text-align: center; }
+@media (max-width: 640px) {
+  .vs-answers { grid-template-columns: 1fr; }
+}
+
+/* A message to copy into Muse: one tap selects all of it (muse.html). */
+.paste { white-space: pre-wrap; word-break: break-word; -webkit-user-select: all; user-select: all; cursor: text; background: var(--bg-alt); border: 1.5px dashed var(--line); border-radius: 12px; padding: .7rem .8rem; margin: .5rem 0 .2rem; font: inherit; }
+
+/* The install card on /muse: the connector at a glance (what it does, how it
+   signs in, where it connects), the prompt to paste into Muse with a button to
+   copy it (copybutton.js; without script the prompt still selects in one tap),
+   and where to read more or report a problem. */
+.install-card { display: grid; gap: .9rem; }
+.install-head { display: flex; align-items: center; gap: .9rem; }
+.install-head h2 { margin: 0; }
+.install-icon { display: grid; place-items: center; width: 3.2rem; height: 3.2rem; border-radius: 14px; background: var(--accent-soft); color: var(--accent); flex: none; }
+.install-mark { width: 2rem; height: 2rem; }
+.install-kind { margin: .1rem 0 0; color: var(--ink-soft); font-size: .9rem; }
+.install-label { margin: 0 0 .3rem; font-size: .72rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-soft); }
+.install-card .paste { margin: 0; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .86rem; line-height: 1.55; }
+.install-actions { display: flex; flex-wrap: wrap; gap: .6rem; }
+.install-actions .btn { display: flex; align-items: center; justify-content: center; text-align: center; }
+.install-actions .install-copy { flex: 1 1 14rem; }
+.install-secondary { background: var(--bg-alt); color: var(--ink); border-color: var(--line); text-decoration: none; text-align: center; }
+.install-steps { margin: 0; padding-left: 1.2rem; }
+.sample-link { margin: .9rem 0 0; }
+.scope { margin: 0; display: grid; gap: .6rem; }
+.scope > div { display: grid; grid-template-columns: 5.2rem minmax(0, 1fr); gap: .8rem; align-items: baseline; padding: .6rem .8rem; border: 1px solid var(--line); border-radius: 12px; background: var(--bg); }
+.scope dt { font-size: .72rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); }
+.scope dd { margin: 0; }
+@media (max-width: 420px) { .scope > div { grid-template-columns: 1fr; gap: .2rem; } }
+#short .privacy-points { list-style: none; padding: 0; display: grid; gap: .7rem; }
+#short .privacy-points b { display: block; }
+@media (max-width: 560px) { .install-actions > * { flex: 1 1 100%; } }
+
+/* Muse first on the front page (5 Nov 2026, README "Muse first on the front page"): the prompt to paste
+   into Muse with its Copy button in the hero and again before the files, the Muse steps and data points. */
+.muse-prompt { background: var(--bg-alt); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); padding: .9rem 1rem; margin: 0 0 .2rem; }
+.muse-prompt-head { margin: 0 0 .45rem; font-size: .72rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-soft); }
+.muse-prompt-row { display: flex; flex-wrap: wrap; gap: .5rem; align-items: stretch; }
+.muse-prompt-row .paste { flex: 999 1 15rem; min-width: 0; margin: 0; font-weight: 700; color: var(--accent); background: var(--accent-soft); border-color: color-mix(in srgb, var(--accent) 35%, transparent); }
+.muse-prompt-row .btn { flex: 1 0 7.5rem; margin: 0; min-height: 44px; white-space: nowrap; }
+.muse-prompt-note { margin: .5rem 0 0; font-size: .82rem; color: var(--ink-soft); }
+.card .muse-points { list-style: none; margin: .4rem 0 .6rem; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); gap: .6rem; }
+.muse-points li { border: 1px solid var(--line); border-radius: 14px; padding: .75rem .85rem; font-size: .9rem; color: var(--ink-soft); line-height: 1.45; }
+.muse-points b { display: block; color: var(--ink); margin-bottom: .15rem; }
+.muse-cta { text-align: center; border: 1px solid color-mix(in srgb, var(--accent) 22%, var(--line)); background: radial-gradient(120% 140% at 50% 0%, color-mix(in srgb, var(--accent-2) 12%, var(--bg-alt)) 0%, color-mix(in srgb, var(--accent) 8%, var(--bg-alt)) 55%, var(--bg-alt) 100%); padding: 1.8rem 1.4rem 1.5rem; }
+.muse-cta-mark { width: 44px; height: 44px; margin: 0 auto .4rem; display: block; color: var(--accent); }
+.muse-cta h2 { margin: 0 0 .3rem; font-size: 1.5rem; letter-spacing: -.01em; }
+.muse-cta-sub { margin: 0 0 1rem; color: var(--ink-soft); font-size: .95rem; }
+.muse-cta .muse-prompt-row { max-width: 36rem; margin: 0 auto; text-align: left; }
+.muse-cta .muse-prompt-note { margin-top: .7rem; }
+.muse-prompt-row .paste[data-copy-by] { cursor: pointer; }
+/* On a phone the Copy button sits beside the prompt, which is a little smaller (5 Nov 2026), and sized to the
+   screen so it is two lines, "Install https://psycheai.io/skill" and the rest, from a 360px phone up (16 Dec 2026). */
+@media (max-width: 560px) {
+  .muse-prompt { padding: .75rem .8rem; }
+  .muse-prompt-row { flex-wrap: nowrap; gap: .45rem; }
+  .muse-prompt-row .paste { flex: 1 1 auto; font-size: min(.84rem, 3.25vw); padding: .55rem .5rem; line-height: 1.35; }
+  .muse-prompt-row .btn { flex: 0 0 auto; padding-left: .6rem; padding-right: .6rem; min-width: 3.5rem; }
+}
+
+/* On a wider screen the prompt fits on one line beside a compact Copy button (16 Nov 2026). */
+@media (min-width: 900px) {
+  .muse-prompt-row { flex-wrap: nowrap; gap: .5rem; align-items: center; }
+  .muse-prompt-row .paste { flex: 1 1 auto; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: .8rem; padding: .55rem .7rem; line-height: 1.4; }
+  .muse-prompt-row .btn { flex: 0 0 auto; min-height: 40px; padding: .45rem 1.1rem; font-size: .92rem; }
+}
+@media (min-width: 1260px) {
+  .muse-prompt-row .paste { font-size: .88rem; padding: .55rem .75rem; }
+}
+
+/* ---------- one brand, four products (15 Dec 2026, README "One brand, four products") ----------
+   Each product has its colour, set as --accent and --accent-2 inside its own box, so everything in the box that
+   already follows the accent (chips, dots, numbers, buttons) takes it: Coach purple, Party orange, Together red,
+   Pair pine. The logos are the PsycheAI orbits on a tile of that colour. */
+.prod-coach { --prod: #7b3fa0; --prod-2: #a356c9; }
+.insight-together { --prod: #b42c4f; --prod-2: #e0566b; --accent: #b42c4f; --accent-2: #e0566b; }
+.prod-pair { --prod: #2f6f53; --prod-2: #4e9a76; --accent: #2f6f53; --accent-2: #4e9a76; }
+@media (prefers-color-scheme: dark) {
+  .insight-together { --accent: #f08aa0; --accent-2: #f6a3b4; }
+  .prod-pair { --accent: #7fd1a8; --accent-2: #a2e0c0; }
+}
+.prod-logo { display: inline-block; width: 44px; height: 44px; flex: none; }
+.prod-logo-svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.pl-orbits { stroke: var(--logo); }
+.pl-core { fill: var(--logo); }
+.pl-heart { stroke: var(--logo); stroke-width: 2; stroke-linejoin: round; }
+.pl-mark { fill: var(--logo-2); }
+.pl-rays { stroke: var(--logo-2); fill: none; }
+.prod-logo-coach { --logo: #7b3fa0; }
+.prod-logo-party { --logo: #ea580c; --logo-2: #f59e0b; }
+.prod-logo-together { --logo: #b42c4f; --logo-2: #e0566b; }
+.prod-logo-pair { --logo: #2f6f53; --logo-2: #e5577a; }
+.prod-logo-sync { --logo: #2d5fa8; --logo-2: #6b8fd6; }
+.pl-ring { stroke: var(--logo); } .pl-ring-2 { stroke: var(--logo-2); }
+@media (prefers-color-scheme: dark) {
+  .prod-logo-coach { --logo: #c79bec; }
+  .prod-logo-party { --logo: #fb923c; --logo-2: #fcd34d; }
+  .prod-logo-together { --logo: #f08aa0; --logo-2: #f6a3b4; }
+  .prod-logo-pair { --logo: #7fd1a8; --logo-2: #f08cb0; }
+  .prod-logo-sync { --logo: #8fb0ee; --logo-2: #b9cdf5; }
+}
+
+/* The header, centred (16 Dec 2026, asked by Jared, option C): a panel as wide as the boxes below, a small pill,
+   the headline, the prompt under it, then the three promises in one soft strip with no box outlines. The mark sits
+   faint in the top right. */
+#view-welcome .hero { margin: calc(.9rem - clamp(1.2rem, 4vw, 2.5rem)) 0 1.6rem; border-radius: 28px; text-align: center;
+  padding: clamp(.9rem, 2.4vw, 1.3rem) clamp(1rem, 4vw, 2.4rem) clamp(1.2rem, 3vw, 1.8rem);
+  background:
+    radial-gradient(60% 90% at 50% 0%, color-mix(in srgb, var(--accent) 16%, transparent), transparent 70%),
+    radial-gradient(50% 80% at 100% 100%, color-mix(in srgb, var(--accent-2) 16%, transparent), transparent 70%),
+    radial-gradient(45% 70% at 0% 100%, color-mix(in srgb, var(--accent) 12%, transparent), transparent 70%); }
+/* Under the report bar, the panel keeps the bar's own small gap instead (see .report-promo). */
+#view-welcome .hero-mark { top: -3.2rem; right: -3.4rem; left: auto; transform: none; width: clamp(180px, 26vw, 300px); opacity: .1; }
+#view-welcome .hero-top { display: flex; flex-direction: column; align-items: center; }
+.hero-eyebrow { display: inline-flex; gap: .45rem; align-items: center; margin: 0 0 .55rem; padding: .3rem .8rem .3rem .35rem; border-radius: 999px;
+  font-size: .8rem; font-weight: 650; color: var(--ink-soft); text-align: left;
+  background: color-mix(in srgb, var(--bg-alt) 70%, transparent); border: 1px solid color-mix(in srgb, var(--accent) 14%, transparent); }
+.hero-eyebrow b { flex: none; padding: .1rem .5rem; border-radius: 999px; color: #fff; font-weight: 750; font-size: .72rem;
+  background: linear-gradient(135deg, var(--accent), var(--accent-2)); }
+#view-welcome .hero-top h1 { font-family: var(--font-head); font-weight: 750; letter-spacing: -.03em; font-size: clamp(1.9rem, 5vw, 3.1rem); margin-bottom: 1.3rem; }
+#view-welcome #muse-start { width: min(100%, 30rem); text-align: left; margin: 0 auto 1.9rem; }
+/* The three promises: one frosted strip, thin fading lines between them; stacked on a phone. */
+.pillars { list-style: none; width: 100%; max-width: 52rem; margin: 0 auto; padding: .35rem; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-radius: 20px; background: color-mix(in srgb, var(--bg-alt) 45%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--bg-alt) 60%, transparent); }
+.pillar { position: relative; display: flex; flex-direction: column; align-items: center; gap: .3rem; padding: .85rem .6rem .9rem; text-align: center; }
+.pillar + .pillar::before { content: ""; position: absolute; left: 0; top: 22%; bottom: 22%; width: 1px;
+  background: linear-gradient(transparent, color-mix(in srgb, var(--accent) 25%, transparent), transparent); }
+.pillar-num { font: 800 .72rem/1 var(--font-head); letter-spacing: .12em;
+  background: linear-gradient(135deg, var(--accent), var(--accent-2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.pillar-body { display: flex; flex-direction: column; align-items: center; gap: .12rem; min-width: 0; }
+.pillar b { font-family: var(--font-head); font-weight: 700; font-size: 1.02rem; line-height: 1.3; color: var(--ink); }
+/* Psyche Party and Psyche Together on one row at every width. */
+.pillar-products { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: .3rem; margin-top: .3rem; }
+.pn { white-space: nowrap; padding: .12rem .55rem; border-radius: 999px; font-size: .72rem; font-weight: 750; letter-spacing: .01em; text-decoration: none;
+  background: color-mix(in srgb, currentColor 10%, var(--bg-alt)); }
+.pn:hover { text-decoration: underline; text-underline-offset: 3px; }
+.pn-coach { color: #7b3fa0; }
+.pn-party { color: #c2410c; }
+.pn-together { color: #b42c4f; }
+.pn-pair { color: #2f6f53; }
+.pn-sync { color: #2d5fa8; }
+@media (prefers-color-scheme: dark) {
+  .pn-coach { color: #c79bec; } .pn-party { color: #fb923c; } .pn-together { color: #f08aa0; } .pn-pair { color: #7fd1a8; } .pn-sync { color: #8fb0ee; }
+}
+.pn-soon { white-space: nowrap; font-size: .72rem; font-weight: 600; color: var(--ink-soft); }
+@media (min-width: 701px) and (max-width: 900px) { .pn { padding: .1rem .42rem; font-size: .68rem; } .pillar { padding-inline: .35rem; } }
+@media (max-width: 700px) {
+  .pillars { grid-template-columns: 1fr; padding: .2rem .6rem; }
+  .pillar { flex-direction: row; text-align: left; gap: .8rem; padding: .8rem .3rem; }
+  .pillar + .pillar::before { left: 8%; right: 8%; top: 0; bottom: auto; width: auto; height: 1px;
+    background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--accent) 25%, transparent), transparent); }
+  .pillar-body { align-items: flex-start; }
+  .pillar-products { justify-content: flex-start; }
+  .pillar-num { font-size: 1rem; min-width: 1.6rem; }
+  #view-welcome .hero-mark { top: -2.4rem; right: -2.6rem; width: 150px; }
+}
+/* On a phone the headline is two lines, one per half, sized to the screen's width (16 Dec 2026, asked by Jared). */
+@media (max-width: 700px) { #view-welcome .hero-top h1 { font-size: min(1.9rem, 6.8vw); } }
+@media (max-width: 380px) { .hero-eyebrow { font-size: .72rem; padding-right: .6rem; } }
+/* On a laptop the prompt is one line, whole, with a small Copy beside it (16 Dec 2026, asked by Jared). */
+@media (min-width: 900px) {
+  #view-welcome #muse-start { width: min(100%, 36rem); padding: 1.1rem 1.15rem; }
+  #view-welcome #muse-start .paste { white-space: nowrap; overflow: visible; text-overflow: clip; font-size: .85rem; line-height: 1.35; padding: .55rem .75rem; display: flex; align-items: center; }
+  #view-welcome #muse-start .muse-prompt-row { flex-wrap: nowrap; align-items: stretch; }
+  #view-welcome #muse-start .muse-prompt-row .btn { flex: none; min-width: 4.8rem; min-height: 0; height: auto; padding: .4rem .95rem; font-size: .9rem; }
+}
+
+/* Muse only (README "Muse only"): with class="uploads-off" on <html>, nothing that loads files shows. */
+html:not(.uploads-off) [data-uploads-off] { display: none !important; }
+
+/* The boxes. */
+.prod { margin-top: .55rem; scroll-margin-top: 5rem; }
+.prod-head { display: flex; gap: .75rem; align-items: center; }
+.prod-head h3 { margin: 0; font-size: 1.15rem; display: flex; align-items: center; flex-wrap: wrap; gap: .4rem; }
+.prod-tag { margin: .1rem 0 0; font-size: .9rem; font-weight: 650; color: var(--prod); }
+
+.prod-coach { padding: 1.15rem clamp(1rem, 3vw, 1.4rem) 1.2rem; border-radius: 16px;
+  border: 1px solid color-mix(in srgb, #7b3fa0 30%, var(--line));
+  background: linear-gradient(140deg, color-mix(in srgb, var(--accent-soft) 75%, var(--bg)), var(--bg)); }
+.prod-coach .insight-free { margin-top: 1rem; padding: 0; background: none; border: 0; align-items: start; }
+/* The card on the left and the report's parts on the right on a laptop, as the Instagram post has them; the card
+   first, then the parts, on a phone. */
+@media (min-width: 760px) { .prod-coach .coach-body { grid-template-columns: 310px minmax(0, 1fr); column-gap: 2.6rem; align-items: start; } }
+/* Both labels on one line across the top, left-aligned: the card's over the card, the report's over its parts. */
+.coach-label { align-self: stretch; margin: 0 0 .6rem; font-size: .78rem; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; color: var(--accent); text-align: left; }
+.insight-card .coach-parts { list-style: none; margin: 0; padding: 0; display: grid; gap: .5rem; }
+.coach-parts li { display: flex; align-items: center; gap: .8rem; padding: .7rem .9rem; border-radius: 14px; background: var(--bg-alt);
+  box-shadow: 0 1px 2px rgba(36, 26, 46, .05), 0 6px 18px -10px rgba(123, 63, 160, .35); }
+.coach-num { flex: none; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; font-weight: 800; color: #fff;
+  background: linear-gradient(140deg, var(--accent), var(--accent-2)); }
+.coach-parts li > span:last-child { display: flex; flex-direction: column; min-width: 0; }
+.coach-parts b { font-size: 1rem; line-height: 1.3; color: var(--ink); }
+.coach-parts li span span { font-size: .84rem; line-height: 1.35; color: var(--ink-soft); }
+.insight-card .coach-purpose { list-style: none; margin: .9rem 0 0; padding: 0; display: grid; gap: .25rem; font-size: .9rem; line-height: 1.45; color: var(--ink-soft); }
+.coach-purpose b { color: var(--ink); }
+.coach-also { margin: .45rem 0 .9rem; font-size: .82rem; color: var(--ink-soft); }
+
+.prod-pair { padding: 1.15rem 1.2rem 1.2rem; border-radius: 16px;
+  border: 1px solid color-mix(in srgb, #2f6f53 30%, var(--line));
+  background: radial-gradient(110% 120% at 100% 0%, color-mix(in srgb, #4e9a76 13%, var(--bg-alt)) 0%, var(--bg-alt) 65%); }
+
+/* One shape for all four boxes (15 Dec 2026, asked by Jared): the logo, title and tagline; one big line; three
+   facts as chips; then the box's own part, and its button. Only the colour changes, through --prod and --prod-2. */
+.prod-coach { --prod: #7b3fa0; --prod-2: #c0509a; }
+.prod-party { --prod: #e0550b; --prod-2: #f59e0b; }
+.prod-together { --prod: #b42c4f; --prod-2: #e0566b; }
+.prod-pair { --prod: #2f6f53; --prod-2: #4e9a76; }
+.prod-sync { --prod: #2d5fa8; --prod-2: #6b8fd6; }
+.insight-card .prod { position: relative; overflow: hidden; margin-top: .75rem; padding: 1.3rem clamp(1rem, 3vw, 1.5rem) 1.35rem; border-radius: 20px;
+  border: 1px solid color-mix(in srgb, var(--prod) 22%, var(--line));
+  background: radial-gradient(110% 80% at 100% 0%, color-mix(in srgb, var(--prod-2) 13%, transparent) 0%, transparent 60%),
+    linear-gradient(180deg, color-mix(in srgb, var(--prod) 5%, var(--bg-alt)), var(--bg-alt));
+  box-shadow: 0 1px 2px rgba(36, 26, 46, .04), 0 16px 36px -24px color-mix(in srgb, var(--prod) 60%, transparent); }
+.insight-card .prod-head .prod-logo { flex: none; width: 48px; height: 48px; }
+.insight-card .prod-head h3 { font-size: 1.2rem; letter-spacing: -.01em; }
+.insight-card .prod-tag { margin-top: .12rem; font-size: .9rem; font-weight: 700; color: var(--prod-ink, var(--prod)); }
+.prod-badge { display: inline-block; padding: .12rem .55rem; border-radius: 999px; font-size: .68rem; font-weight: 800; letter-spacing: .04em; line-height: 1.5; }
+.prod-badge-free { color: #166534; background: color-mix(in srgb, #22c55e 16%, var(--bg-alt)); }
+.prod-badge-new, .prod-badge-soon { text-transform: uppercase; color: #fff; background: linear-gradient(135deg, var(--prod), var(--prod-2)); }
+/* Three points: stacked on a phone, three cards side by side on a laptop. */
+.insight-card .prod-points { list-style: none; margin: 1.05rem 0 0; padding: 0; display: grid; gap: .55rem; }
+.prod-points li { display: flex; gap: .75rem; align-items: flex-start; padding: .85rem .95rem; border-radius: 14px; background: var(--bg-alt);
+  font-size: .86rem; line-height: 1.45; color: var(--ink-soft);
+  box-shadow: 0 1px 2px rgba(36, 26, 46, .05), 0 8px 22px -16px color-mix(in srgb, var(--prod) 70%, transparent); }
+.prod-points b { display: block; margin-bottom: .1rem; font-size: .95rem; color: var(--ink); }
+.prod-icon { flex: none; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; color: #fff;
+  background: linear-gradient(140deg, var(--prod), var(--prod-2)); }
+.prod-icon .line-icon { width: 17px; height: 17px; }
+@media (min-width: 760px) {
+  .insight-card .prod-points { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .75rem; }
+  .prod-points li { flex-direction: column; gap: .6rem; padding: 1rem 1.05rem; }
+}
+.prod-cta { display: inline-flex; align-items: center; margin-top: 1.15rem; padding: .62rem 1.25rem; border: 0; border-radius: 999px;
+  font: inherit; font-size: .92rem; font-weight: 800; text-decoration: none; cursor: pointer; color: #fff;
+  background: linear-gradient(135deg, var(--prod), var(--prod-2)); box-shadow: 0 10px 22px -12px color-mix(in srgb, var(--prod) 85%, transparent); }
+.prod-cta:hover { filter: brightness(1.05); color: #fff; }
+.prod-foot { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; margin-top: 1.15rem; }
+.prod-foot .prod-cta { margin-top: 0; }
+.prod-note { margin: 0; font-size: .78rem; color: var(--ink-soft); }
+/* Coach: the card and the report under the same opening. */
+/* The line that says what the Psyche is: a detailed personality test with no questions asked (16 Dec 2026). */
+.coach-lede { margin: 1rem 0 0; padding: .7rem .9rem; border-radius: 12px; background: var(--accent-soft); font-size: .92rem; line-height: 1.45; color: var(--ink-soft); }
+.coach-lede b { display: block; color: var(--ink); font-size: 1rem; }
+.prod-coach .insight-free.coach-body { margin-top: 0; }
+/* The test's two results hang from it: each label is a pill in the same shade, joined to the box by a stem. */
+.prod-coach .coach-label { position: relative; align-self: flex-start; width: fit-content; margin: 1.25rem 0 .7rem; padding: .3rem .75rem; border-radius: 999px; background: var(--accent-soft); }
+.prod-coach .coach-label::before { content: ""; position: absolute; left: 1.1rem; bottom: 100%; width: 3px; height: 1.25rem; border-radius: 2px; background: color-mix(in srgb, var(--accent) 30%, transparent); }
+@media (max-width: 759px) { .prod-coach .coach-report .coach-label::before { display: none; } }
+.coach-label small { font-size: inherit; font-weight: 700; color: var(--ink-soft); letter-spacing: .04em; text-transform: none; }
+.prod-coach .coach-also { margin: .45rem 0 0; }
+/* Together: the triangle and the chapters, the chapters as one list rather than five boxes. */
+.prod-together .it-body { margin-top: 1.05rem; }
+.insight-card .prod-together .it-chapters ol { gap: 0; border-radius: 14px; overflow: hidden; background: var(--bg-alt);
+  box-shadow: 0 1px 2px rgba(36, 26, 46, .05), 0 8px 22px -16px color-mix(in srgb, var(--prod) 70%, transparent); }
+.prod-together .it-chapters li { padding: .5rem .9rem; border: 0; border-radius: 0; background: none; }
+.prod-together .it-chapters li + li { border-top: 1px solid color-mix(in srgb, var(--prod) 12%, var(--line)); }
+/* On a phone: a smaller head, so title, badges and tagline sit tight beside the logo, and tighter points. */
+@media (max-width: 560px) {
+  .insight-card .prod { padding: 1.1rem .95rem 1.15rem; }
+  .insight-card .prod-head { gap: .6rem; align-items: flex-start; }
+  .insight-card .prod-head .prod-logo { width: 40px; height: 40px; margin-top: .1rem; }
+  .insight-card .prod-head h3 { font-size: 1.08rem; gap: .3rem; }
+  .insight-card .prod-tag { font-size: .8rem; text-wrap: balance; }
+  .prod-points li { padding: .7rem .8rem; }
+}
+@media (max-width: 560px) { .prod-together .prod-badge-new { display: none; } }
+
+/* Party's first box: players, time and price, one to a line (15 Dec 2026). */
+.prod-points li.prod-stats { display: grid; gap: .6rem; align-content: center; }
+.prod-stat { display: flex; align-items: center; gap: .7rem; }
+.prod-stat b { display: inline; margin: 0; font-size: 1.1rem; color: var(--ink); }
+.prod-stat > span:last-child { font-size: .86rem; color: var(--ink-soft); }
+@media (min-width: 760px) { .prod-points li.prod-stats { display: grid; } }
+/* Together's foot: the button, and its notes in grey under it. */
+.prod-together .prod-foot { flex-direction: column; align-items: flex-start; }
+.prod-together .prod-note { max-width: 46rem; line-height: 1.5; }
+.prod-stat > span:last-child b { display: block; line-height: 1.2; }
+.prod-stat > span:last-child { line-height: 1.3; }
+/* The privacy section under the products (15 Dec 2026): the same rounded box and white cards, in the brand's purple. */
+#view-welcome .muse-data-card { --prod: #7b3fa0; --prod-2: #c0509a; margin-top: 1.2rem; padding: 1.3rem clamp(1rem, 3vw, 1.5rem) 1.2rem; border-radius: 20px;
+  border: 1px solid color-mix(in srgb, var(--prod) 22%, var(--line));
+  background: radial-gradient(110% 80% at 100% 0%, color-mix(in srgb, var(--prod-2) 10%, transparent) 0%, transparent 60%),
+    linear-gradient(180deg, color-mix(in srgb, var(--prod) 4%, var(--bg-alt)), var(--bg-alt));
+  box-shadow: 0 1px 2px rgba(36, 26, 46, .04), 0 16px 36px -24px color-mix(in srgb, var(--prod) 60%, transparent); }
+#view-welcome .muse-data-card .muse-points li { border: 0; background: var(--bg-alt); padding: .9rem 1rem;
+  box-shadow: 0 1px 2px rgba(36, 26, 46, .05), 0 8px 22px -16px color-mix(in srgb, var(--prod) 70%, transparent); }
+/* On a phone, Party's players, time and price sit side by side, so the box stays short. */
+@media (max-width: 759px) {
+  .prod-points li.prod-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .4rem; }
+  .prod-stat { flex-direction: column; text-align: center; gap: .35rem; }
+  .prod-stat > span:last-child { font-size: .76rem; }
+}
+/* Simpler icons for Party and Pair (15 Dec 2026, asked by Jared): the line icon alone, in the product's colour. */
+.insight-card .prod-icon { width: auto; height: auto; border-radius: 0; background: none; color: var(--prod-ink, var(--prod)); }
+.insight-card .prod-icon .line-icon { width: 24px; height: 24px; }
+/* The privacy section, friendlier (15 Dec 2026): a shield, the path a read takes, then the four promises with icons. */
+#view-welcome .muse-data-card { text-align: center; }
+.pv-mark { display: inline-grid; place-items: center; width: 52px; height: 52px; border-radius: 16px; color: #fff;
+  background: linear-gradient(140deg, #7b3fa0, #d1477a); box-shadow: 0 10px 24px -12px rgba(123, 63, 160, .8); }
+.pv-mark .line-icon { width: 28px; height: 28px; }
+#view-welcome .muse-data-card h2 { margin-top: .6rem; }
+/* Two small labels split the card: how it works (the steps), where your data goes (the cards) (16 Dec 2026). */
+.pv-label { margin: 1.3rem 0 .2rem; font-size: .74rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+.pv-step-text { display: flex; flex-direction: column; gap: .15rem; }
+.pv-products { display: flex; flex-wrap: wrap; justify-content: center; gap: .25rem; margin-top: .3rem; }
+.pv-step-text .pv-products .pn { font-size: .68rem; }
+.pv-step-text > span:not(.pv-products) { font-size: .78rem; font-weight: 500; line-height: 1.35; color: var(--ink-soft); }
+.card .pv-flow { list-style: none; margin: .7rem auto 1rem; padding: 0; max-width: 40rem; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.pv-flow li { position: relative; display: flex; flex-direction: column; align-items: center; gap: .4rem; font-size: .8rem; font-weight: 700; color: var(--ink); line-height: 1.25; }
+/* The dashed line between steps, behind the icons. */
+.pv-flow li + li::before { content: ''; position: absolute; top: 22px; right: calc(50% + 26px); width: calc(100% - 52px); border-top: 2px dashed color-mix(in srgb, #7b3fa0 35%, transparent); }
+.pv-step-icon { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; color: #7b3fa0; background: var(--bg-alt);
+  border: 1.5px solid color-mix(in srgb, #7b3fa0 30%, transparent); box-shadow: 0 6px 16px -10px rgba(123, 63, 160, .6); }
+.pv-flow li:last-child .pv-step-icon { color: #fff; border: 0; background: linear-gradient(140deg, #7b3fa0, #d1477a); }
+.pv-step-icon .line-icon { width: 21px; height: 21px; }
+#view-welcome .muse-data-card .muse-points { text-align: left; }
+#view-welcome .muse-data-card .muse-points li { display: flex; gap: .8rem; align-items: flex-start; }
+.pv-icon { flex: none; display: grid; place-items: center; width: 38px; height: 38px; border-radius: 12px; color: #7b3fa0;
+  background: color-mix(in srgb, #7b3fa0 10%, var(--bg-alt)); }
+.pv-icon .line-icon { width: 20px; height: 20px; }
+@media (prefers-color-scheme: dark) {
+  .pv-step-icon, .pv-icon { color: #c9a3e6; }
+}
+/* On a phone the steps stack, each icon beside its words, joined by a dashed line down. */
+@media (max-width: 600px) {
+  .card .pv-flow { grid-template-columns: 1fr; gap: .7rem; max-width: 22rem; margin-left: auto; margin-right: auto; text-align: left; }
+  .card .pv-flow li { flex-direction: row; align-items: center; justify-content: flex-start; gap: .8rem; font-size: .86rem; }
+  .card .pv-flow .pv-step-icon { flex: none; }
+  .pv-products { justify-content: flex-start; }
+  .card .pv-flow li + li::before { top: -.7rem; left: 21px; right: auto; width: 0; height: .7rem; border-top: 0; border-left: 2px dashed color-mix(in srgb, #7b3fa0 35%, transparent); }
+}
+
+/* Dark theme: the products' words and icons in lighter shades of their colours (the filled buttons keep the deep ones,
+   under white text), and the green badge light on dark. */
+@media (prefers-color-scheme: dark) {
+  .prod-coach { --prod-ink: #c99be8; }
+  .prod-party { --prod-ink: #fdba74; }
+  .prod-together { --prod-ink: #f4a3b5; }
+  .prod-pair { --prod-ink: #8fd6b2; }
+  .prod-sync { --prod-ink: #a9c2f2; }
+  .prod-badge-free { color: #86efac; background: color-mix(in srgb, #22c55e 18%, var(--bg-alt)); }
+}
+.nowrap { white-space: nowrap; }
+
+/* Psyche Party and Psyche Sync, the two friends-and-family products, side by side on a laptop (17 Dec 2026, asked by
+   Jared), each with its stats and one short grey paragraph, their buttons lined up at the bottom. */
+.insight-card .prod-duo { display: grid; gap: .75rem; margin-top: .75rem; }
+.insight-card .prod-duo .prod { margin-top: 0; display: flex; flex-direction: column; }
+.insight-card .prod-duo .prod-points { grid-template-columns: minmax(0, 1fr); }
+.insight-card .prod-duo .prod-points li.prod-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .4rem; }
+.insight-card .prod-duo .prod-stat { flex-direction: column; text-align: center; gap: .35rem; }
+.insight-card .prod-duo .prod-stat > span:last-child { font-size: .78rem; }
+.prod-blurb { margin: .85rem 0 0; font-size: .86rem; line-height: 1.5; color: var(--ink-soft); }
+.insight-card .prod-duo .prod > .prod-cta, .insight-card .prod-duo .prod > .prod-foot { margin-top: auto; padding-top: 0; }
+.insight-card .prod-duo .prod-blurb { margin-bottom: 1.15rem; }
+.insight-card .prod-duo .prod-foot { flex-direction: column; align-items: flex-start; }
+.insight-card .prod-duo .prod > .prod-cta { align-self: stretch; justify-content: center; padding: .72rem 1.25rem;
+  box-shadow: 0 6px 16px -10px color-mix(in srgb, var(--prod) 70%, transparent); }
+@media (min-width: 900px) { .insight-card .prod-duo { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+.prod-blurb b { color: var(--ink); font-weight: 650; }

@@ -1,0 +1,282 @@
+{
+  "mulan-personality": {
+    "published": "2026-10-12",
+    "modified": "2026-12-16",
+    "hash": "28358e386d7fdd1a"
+  },
+  "rapunzel-personality": {
+    "published": "2026-10-12",
+    "modified": "2026-12-16",
+    "hash": "d21f94e7c010c8ed"
+  },
+  "dr-watson-personality": {
+    "published": "2026-10-21",
+    "modified": "2026-12-16",
+    "hash": "6a5146b8ff6c39c0"
+  },
+  "the-tin-man-personality": {
+    "published": "2026-10-21",
+    "modified": "2026-12-16",
+    "hash": "24ae650bfed4cd9e"
+  },
+  "odysseus-personality": {
+    "published": "2026-10-21",
+    "modified": "2026-12-16",
+    "hash": "07b7757bec2da700"
+  },
+  "sherlock-holmes-personality": {
+    "published": "2026-10-21",
+    "modified": "2026-12-16",
+    "hash": "8f8507f3160c308a"
+  },
+  "characters": {
+    "published": "2026-10-12",
+    "modified": "2026-12-16",
+    "hash": "7b12599fcd45f409"
+  },
+  "intj-personality": {
+    "published": "2026-10-12",
+    "modified": "2026-12-16",
+    "hash": "517a3c2524942d90"
+  },
+  "intp-personality": {
+    "published": "2026-10-12",
+    "modified": "2026-12-16",
+    "hash": "fe79c26ecf36bbc9"
+  },
+  "entj-personality": {
+    "published": "2026-10-12",
+    "modified": "2026-12-16",
+    "hash": "21e1ea160e9f81d4"
+  },
+  "entp-personality": {
+    "published": "2026-10-12",
+    "modified": "2026-12-16",
+    "hash": "f08e16dc5a254a93"
+  },
+  "infj-personality": {
+    "published": "2026-10-12",
+    "modified": "2026-12-16",
+    "hash": "435be6b0d3ff1792"
+  },
+  "infp-personality": {
+    "published": "2026-10-12",
+    "modified": "2026-12-16",
+    "hash": "73c2321900fa398d"
+  },
+  "enfj-personality": {
+    "published": "2026-10-12",
+    "modified": "2026-12-16",
+    "hash": "fe0d3283a0549383"
+  },
+  "enfp-personality": {
+    "published": "2026-10-12",
+    "modified": "2026-12-16",
+    "hash": "dd5ef53c17c3c6d0"
+  },
+  "istj-personality": {
+    "published": "2026-10-12",
+    "modified": "2026-12-16",
+    "hash": "8b9ee003502eeb6d"
+  },
+  "isfj-personality": {
+    "published": "2026-10-12",
+    "modified": "2026-12-16",
+    "hash": "fe29fe34ba61c03c"
+  },
+  "estj-personality": {
+    "published": "2026-10-12",
+    "modified": "2026-12-16",
+    "hash": "b515cdb6effa5bf6"
+  },
+  "esfj-personality": {
+    "published": "2026-10-12",
+    "modified": "2026-12-16",
+    "hash": "1ec43109f52647cb"
+  },
+  "istp-personality": {
+    "published": "2026-10-12",
+    "modified": "2026-12-16",
+    "hash": "b349c36344b475b7"
+  },
+  "isfp-personality": {
+    "published": "2026-10-12",
+    "modified": "2026-12-16",
+    "hash": "a312fa9650c00d13"
+  },
+  "estp-personality": {
+    "published": "2026-10-12",
+    "modified": "2026-12-16",
+    "hash": "3a64c3ee17a3527e"
+  },
+  "esfp-personality": {
+    "published": "2026-10-12",
+    "modified": "2026-12-16",
+    "hash": "fa18116c0f9b991e"
+  },
+  "mbti-types": {
+    "published": "2026-10-12",
+    "modified": "2026-12-16",
+    "hash": "0dce97260ef3179f"
+  },
+  "psyche-personality-test": {
+    "published": "2026-10-20",
+    "modified": "2026-12-16",
+    "hash": "4844e352971edb7d"
+  },
+  "ai-personality-coach": {
+    "published": "2026-10-20",
+    "modified": "2026-12-17",
+    "hash": "50f28a1802b03f33"
+  },
+  "love-language-test": {
+    "published": "2026-10-12",
+    "modified": "2026-12-16",
+    "hash": "37c220bdad3a57e5"
+  },
+  "big-five-personality-test": {
+    "published": "2026-10-12",
+    "modified": "2026-12-16",
+    "hash": "10e43ab878f1b719"
+  },
+  "what-instagram-knows-about-you": {
+    "published": "2026-10-12",
+    "modified": "2026-12-16",
+    "hash": "7f765e55d6984a1b"
+  },
+  "best-friend-compatibility-test": {
+    "published": "2026-10-12",
+    "modified": "2026-12-16",
+    "hash": "18a5aed48b091f68"
+  },
+  "best-free-personality-tests": {
+    "published": "2026-10-24",
+    "modified": "2026-12-16",
+    "hash": "cf542706d635b224"
+  },
+  "best-ai-life-coach-apps": {
+    "published": "2026-10-24",
+    "modified": "2026-12-17",
+    "hash": "4935120cf0a99101"
+  },
+  "best-friendship-compatibility-tests": {
+    "published": "2026-10-24",
+    "modified": "2026-12-16",
+    "hash": "c32afae08ef1c392"
+  },
+  "am-i-in-the-wrong-job": {
+    "published": "2026-10-24",
+    "modified": "2026-12-16",
+    "hash": "1430979bea95e928"
+  },
+  "what-will-i-regret-when-im-old": {
+    "published": "2026-10-24",
+    "modified": "2026-12-17",
+    "hash": "953859fe7e1c057f"
+  },
+  "why-do-we-fight-over-small-things": {
+    "published": "2026-10-24",
+    "modified": "2026-12-16",
+    "hash": "0bc4831ef4b5f763"
+  },
+  "mbti-test-from-instagram-chats": {
+    "published": "2026-10-26",
+    "modified": "2026-12-16",
+    "hash": "93aa785fae7828e5"
+  },
+  "chatgpt-tell-me-about-myself": {
+    "published": "2026-10-25",
+    "modified": "2026-12-17",
+    "hash": "3cdd3779dd2f90ee"
+  },
+  "party-games-for-adults": {
+    "published": "2026-12-14",
+    "modified": "2026-12-14",
+    "hash": "92452abbacc877a3"
+  },
+  "games-like-jackbox": {
+    "published": "2026-12-14",
+    "modified": "2026-12-14",
+    "hash": "77e07cefd5b0241a"
+  },
+  "how-well-do-you-know-me-game": {
+    "published": "2026-12-14",
+    "modified": "2026-12-14",
+    "hash": "e2456505dd97922a"
+  },
+  "date-night-games-for-couples": {
+    "published": "2026-12-14",
+    "modified": "2026-12-14",
+    "hash": "ab7a4817e9e0ba9a"
+  },
+  "icebreaker-games-for-work": {
+    "published": "2026-12-14",
+    "modified": "2026-12-14",
+    "hash": "410e3569bcf41f60"
+  },
+  "family-game-night-ideas": {
+    "published": "2026-12-14",
+    "modified": "2026-12-14",
+    "hash": "6f343d4e3ba24aa4"
+  },
+  "most-likely-to-questions": {
+    "published": "2026-12-14",
+    "modified": "2026-12-14",
+    "hash": "57dacf6b5bcb61e6"
+  },
+  "would-you-rather-questions": {
+    "published": "2026-12-14",
+    "modified": "2026-12-14",
+    "hash": "98b0ce34632d94f8"
+  },
+  "game-night-ideas": {
+    "published": "2026-12-14",
+    "modified": "2026-12-14",
+    "hash": "24c8c0c0dc79f0f4"
+  },
+  "christmas-party-games": {
+    "published": "2026-12-15",
+    "modified": "2026-12-15",
+    "hash": "10d7ec1071d064bb"
+  },
+  "new-years-eve-party-games": {
+    "published": "2026-12-15",
+    "modified": "2026-12-15",
+    "hash": "ee0f589ff1b3592d"
+  },
+  "faq": {
+    "published": "2026-10-12",
+    "modified": "2026-12-18",
+    "hash": "2e3303fbf6710737"
+  },
+  "instagram-personality-test": {
+    "published": "2026-10-08",
+    "modified": "2026-12-16",
+    "hash": "cbed57bd2042bfc1"
+  },
+  "compatibility-test": {
+    "published": "2026-10-08",
+    "modified": "2026-12-15",
+    "hash": "a43dadffc728025c"
+  },
+  "mbti-test-no-questions": {
+    "published": "2026-10-08",
+    "modified": "2026-12-15",
+    "hash": "ecaf3af73e129654"
+  },
+  "privacy": {
+    "published": "2026-10-09",
+    "modified": "2026-12-17",
+    "hash": "fb30d90654bd1fe7"
+  },
+  "terms": {
+    "published": "2026-10-09",
+    "modified": "2026-12-16",
+    "hash": "e7757245026f7441"
+  },
+  "refunds": {
+    "published": "2026-10-09",
+    "modified": "2026-12-16",
+    "hash": "5c14906cdf96bb3d"
+  }
+}
